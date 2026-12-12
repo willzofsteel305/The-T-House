@@ -1,6 +1,6 @@
 # the-vision
 
-Static pharmacy-themed website for **The Vision Pharmacy**, built with HTML, CSS, and vanilla JavaScript for GitHub Pages.
+Static pharmacy-themed website for **The T house**, built with HTML, CSS, and vanilla JavaScript for GitHub Pages.
 
 ## Structure
 
