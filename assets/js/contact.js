@@ -91,7 +91,7 @@ function initContactForm() {
 
     try {
       const formData = new FormData(form);
-      formData.set("_subject", "Message for The Vision Pharmacy");
+      formData.set("_subject", "Message for The T house");
       const response = await fetch(endpoint, {
         method: "POST",
         headers: {
