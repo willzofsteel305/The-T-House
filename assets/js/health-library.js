@@ -1,0 +1,112 @@
+(() => {
+  const searchInput = document.getElementById("health-search");
+  const filterInput = document.getElementById("health-filter");
+  const clearButton = document.getElementById("clear-search");
+  const count = document.getElementById("health-result-count");
+  const groups = {
+    condition: document.getElementById("condition-results"),
+    medicine: document.getElementById("medicine-results"),
+    wellness: document.getElementById("wellness-results"),
+  };
+
+  if (!searchInput || !filterInput || !clearButton || !count || !Array.isArray(window.healthEntries)) return;
+  const entries = window.healthEntries;
+  const initialQuery = new URLSearchParams(window.location.search).get("q");
+  if (initialQuery) searchInput.value = initialQuery;
+
+  function textElement(tagName, text) {
+    const element = document.createElement(tagName);
+    element.textContent = text;
+    return element;
+  }
+
+  function entryId(entry) {
+    const slug = entry.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return `${entry.type}-${slug}`;
+  }
+
+  function createCard(entry, entryIndex) {
+    const article = document.createElement("article");
+    article.className = "health-card";
+    article.dataset.entryIndex = entryIndex;
+    article.id = entryId(entry);
+
+    const details = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.append(textElement("span", entry.title));
+    summary.append(textElement("small", entry.summary));
+    details.append(summary);
+
+    const content = document.createElement("div");
+    content.className = "health-card-content";
+    const guideLink = document.createElement("a");
+    guideLink.className = "health-full-guide";
+    guideLink.href = `health-entry.html?article=${encodeURIComponent(article.id)}`;
+    guideLink.textContent = "Open full guide";
+    content.append(guideLink);
+    entry.sections.forEach(([heading, description, url]) => {
+      const section = document.createElement("section");
+      section.append(textElement("h3", heading));
+      if (url) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = description;
+        section.append(link);
+      } else {
+        section.append(textElement("p", description));
+      }
+      content.append(section);
+    });
+
+    details.append(content);
+    article.append(details);
+    return article;
+  }
+
+  entries.forEach((entry, index) => {
+    groups[entry.type].append(createCard(entry, index));
+  });
+
+  function filterEntries() {
+    const queryTerms = searchInput.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+    const selectedType = filterInput.value;
+    let visibleCount = 0;
+
+    Object.entries(groups).forEach(([type, group]) => {
+      let groupCount = 0;
+      Array.from(group.children).forEach((card) => {
+        const entry = entries[Number(card.dataset.entryIndex)];
+        const searchableText = [
+          entry.title,
+          entry.summary,
+          entry.keywords,
+          ...entry.sections.flatMap(([heading, description]) => [heading, description]),
+        ].join(" ").toLocaleLowerCase();
+        const matchesQuery = queryTerms.every((term) => searchableText.includes(term));
+        const isVisible = (selectedType === "all" || selectedType === type) && matchesQuery;
+        card.hidden = !isVisible;
+        if (isVisible) {
+          groupCount += 1;
+          visibleCount += 1;
+        }
+      });
+      group.closest(".health-group").hidden = groupCount === 0;
+    });
+
+    count.textContent = queryTerms.length || selectedType !== "all"
+      ? `${visibleCount} ${visibleCount === 1 ? "result" : "results"}`
+      : `${visibleCount} articles`;
+  }
+
+  searchInput.addEventListener("input", filterEntries);
+  filterInput.addEventListener("change", filterEntries);
+  clearButton.addEventListener("click", () => {
+    searchInput.value = "";
+    filterInput.value = "all";
+    filterEntries();
+    searchInput.focus();
+  });
+  filterEntries();
+})();

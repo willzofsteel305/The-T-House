@@ -1,0 +1,206 @@
+(() => {
+  const condition = (title, summary, keywords, path, content) => ({
+    type: "condition",
+    title,
+    summary,
+    keywords,
+    sections: [
+      ["What is it?", content[0]],
+      ["Symptoms", content[1]],
+      ["Risk factors", content[2]],
+      ["Treatment", content[3]],
+      ["Lifestyle advice", content[4]],
+      ["When to seek help", content[5]],
+      ["Further resources", `Read the NHS ${title} guide`, path.startsWith("http") ? path : `https://www.nhs.uk/conditions/${path}/`],
+    ],
+  });
+
+  const medicine = (title, summary, keywords, path, content) => ({
+    type: "medicine",
+    title,
+    summary,
+    keywords,
+    sections: [
+      ["What is it for?", content[0]],
+      ["How does it work?", content[1]],
+      ["How to take it", content[2]],
+      ["Common side effects", content[3]],
+      ["Counselling points", content[4]],
+      ["Further resources", `Read the NHS ${title} medicine guide`, `https://www.nhs.uk/medicines/${path}/`],
+    ],
+  });
+
+  const wellness = (title, summary, keywords, content) => ({
+    type: "wellness",
+    title,
+    summary,
+    keywords,
+    sections: [
+      ["A practical starting point", content[0]],
+      ["When to get support", content[1]],
+    ],
+  });
+
+  window.healthEntries = [
+    condition("Asthma", "A common lung condition that can make breathing difficult at times.", "wheeze wheezing cough breathless shortness of breath chest tightness inhaler", "asthma", [
+      "Asthma affects the airways in the lungs. They can become inflamed and narrow, sometimes producing extra mucus. A clinician can help confirm a diagnosis.",
+      "Symptoms may include wheezing, coughing, shortness of breath and tightness in the chest. They can come and go.",
+      "Asthma can affect people of any age. Family history, allergies and exposure to smoke or air pollution may be relevant; triggers differ between people.",
+      "Treatment often includes inhalers. Use the inhalers and written asthma action plan prescribed for you. Ask a pharmacist or clinician to check your inhaler technique.",
+      "Notice and discuss possible triggers, avoid smoking and vaping, and keep your reliever and action plan accessible as advised. Do not change preventer treatment without medical advice.",
+      "Follow your asthma action plan if symptoms worsen. Call 999 for a severe attack or serious difficulty breathing. Contact NHS 111 or your clinician urgently if symptoms worsen or your reliever is not helping.",
+    ]),
+    condition("High blood pressure (hypertension)", "Blood pressure that remains higher than recommended; it often has no noticeable symptoms.", "hypertension blood pressure headache heart stroke measurement", "high-blood-pressure-hypertension", [
+      "Blood pressure is the force of blood against artery walls. Consistently high readings can increase the risk of heart disease, stroke and kidney problems. Only a measurement can identify it reliably.",
+      "High blood pressure usually causes no symptoms, so routine checks are important. A headache or feeling unwell cannot confirm or rule it out.",
+      "Risk can be affected by age, family history, smoking, excess salt, alcohol, low physical activity and some long-term conditions. It can also occur without an obvious risk factor.",
+      "A clinician may recommend lifestyle changes, medicine, or both, based on repeated readings and overall health. Take prescribed medicine as directed and attend reviews.",
+      "Where appropriate, regular activity, not smoking, limiting alcohol and a balanced diet with less salt may help. Ask a clinician what changes are suitable for you.",
+      "Arrange a blood-pressure check if you have not had one recently or have been advised to monitor it. Call 999 for possible heart attack or stroke symptoms, such as sudden facial weakness, arm weakness or speech problems.",
+    ]),
+    condition("Type 2 diabetes", "A long-term condition in which the body does not use insulin effectively, causing blood sugar to become too high.", "diabetes thirst urination tiredness fatigue blurred vision blood sugar glucose metformin", "type-2-diabetes", [
+      "Type 2 diabetes occurs when the body does not make enough insulin or does not respond to it properly. Blood glucose levels can rise. It is different from type 1 diabetes.",
+      "Symptoms can include passing urine more often, feeling very thirsty or tired, losing weight without trying, slow-healing cuts or blurred vision.",
+      "Risk can be higher with family history, age, some ethnic backgrounds, previous gestational diabetes and carrying excess weight. Anyone can develop type 2 diabetes.",
+      "Care may include changes to eating and activity, regular health checks and medicine. The plan is individual; do not start, stop or adjust diabetes medicines without advice.",
+      "A sustainable eating pattern, activity suited to your ability and support with smoking cessation can help overall health. Ask your diabetes team about tailored advice and monitoring.",
+      "Speak to a clinician if you have symptoms or concerns about blood sugar. Seek urgent help for severe illness, vomiting, confusion, unusual drowsiness or difficulty breathing. If you use medicines that can cause low blood sugar, follow your personal hypo plan.",
+    ]),
+    condition("Anxiety", "Worry or fear that can become difficult to manage or interfere with daily life.", "anxious worry fear panic nervous stress racing heart breathlessness", "https://www.nhs.uk/mental-health/conditions/generalised-anxiety-disorder/overview/", [
+      "Anxiety is a normal response to stress. When worry is persistent, difficult to control or affects everyday life, support and treatment may help. A qualified professional can assess symptoms.",
+      "Symptoms can include feeling restless, tense or worried, difficulty concentrating or sleeping, a racing heartbeat, sweating or trembling.",
+      "Anxiety can affect anyone. Stressful experiences, health problems, family history and other life circumstances can contribute; there is no single cause.",
+      "Talking therapies, including cognitive behavioural therapy, self-help approaches and sometimes medicine may be offered. A GP can discuss options suited to you.",
+      "Regular sleep, movement and time to relax may support wellbeing. Reducing caffeine or alcohol can help some people; these steps do not replace professional support.",
+      "Talk to a GP if anxiety is hard to cope with or affecting daily life. If you or someone else is in immediate danger, call 999. For urgent mental health help in England, call NHS 111 and select the mental health option where available.",
+    ]),
+    condition("Depression", "Persistent low mood or loss of interest that affects daily life.", "low mood sadness hopelessness depression sleep appetite concentration suicidal", "https://www.nhs.uk/mental-health/conditions/clinical-depression/overview/", [
+      "Depression is more than feeling low for a short time. It can affect thoughts, feelings, sleep, relationships and daily activities. It is treatable, and support is available.",
+      "Symptoms can include persistent low mood or hopelessness, losing interest or enjoyment, changes in sleep, appetite or energy, and difficulty concentrating.",
+      "There is no single cause. Stressful events, physical illness, family history and other experiences may contribute, but depression can happen without an obvious reason.",
+      "Support may include talking therapies, guided self-help, medicine or a combination. A GP or mental health professional can help identify appropriate options.",
+      "Gentle activity, regular routines and staying connected with someone you trust may support wellbeing. These are not a replacement for treatment or professional advice.",
+      "Contact a GP if low mood lasts, worsens or affects your life. If you may harm yourself or someone else, call 999 or go to A&E. For urgent, non-emergency help, contact NHS 111 or a local crisis service.",
+    ]),
+    condition("Hay fever", "An allergic reaction to pollen that can cause sneezing, a runny or blocked nose, and itchy eyes.", "allergy pollen sneezing itchy eyes runny nose blocked nose rhinitis", "hay-fever", [
+      "Hay fever is an allergic reaction to pollen, commonly from grass, trees or weeds. Symptoms may be seasonal and vary with pollen levels.",
+      "Symptoms can include sneezing, an itchy or runny nose, a blocked nose, and itchy, red or watery eyes.",
+      "It is more likely in people with other allergies or a family history of allergy, but it can affect anyone.",
+      "A pharmacist can advise on suitable options, which may include antihistamines, nasal sprays or eye drops. Check the label and ask before combining products.",
+      "Checking pollen forecasts, keeping windows closed when counts are high and changing clothes after being outdoors may reduce exposure for some people.",
+      "Ask a pharmacist or GP if symptoms affect sleep or daily life, or treatment is not helping. Call 999 for signs of a severe allergic reaction, such as sudden tongue or throat swelling or serious difficulty breathing.",
+    ]),
+    condition("Eczema (atopic eczema)", "A condition that makes skin dry, itchy and inflamed, often with periods of flare-up.", "atopic dermatitis dry itchy skin rash inflammation flare", "atopic-eczema", [
+      "Atopic eczema causes itchy, dry, cracked or sore skin. It often starts in childhood but can affect people of any age, and symptoms can come and go.",
+      "Symptoms can include dry, itchy skin; red, darker or inflamed patches; cracked or thickened skin; and flare-ups that disturb sleep.",
+      "Eczema can run in families and is more common in people with asthma or hay fever. Irritants and other triggers vary between people.",
+      "Emollients are commonly used to moisturise skin; a clinician may recommend other treatment for flare-ups. Use products as directed and ask a pharmacist or clinician if unsure.",
+      "Moisturise regularly with a product recommended for you, use gentle unscented products and notice individual triggers. Keeping nails short can reduce skin damage from scratching.",
+      "Seek medical advice if eczema is not improving, affects sleep or daily life, or skin becomes painful, hot, swollen, crusted or starts oozing, which may indicate infection.",
+    ]),
+    condition("Migraine", "A condition that can cause intense headaches and other symptoms, sometimes in recurring attacks.", "headache head pain nausea vomiting light sensitivity aura vision", "migraine", [
+      "Migraine can cause moderate or severe headache, often with other symptoms. Attacks can last hours or days and differ between people.",
+      "Symptoms can include throbbing head pain, often on one side, nausea or vomiting, sensitivity to light or sound, and in some people temporary visual or sensory changes called aura.",
+      "Migraine can run in families. Stress, tiredness, missed meals and hormonal changes may be triggers for some people.",
+      "Treatment may include pain relief, migraine-specific medicines or prevention. A pharmacist or GP can help find an appropriate option; some medicines are unsuitable for certain people.",
+      "A headache diary may help identify patterns. Regular meals, hydration and sleep may help some people. Ask for advice before using pain relief frequently, as overuse can cause headaches.",
+      "Contact a GP about frequent, worsening or difficult-to-manage headaches. Call 999 for a sudden extremely severe headache, weakness on one side, confusion, seizure, or new problems speaking or seeing.",
+    ]),
+    condition("Acid reflux (GORD)", "Stomach acid flowing back into the food pipe can cause heartburn and an unpleasant taste.", "GERD GORD heartburn indigestion acid reflux sour taste omeprazole", "heartburn-and-acid-reflux", [
+      "Acid reflux happens when stomach contents move back up into the oesophagus (food pipe). Frequent reflux may be called gastro-oesophageal reflux disease (GORD).",
+      "Symptoms include a burning feeling in the chest (heartburn), an unpleasant sour taste, or sometimes cough, hoarseness or difficulty swallowing.",
+      "Reflux may be associated with certain foods or drinks, smoking, pregnancy, some medicines or carrying excess weight. Causes differ between people.",
+      "A pharmacist may suggest short-term remedies; a clinician may recommend other treatment for persistent symptoms. Check before using medicines regularly or alongside other medicines.",
+      "Some people find smaller meals, avoiding personal trigger foods and not lying down soon after eating helpful. A clinician can discuss other changes where appropriate.",
+      "Speak to a GP if reflux is frequent, persistent or not helped by pharmacy treatment. Seek urgent help for chest pain with breathlessness, sweating or pain spreading to the arm or jaw.",
+    ]),
+    condition("COPD", "A group of lung conditions, including emphysema and chronic bronchitis, that cause breathing difficulties.", "chronic obstructive pulmonary disease emphysema bronchitis cough phlegm breathless", "chronic-obstructive-pulmonary-disease-copd", [
+      "Chronic obstructive pulmonary disease (COPD) is the name for lung conditions that cause breathing difficulties. It is long-term and may gradually worsen, but treatment can help manage symptoms.",
+      "Symptoms can include increasing breathlessness, a persistent chesty cough with phlegm, frequent chest infections, wheezing or tiredness.",
+      "Smoking is the main cause. Long-term exposure to dust, fumes or air pollution and rare genetic conditions can also contribute.",
+      "Care may include inhalers, pulmonary rehabilitation, vaccinations and help to stop smoking. A clinician can create a plan and explain prescribed inhalers.",
+      "Stopping smoking is the most important step for people who smoke. Staying active within your ability, avoiding lung irritants and following your COPD action plan can help.",
+      "Contact your care team if breathlessness or cough worsens or phlegm changes. Call 999 for severe breathing difficulty, blue lips, collapse or sudden confusion.",
+    ]),
+    medicine("Salbutamol", "A fast-acting reliever inhaler used to ease wheezing and breathlessness.", "ventolin reliever inhaler wheeze asthma breathless tremor shaky", "salbutamol-inhalers", [
+      "Salbutamol is a bronchodilator used for asthma and some other lung conditions. It does not replace a prescribed preventer inhaler.",
+      "It relaxes muscles around the airways, helping them open and making breathing easier. It usually works within minutes.",
+      "Use only as prescribed and follow the instructions for your specific inhaler. Ask a pharmacist to check your technique. If you need it more often than your care plan advises, seek medical advice.",
+      "Shakiness, a faster heartbeat or headache can occur, especially after higher doses. Ask a clinician or pharmacist if effects trouble you.",
+      "Know which inhaler is your reliever and keep it available as advised. Check the dose counter and expiry date. Follow your action plan and do not exceed your prescribed dose.",
+    ]),
+    medicine("Beclometasone", "A preventer corticosteroid inhaler used regularly to reduce inflammation in the lungs.", "beclomethasone becotide preventer steroid inhaler asthma inflammation thrush", "beclometasone-inhalers", [
+      "Inhaled beclometasone is a corticosteroid preventer used to control asthma and some other lung conditions. It is not a quick-relief inhaler.",
+      "It reduces swelling and irritation in the airways over time. Regular use helps prevent symptoms; it may take days or weeks for full effect.",
+      "Use it regularly exactly as prescribed, even when you feel well. Follow instructions for your inhaler and ask a pharmacist to check your technique.",
+      "A sore mouth or throat, hoarse voice or oral thrush can occur. Rinsing your mouth with water and spitting it out after use may reduce the chance.",
+      "Keep using your prescribed reliever for sudden symptoms and follow your action plan. Do not stop a preventer or change its dose without talking to your clinician.",
+    ]),
+    medicine("Amlodipine", "A calcium-channel blocker commonly prescribed for high blood pressure or angina.", "blood pressure hypertension angina calcium channel blocker swollen ankles", "amlodipine", [
+      "Amlodipine is used to treat high blood pressure and prevent some types of chest pain (angina). It does not treat sudden chest pain.",
+      "It relaxes and widens blood vessels, helping blood flow more easily and reducing the heart's workload.",
+      "Take it as prescribed, usually once daily at a consistent time. Follow your label; if you miss a dose, check the leaflet or ask a pharmacist rather than doubling up.",
+      "Ankle swelling, headache, flushing, dizziness or tiredness may occur, particularly when starting. Seek advice if these are troublesome.",
+      "Continue taking it even if you feel well unless your prescriber advises otherwise. Stand carefully if dizzy. Get urgent help for new or severe chest pain.",
+    ]),
+    medicine("Ramipril", "An ACE inhibitor used for high blood pressure and some heart and kidney conditions.", "blood pressure hypertension ACE inhibitor heart kidney dry cough", "ramipril", [
+      "Ramipril is prescribed for high blood pressure, heart failure, after some heart attacks, and to reduce risks in some people.",
+      "It blocks an enzyme involved in narrowing blood vessels, helping them relax and lowering blood pressure.",
+      "Take it as prescribed, usually once or twice a day. Your clinician may adjust the dose and arrange tests to monitor kidney function and potassium.",
+      "A dry cough, dizziness or headache can occur. Contact a clinician promptly for swelling of the face, lips, tongue or throat, which may be a serious reaction.",
+      "Tell your prescriber if you are pregnant, planning pregnancy or become pregnant, as ramipril is not suitable in pregnancy. Ask before using potassium supplements or salt substitutes.",
+    ]),
+    medicine("Atorvastatin", "A statin that lowers cholesterol and helps reduce heart attack and stroke risk for some people.", "statin cholesterol lipid cardiovascular heart attack stroke muscle pain", "atorvastatin", [
+      "Atorvastatin lowers cholesterol and may be prescribed to reduce the risk of heart and circulatory problems.",
+      "It reduces cholesterol production in the liver, lowering levels of LDL cholesterol in the blood.",
+      "Take it once daily as prescribed, at a time that suits you. Keep taking it unless your prescriber advises a change.",
+      "Headache, nausea, diarrhoea or muscle and joint aches may occur. Seek prompt advice for unexplained muscle pain or weakness, especially with fever or feeling unwell.",
+      "Tell your clinician about other medicines and supplements. Ask for advice if pregnant, planning pregnancy or breastfeeding; atorvastatin is generally not used during pregnancy.",
+    ]),
+    medicine("Metformin", "A medicine commonly used to manage blood sugar in type 2 diabetes.", "type 2 diabetes blood sugar glucose biguanide nausea diarrhoea", "metformin", [
+      "Metformin is commonly used to treat type 2 diabetes. It may also be prescribed for other conditions by a specialist.",
+      "It reduces the amount of glucose released by the liver and helps the body respond better to insulin.",
+      "Take it with or just after food, following the prescribed dose. Follow instructions for extended-release tablets and ask a pharmacist if you have difficulty swallowing.",
+      "Nausea, diarrhoea, stomach discomfort or reduced appetite are common, especially when starting. Taking it with food may help; discuss persistent symptoms with a clinician.",
+      "Tell healthcare professionals you take metformin, especially before scans or surgery. Ask your care team what to do if seriously unwell, dehydrated or unable to eat and drink normally.",
+    ]),
+    medicine("Omeprazole", "A proton pump inhibitor that reduces stomach acid, often used for reflux and heartburn.", "PPI acid reflux heartburn GERD GORD indigestion stomach acid", "omeprazole", [
+      "Omeprazole reduces stomach acid. It may be used for acid reflux, heartburn, stomach ulcers and other conditions.",
+      "It reduces acid production in the stomach. It may take a few days to provide full relief.",
+      "Follow the label or prescription. Ask a pharmacist if you have difficulty swallowing or need advice about other formulations.",
+      "Headache, stomach pain, nausea, diarrhoea or constipation can occur. Ask a pharmacist if symptoms persist or concern you.",
+      "Tell a pharmacist about other medicines, as omeprazole can interact with some treatments. Do not use non-prescription omeprazole longer than the packet advises without seeking advice.",
+    ]),
+    medicine("Sertraline", "An SSRI antidepressant prescribed for depression and several anxiety-related conditions.", "SSRI antidepressant depression anxiety panic PTSD OCD mood nausea sleep", "sertraline", [
+      "Sertraline is an antidepressant used for depression and some anxiety-related conditions, including panic disorder, PTSD and OCD.",
+      "It is a selective serotonin reuptake inhibitor (SSRI). It can take several weeks to feel the full benefit.",
+      "Take it once daily as prescribed, at a consistent time. Follow the leaflet for missed doses and do not take extra to make up for one.",
+      "Nausea, diarrhoea, headache, sleep changes or sexual side effects may occur. Discuss persistent or worrying effects with your prescriber.",
+      "Do not stop suddenly without medical advice; the dose is usually reduced gradually. Seek urgent help if you have thoughts of harming yourself or develop a severe reaction. Tell your prescriber about other medicines and supplements.",
+    ]),
+    wellness("Healthy eating", "Build a balanced, sustainable eating pattern that works for your needs and circumstances.", "nutrition food diet fruit vegetables fibre salt sugar hydration meals", [
+      "Aim for variety across meals, including fruit and vegetables, higher-fibre starchy foods and sources of protein. Small, realistic changes are often easier to maintain than strict rules.",
+      "Dietary needs vary, especially with medical conditions, allergies, pregnancy or eating difficulties. Ask a GP or registered dietitian for tailored advice.",
+    ]),
+    wellness("Sleep", "Consistent routines and a comfortable wind-down can support better sleep for many people.", "insomnia tired fatigue bedtime rest routine sleep hygiene", [
+      "Try keeping a regular sleep and wake time, making time to wind down, and creating a dark, quiet and comfortable sleep space. Reduce late-day caffeine if it affects your sleep.",
+      "Speak with a GP if sleep problems last for months, affect daily life, or come with other concerning symptoms. Do not use sleep medicines regularly without professional advice.",
+    ]),
+    wellness("Moving more", "Regular movement can benefit physical and mental wellbeing; start at a level that feels manageable.", "exercise activity walking strength fitness movement sedentary", [
+      "Short walks, gentle stretching or everyday activities count. Build up gradually and choose movement you enjoy and can do safely.",
+      "If you have a health condition, pain or have been inactive for a long time, ask a healthcare professional what activity is suitable for you.",
+    ]),
+    wellness("Managing stress", "Coping strategies and support from others can help when life feels overwhelming.", "stress relaxation breathing mindfulness anxiety coping mental health", [
+      "Try breaking tasks into smaller steps, taking short breaks, gentle movement or talking with someone you trust. Different approaches work for different people.",
+      "If stress is persistent or affecting your health and daily life, speak with a GP. Seek urgent help if you feel unsafe or might harm yourself.",
+    ]),
+    wellness("Stopping smoking", "Support and stop-smoking treatments can make quitting more achievable.", "smoking tobacco quit nicotine cessation lungs COPD", [
+      "A pharmacist, GP or local stop-smoking service can discuss support and treatments. A combination of behavioural support and a suitable treatment can improve the chance of quitting.",
+      "The best support depends on your health, smoking pattern and preferences. Ask a healthcare professional before using nicotine products if pregnant or concerned about your health.",
+    ]),
+    wellness("Alcohol and wellbeing", "Understanding your drinking habits can help you make informed choices for your health.", "alcohol drinking units reduce limit liver sleep", [
+      "Keeping track of what and when you drink can help you decide whether to make a change. Alcohol affects people differently and can interact with medicines.",
+      "Talk with a GP or alcohol support service if concerned about drinking. If you drink heavily every day, seek medical advice before stopping suddenly, as withdrawal can be dangerous.",
+    ]),
+  ];
+})();

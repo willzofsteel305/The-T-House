@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Health tools — The T house</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Use general health calculators, explore library-grounded learning, and navigate to trusted symptom information." />
+    <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+    <link rel="stylesheet" href="assets/css/themes.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/animations.css" />
+    <link rel="stylesheet" href="assets/css/pharmacy.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="nav">
+        <div class="container nav-inner">
+          <a href="index.html" class="brand">
+            <img class="brand-mark" src="assets/images/Willz%20of%20steel.png" alt="Willz of Steel logo" />
+            <span class="brand-text">THE T HOUSE</span>
+          </a>
+          <nav class="nav-links" aria-label="Main navigation">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="projects.html" class="nav-link">Our care</a>
+            <a href="health-library.html" class="nav-link">Health library</a>
+            <a href="academy.html" class="nav-link">Academy</a>
+            <a href="health-tools.html" class="nav-link nav-link--active" aria-current="page">Tools</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+          </nav>
+          <a href="contact.html" class="btn-primary">Talk to our team</a>
+        </div>
+      </header>
+
+      <main class="section health-tools-page">
+        <div class="container">
+          <header class="section-header reveal">
+            <div>
+              <div class="section-kicker">Explore, learn, take the next step</div>
+              <h1 class="section-title">Health tools.</h1>
+            </div>
+            <p class="section-subtitle">
+              General-purpose estimates and links to trusted information.
+              Calculators are educational only and cannot assess your personal
+              health.
+            </p>
+          </header>
+
+          <nav class="tool-jump" aria-label="Health tools sections">
+            <a href="#calculators">Calculators</a>
+            <a href="#educator">Health educator</a>
+            <a href="#symptom-navigator">Symptom navigator</a>
+            <a href="resources.html">Resource directory</a>
+          </nav>
+
+          <div class="health-disclaimer">
+            <strong>These tools do not diagnose or prescribe.</strong> Results
+            are estimates, not personal medical advice. Do not use them to
+            change medicines or treatment. Ask a qualified health professional
+            for advice that takes your circumstances into account. If someone
+            is in immediate danger, call 999 in the UK.
+          </div>
+
+          <section class="tool-section" id="calculators">
+            <header class="health-group-heading">
+              <div><div class="section-kicker">Simple estimates</div><h2 class="section-title">Health calculators</h2></div>
+              <p class="section-subtitle">Enter measurements to see a general estimate. Your information stays in this page.</p>
+            </header>
+            <div class="calculator-grid">
+              <article class="calculator-card">
+                <h3>BMI estimate</h3>
+                <p>Adult body mass index is a screening measure, not a diagnosis.</p>
+                <form id="bmi-form" class="calculator-form">
+                  <div class="form-field"><label for="bmi-age">Age (18 or over)</label><input id="bmi-age" type="number" min="18" max="120" required inputmode="numeric" /></div>
+                  <div class="form-field"><label for="bmi-height">Height (cm)</label><input id="bmi-height" type="number" min="100" max="250" step="0.1" required inputmode="decimal" /></div>
+                  <div class="form-field"><label for="bmi-weight">Weight (kg)</label><input id="bmi-weight" type="number" min="25" max="350" step="0.1" required inputmode="decimal" /></div>
+                  <button class="btn-primary" type="submit">Calculate BMI</button>
+                </form>
+                <p class="calculator-result" id="bmi-result" aria-live="polite"></p>
+                <p class="calculator-note">BMI has limitations and may not suit pregnancy, people under 18, some older adults, or people with high muscle mass. Some ethnic groups may need different thresholds. It should not be used alone to assess health.</p>
+              </article>
+
+              <article class="calculator-card">
+                <h3>Daily water and fluid guide</h3>
+                <p>NHS guidance suggests most people aim for 6 to 8 cups or glasses of fluid a day. Choose a glass size to convert that range.</p>
+                <form id="water-form" class="calculator-form">
+                  <div class="form-field"><label for="water-glass">Your cup or glass size (ml)</label><input id="water-glass" type="number" min="100" max="1000" step="10" value="200" required inputmode="numeric" /></div>
+                  <button class="btn-primary" type="submit">Estimate fluid range</button>
+                </form>
+                <p class="calculator-result" id="water-result" aria-live="polite"></p>
+                <p class="calculator-note">This is a general guide, not a water prescription. Other drinks and some foods count towards fluid. Needs vary with health, activity, weather and pregnancy. Follow a clinician’s fluid advice if you have one.</p>
+              </article>
+
+              <article class="calculator-card">
+                <h3>Calorie estimate</h3>
+                <p>Estimate resting energy and approximate maintenance needs using the Mifflin–St Jeor equation.</p>
+                <form id="calorie-form" class="calculator-form">
+                  <div class="form-field"><label for="calorie-age">Age (18–100)</label><input id="calorie-age" type="number" min="18" max="100" required inputmode="numeric" /></div>
+                  <div class="form-field"><label for="calorie-height">Height (cm)</label><input id="calorie-height" type="number" min="120" max="230" step="0.1" required inputmode="decimal" /></div>
+                  <div class="form-field"><label for="calorie-weight">Weight (kg)</label><input id="calorie-weight" type="number" min="30" max="300" step="0.1" required inputmode="decimal" /></div>
+                  <div class="form-field">
+                    <label for="calorie-equation">Equation setting</label>
+                    <select id="calorie-equation" required>
+                      <option value="female">Female equation (−161)</option>
+                      <option value="male">Male equation (+5)</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="calorie-activity">Typical activity level</label>
+                    <select id="calorie-activity" required>
+                      <option value="1.2">Mostly sedentary</option>
+                      <option value="1.375">Light activity</option>
+                      <option value="1.55">Moderate activity</option>
+                      <option value="1.725">High activity</option>
+                      <option value="1.9">Very high activity</option>
+                    </select>
+                  </div>
+                  <button class="btn-primary" type="submit">Estimate daily energy</button>
+                </form>
+                <p class="calculator-note">The equation setting chooses the constants in the published formula; it is not a statement about gender identity.</p>
+                <p class="calculator-result" id="calorie-result" aria-live="polite"></p>
+                <p class="calculator-note">This population equation is a rough estimate, not a calorie target. It may not apply during pregnancy or breastfeeding, for people under 18, or for people with illness or an eating disorder. Ask a dietitian or clinician for tailored support.</p>
+              </article>
+
+              <article class="calculator-card">
+                <h3>Heart rate zones</h3>
+                <p>Illustrative exercise zones based on an estimated maximum heart rate.</p>
+                <form id="heart-rate-form" class="calculator-form">
+                  <div class="form-field"><label for="heart-rate-age">Age (18–100)</label><input id="heart-rate-age" type="number" min="18" max="100" required inputmode="numeric" /></div>
+                  <button class="btn-primary" type="submit">Estimate zones</button>
+                </form>
+                <div class="calculator-result" id="heart-rate-result" aria-live="polite"></div>
+                <p class="calculator-note">Estimated maximum = 208 − (0.7 × age). Zones are broad estimates, not training prescriptions. Medicines and health conditions can change heart rate; stop if you feel unwell and seek professional advice.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="tool-section" id="educator">
+            <header class="health-group-heading">
+              <div><div class="section-kicker">Learn from our library</div><h2 class="section-title">Health educator</h2></div>
+              <p class="section-subtitle">Ask about a condition or medicine to find matching guides.</p>
+            </header>
+            <div class="educator-panel">
+              <p class="educator-disclosure">This is a library-grounded guide finder, not a generative AI. It only matches your words to our published articles; it does not diagnose, assess symptoms, or make treatment recommendations.</p>
+              <form id="educator-form">
+                <label for="educator-question">What would you like to learn about?</label>
+                <div class="health-search-controls">
+                  <input id="educator-question" type="search" placeholder="For example, “Explain asthma” or “What does ramipril do?”" required autocomplete="off" />
+                  <button class="btn-primary" type="submit">Find guides</button>
+                </div>
+              </form>
+              <div id="educator-results" class="educator-results" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section class="tool-section" id="symptom-navigator">
+            <header class="health-group-heading">
+              <div><div class="section-kicker">Find relevant information</div><h2 class="section-title">Symptom navigator</h2></div>
+              <p class="section-subtitle">A short route to educational resources, not a diagnostic or triage service.</p>
+            </header>
+            <div class="navigator-panel">
+              <div class="navigator-warning"><strong>Do not use this navigator for emergencies.</strong> Call 999 for severe difficulty breathing, sudden chest pain, collapse, coughing up blood, or another immediate danger. For urgent advice, contact NHS 111 in England or the relevant local service.</div>
+              <form id="navigator-form">
+                <div class="form-field">
+                  <label for="navigator-symptom">What information are you looking for?</label>
+                  <select id="navigator-symptom" required>
+                    <option value="">Choose a symptom</option>
+                    <option value="cough">Cough</option>
+                    <option value="headache">Headache</option>
+                    <option value="breathing">Breathlessness or wheezing</option>
+                    <option value="heartburn">Heartburn or acid reflux</option>
+                  </select>
+                </div>
+                <div class="navigator-followup" id="cough-questions" hidden>
+                  <fieldset>
+                    <legend>What kind of cough information is relevant?</legend>
+                    <label class="navigator-choice"><input type="radio" name="cough-type" value="dry" /> Dry cough</label>
+                    <label class="navigator-choice"><input type="radio" name="cough-type" value="productive" /> Cough with phlegm</label>
+                    <label class="navigator-choice"><input type="radio" name="cough-type" value="unsure" checked /> Not sure</label>
+                  </fieldset>
+                  <fieldset>
+                    <legend>How long has it lasted?</legend>
+                    <label class="navigator-choice"><input type="radio" name="cough-duration" value="short" checked /> Less than 3 weeks</label>
+                    <label class="navigator-choice"><input type="radio" name="cough-duration" value="long" /> 3 weeks or more</label>
+                    <label class="navigator-choice"><input type="radio" name="cough-duration" value="unsure" /> Not sure</label>
+                  </fieldset>
+                </div>
+                <button class="btn-primary" type="submit">Show information</button>
+              </form>
+              <div id="navigator-results" class="navigator-results" aria-live="polite"></div>
+              <p class="calculator-note">Your answers are used only to choose educational links in this page; they are not saved or sent to a service. Symptoms can have many causes. If you are worried or symptoms are worsening, contact a health professional.</p>
+            </div>
+          </section>
+
+          <section class="tool-section" id="resources">
+            <header class="health-group-heading">
+              <div><div class="section-kicker">Go to trusted services</div><h2 class="section-title">Resource directory</h2></div>
+            </header>
+            <div class="resource-promo">
+              <p>Find NHS information, mental health support, smoking cessation services, and weight management resources.</p>
+              <a class="btn-primary" href="resources.html">Browse trusted resources</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span>© <span id="year"></span> The T house. Care with you in mind.</span>
+          <div class="footer-links"><a href="health-library.html">Health library</a><a href="academy.html">Academy</a><a href="resources.html">Resources</a><a href="contact.html">Contact</a></div>
+        </div>
+      </footer>
+    </div>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/health-data.js"></script>
+    <script src="assets/js/health-tools.js"></script>
+    <script src="assets/js/scroll.js"></script>
+  </body>
+</html>

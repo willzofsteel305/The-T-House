@@ -1,0 +1,209 @@
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const showText = (id, message) => {
+    const output = byId(id);
+    if (output) output.textContent = message;
+  };
+  const readNumber = (id) => Number(byId(id).value);
+
+  byId("bmi-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const age = readNumber("bmi-age");
+    const height = readNumber("bmi-height") / 100;
+    const weight = readNumber("bmi-weight");
+    if (age < 18 || age > 120 || height <= 0 || weight <= 0) return;
+
+    const bmi = weight / (height * height);
+    const category = bmi < 18.5
+      ? "below the usual adult reference range"
+      : bmi < 25
+        ? "within the usual adult reference range"
+        : bmi < 30
+          ? "above the usual adult reference range"
+          : "in the higher adult reference range";
+    showText("bmi-result", `Estimated BMI: ${bmi.toFixed(1)} — ${category}. BMI is only a screening measure, not a diagnosis.`);
+  });
+
+  byId("water-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const glassMl = readNumber("water-glass");
+    if (glassMl < 100 || glassMl > 1000) return;
+    const lower = Math.round(glassMl * 6);
+    const upper = Math.round(glassMl * 8);
+    showText("water-result", `Six to eight ${glassMl} ml glasses is about ${lower.toLocaleString()}–${upper.toLocaleString()} ml of fluids a day.`);
+  });
+
+  byId("calorie-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const age = readNumber("calorie-age");
+    const height = readNumber("calorie-height");
+    const weight = readNumber("calorie-weight");
+    if (age < 18 || age > 100 || height <= 0 || weight <= 0) return;
+
+    const equationConstant = byId("calorie-equation").value === "male" ? 5 : -161;
+    const activityMultiplier = Number(byId("calorie-activity").value);
+    const restingEnergy = (10 * weight) + (6.25 * height) - (5 * age) + equationConstant;
+    const maintenanceEstimate = restingEnergy * activityMultiplier;
+    if (restingEnergy <= 0 || !Number.isFinite(maintenanceEstimate)) return;
+    showText("calorie-result", `Estimated resting energy: about ${Math.round(restingEnergy).toLocaleString()} kcal/day. Rough maintenance estimate at the selected activity level: about ${Math.round(maintenanceEstimate).toLocaleString()} kcal/day.`);
+  });
+
+  byId("heart-rate-form")?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const age = readNumber("heart-rate-age");
+    if (age < 18 || age > 100) return;
+    const maximum = 208 - (0.7 * age);
+    const output = byId("heart-rate-result");
+    output.replaceChildren();
+    const list = document.createElement("ul");
+    [
+      ["Light", 0.5, 0.6],
+      ["Moderate", 0.6, 0.7],
+      ["Vigorous", 0.7, 0.8],
+      ["High", 0.8, 0.9],
+      ["Very high", 0.9, 1],
+    ].forEach(([label, lower, upper]) => {
+      const item = document.createElement("li");
+      item.textContent = `${label}: ${Math.round(maximum * lower)}–${Math.round(maximum * upper)} beats per minute`;
+      list.append(item);
+    });
+    const estimate = document.createElement("p");
+    estimate.textContent = `Estimated maximum heart rate: about ${Math.round(maximum)} beats per minute.`;
+    output.append(estimate, list);
+  });
+
+  const educatorForm = byId("educator-form");
+  if (educatorForm && Array.isArray(window.healthEntries)) {
+    const stopWords = new Set(["about", "does", "explain", "give", "help", "into", "more", "please", "simple", "tell", "that", "the", "this", "what", "with"]);
+    educatorForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const query = byId("educator-question").value.trim().toLocaleLowerCase();
+      const words = query.split(/[^a-z0-9]+/).filter((word) => word.length > 2 && !stopWords.has(word));
+      const results = byId("educator-results");
+      results.replaceChildren();
+
+      if (!words.length) {
+        showText("educator-results", "Try a condition or medicine name, such as asthma, migraine, or ramipril.");
+        return;
+      }
+
+      const ranked = window.healthEntries.map((entry) => {
+        const title = entry.title.toLocaleLowerCase();
+        const keywords = (entry.keywords || "").toLocaleLowerCase();
+        const body = entry.sections.map(([heading, text]) => `${heading} ${text}`).join(" ").toLocaleLowerCase();
+        const score = words.reduce((total, word) => (
+          total + (title.includes(word) ? 5 : 0) + (keywords.includes(word) ? 3 : 0) + (body.includes(word) ? 1 : 0)
+        ), 0);
+        return { entry, score };
+      }).filter(({ score }) => score > 0).sort((a, b) => b.score - a.score).slice(0, 4);
+
+      if (!ranked.length) {
+        showText("educator-results", "I could not find a matching guide in the library. Try a condition, symptom, medicine name, or browse all articles.");
+        return;
+      }
+
+      ranked.forEach(({ entry }) => {
+        const card = document.createElement("article");
+        card.className = "educator-result";
+        const title = document.createElement("h3");
+        title.textContent = entry.title;
+        const summary = document.createElement("p");
+        summary.textContent = entry.summary;
+        const details = entry.sections.find(([heading]) => heading === "What is it?" || heading === "What is it for?") || entry.sections[0];
+        const excerpt = document.createElement("p");
+        excerpt.textContent = details[1];
+        const link = document.createElement("a");
+        const slug = entry.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        link.href = `health-entry.html?article=${encodeURIComponent(`${entry.type}-${slug}`)}`;
+        link.textContent = "Open full guide";
+        card.append(title, summary, excerpt, link);
+        results.append(card);
+      });
+    });
+  }
+
+  const symptomSelect = byId("navigator-symptom");
+  const coughQuestions = byId("cough-questions");
+  if (symptomSelect && coughQuestions) {
+    symptomSelect.addEventListener("change", () => {
+      coughQuestions.hidden = symptomSelect.value !== "cough";
+      byId("navigator-results").replaceChildren();
+    });
+  }
+
+  const navigatorForm = byId("navigator-form");
+  if (navigatorForm) {
+    const pathways = {
+      cough: {
+        note: "Coughs have many possible causes. The type of cough does not identify its cause. NHS guidance advises contacting a GP if a cough lasts more than 3 weeks, is very bad or quickly gets worse, or you feel very unwell.",
+        nhs: ["NHS information about coughs", "https://www.nhs.uk/symptoms/cough/"],
+        articles: ["condition-asthma", "condition-copd", "condition-acid-reflux-gord"],
+      },
+      headache: {
+        note: "Headaches have many causes. This route only points to general information; it cannot tell what is causing a headache.",
+        nhs: ["NHS information about headaches", "https://www.nhs.uk/symptoms/headache/"],
+        articles: ["condition-migraine"],
+      },
+      breathing: {
+        note: "Breathlessness or wheezing can have many causes. New, worsening or concerning breathing symptoms need professional advice.",
+        nhs: ["NHS information about shortness of breath", "https://www.nhs.uk/symptoms/shortness-of-breath/"],
+        articles: ["condition-asthma", "condition-copd"],
+      },
+      heartburn: {
+        note: "Heartburn and indigestion can have different causes. Persistent symptoms or difficulty swallowing should be discussed with a health professional.",
+        nhs: ["NHS information about heartburn and acid reflux", "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"],
+        articles: ["condition-acid-reflux-gord"],
+      },
+    };
+
+    navigatorForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const symptom = symptomSelect.value;
+      const pathway = pathways[symptom];
+      const results = byId("navigator-results");
+      results.replaceChildren();
+      if (!pathway) return;
+
+      const note = document.createElement("p");
+      note.textContent = pathway.note;
+      results.append(note);
+
+      if (symptom === "cough") {
+        const coughType = navigatorForm.elements["cough-type"].value;
+        const duration = navigatorForm.elements["cough-duration"].value;
+        const answers = document.createElement("p");
+        const typeText = coughType === "unsure" ? "unsure about the cough type" : `selected ${coughType} cough`;
+        const durationText = duration === "long" ? "selected a cough lasting 3 weeks or more" : duration === "short" ? "selected a cough lasting less than 3 weeks" : "were unsure how long the cough has lasted";
+        answers.textContent = `You ${typeText} and ${durationText}. These answers help choose reading only and do not indicate a diagnosis.`;
+        results.append(answers);
+        if (duration === "long") {
+          const durationAdvice = document.createElement("p");
+          durationAdvice.textContent = "If the cough has lasted more than 3 weeks, NHS guidance is to contact a GP.";
+          results.append(durationAdvice);
+        }
+      }
+
+      const links = document.createElement("div");
+      links.className = "navigator-links";
+      const nhsLink = document.createElement("a");
+      nhsLink.href = pathway.nhs[1];
+      nhsLink.target = "_blank";
+      nhsLink.rel = "noopener noreferrer";
+      nhsLink.textContent = pathway.nhs[0];
+      links.append(nhsLink);
+
+      pathway.articles.forEach((articleId) => {
+        const entry = window.healthEntries?.find((item) => {
+          const slug = item.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+          return `${item.type}-${slug}` === articleId;
+        });
+        if (!entry) return;
+        const link = document.createElement("a");
+        link.href = `health-entry.html?article=${encodeURIComponent(articleId)}`;
+        link.textContent = `The T house: ${entry.title}`;
+        links.append(link);
+      });
+      results.append(links);
+    });
+  }
+})();
