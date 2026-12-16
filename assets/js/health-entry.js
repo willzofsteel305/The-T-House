@@ -25,10 +25,17 @@
     return;
   }
 
-  document.title = `${entry.title} — The T house`;
+  document.title = `${entry.title} — The T house Pharmacy Education`;
   const header = document.createElement("header");
   header.className = "health-entry-header";
-  addText("div", entry.type === "condition" ? "Condition guide" : entry.type === "medicine" ? "Medicine guide" : "Wellness guide", header).className = "section-kicker";
+  const guideType = {
+    condition: "Condition guide",
+    medicine: "Medicine guide",
+    wellness: "Wellness guide",
+    "otc-condition": "OTC condition guide",
+    "otc-medicine": "OTC medicine guide",
+  };
+  addText("div", guideType[entry.type] || "Health guide", header).className = "section-kicker";
   addText("h1", entry.title, header);
   addText("p", entry.summary, header);
   container.append(header);

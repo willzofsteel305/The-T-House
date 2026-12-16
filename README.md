@@ -1,6 +1,6 @@
 # the-vision
 
-Static pharmacy-themed website for **The T house**, built with HTML, CSS, and vanilla JavaScript for GitHub Pages.
+Static pharmacy education website for **The T house**, built with HTML, CSS, and vanilla JavaScript for GitHub Pages.
 
 ## Structure
 
@@ -9,8 +9,8 @@ Static pharmacy-themed website for **The T house**, built with HTML, CSS, and va
 - `assets/css/` — shared styling and the pharmacy theme
 - `assets/js/` — shared and page-specific scripts, including health library search, guide rendering, calculators, symptom navigation, and article data
 - `assets/images/` — favicon, profile, and social preview image assets
-- `data/projects.json` — source of truth for project cards
-- `assets/js/health-data.js` — source of truth for condition, medicine, and wellness articles
+- `assets/js/health-data.js` — source of truth for general condition, medicine, and wellness articles
+- `assets/js/otc-data.js` — source of truth for common OTC condition and medicine learning guides
 
 ## Local usage
 
@@ -26,13 +26,13 @@ Then open `http://localhost:8080`.
 
 ## Updating care information
 
-Use `health-library.html` to search the health library by condition, medicine, symptom, or wellness topic. Each result links to a shareable guide rendered by `health-entry.html`. The `academy.html` page has introductory lessons and practice cases; `health-tools.html` contains educational calculators, a library-grounded guide finder, and a non-diagnostic symptom navigator; `resources.html` lists external support services. Update articles in `assets/js/health-data.js`; keep medical content general, link to authoritative resources, and do not present it as a substitute for professional advice.
+Use `health-library.html` to search health and OTC guides by condition, medicine, symptom, or wellness topic. Each result links to a shareable guide rendered by `health-entry.html`. The `academy.html` page has introductory lessons and practice cases; `health-tools.html` contains educational calculators, a library-grounded guide finder, and a non-diagnostic symptom navigator; `resources.html` links to the BNF, eMC and external support services. Keep dose examples clearly scoped, link to current authoritative resources and product information, and do not present educational content as personalised advice. Always check the current BNF, eMC, NHS guidance and product leaflet before using medicine information in practice.
 
 The health tools run entirely in the browser. The educator matches questions to existing articles and does not use a generative AI service. Calculator inputs and navigator answers are not stored or sent to a service. User accounts and health tracking are not implemented.
 
 ## Contact form behavior
 
-`contact.html` submits messages directly to Formspree without opening an email app:
+`contact.html` submits site feedback directly to Formspree without opening an email app; it is not a clinical advice channel:
 
 - validates required fields client-side
 - includes a honeypot field + minimum submit delay as lightweight spam protection
@@ -51,8 +51,8 @@ The endpoint IDs are configured in `assets/js/contact.js`. Each Formspree form m
 ## Quick manual QA checklist
 
 - Verify all footer links resolve (no `#` placeholders)
-- Verify care page content and internal links
-- Search for a condition, symptom, medicine, and wellness topic in the health library
+- Verify learning path content and internal links
+- Search for a condition, OTC medicine, symptom, and wellness topic in the health library
 - Check academy category links and reveal a case-study answer
 - Test each calculator with ordinary values and boundary/invalid values
 - Try a cough pathway in the symptom navigator and a medicine question in the guide finder

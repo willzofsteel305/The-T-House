@@ -6,10 +6,11 @@
   const groups = {
     condition: document.getElementById("condition-results"),
     medicine: document.getElementById("medicine-results"),
+    "otc-medicine": document.getElementById("otc-medicine-results"),
     wellness: document.getElementById("wellness-results"),
   };
 
-  if (!searchInput || !filterInput || !clearButton || !count || !Array.isArray(window.healthEntries)) return;
+  if (!searchInput || !filterInput || !clearButton || !count || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
   const entries = window.healthEntries;
   const initialQuery = new URLSearchParams(window.location.search).get("q");
   if (initialQuery) searchInput.value = initialQuery;
@@ -66,7 +67,8 @@
   }
 
   entries.forEach((entry, index) => {
-    groups[entry.type].append(createCard(entry, index));
+    const group = entry.type === "otc-condition" ? groups.condition : groups[entry.type];
+    group.append(createCard(entry, index));
   });
 
   function filterEntries() {
@@ -85,7 +87,10 @@
           ...entry.sections.flatMap(([heading, description]) => [heading, description]),
         ].join(" ").toLocaleLowerCase();
         const matchesQuery = queryTerms.every((term) => searchableText.includes(term));
-        const isVisible = (selectedType === "all" || selectedType === type) && matchesQuery;
+        const matchesType = selectedType === "all"
+          || (selectedType === "condition" && ["condition", "otc-condition"].includes(entry.type))
+          || entry.type === selectedType;
+        const isVisible = matchesType && matchesQuery;
         card.hidden = !isVisible;
         if (isVisible) {
           groupCount += 1;
