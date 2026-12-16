@@ -1,4 +1,24 @@
 (() => {
+  const otcConsultGuideSlugs = {
+    "Allergic conjunctivitis": "conjunctivitis-allergic",
+    "Dry eyes": "dry-eye",
+    "Painful oral lesions": "mouth-ulcers",
+    "Gingivitis and gum disease": "gingivitis",
+    "Diarrhoea": "diarrhoea",
+    "Constipation": "constipation",
+    "Irritable bowel syndrome (IBS)": "irritable-bowel-syndrome",
+    "Impetigo": "impetigo",
+    "Corns and calluses": "corns-and-calluses",
+    "Bites and stings": "insect-bite-management",
+    "Warts": "warts-and-verrucae",
+    "Verrucas": "warts-and-verrucae",
+    "Cold sores": "cold-sores",
+    "Motion sickness": "motion-sickness",
+    "Nausea and vomiting": "nausea-and-vomiting",
+    "Low back pain": "acute-low-back-pain",
+    "Shoulder pain": "shoulder-conditions",
+  };
+
   const clinicalCondition = (title, summary, keywords, sections, sourceTitle, sourceUrl) => ({
     type: "otc-condition",
     title,
@@ -12,7 +32,14 @@
       ["Treatment", sections[4]],
       ["Counselling", sections[5]],
       ["Safety netting", sections[6]],
-      ["Trusted guide", sourceTitle, sourceUrl],
+      ["NHS reference", sourceTitle, sourceUrl],
+      [
+        "OTC Consult source",
+        `Open the OTC Consult guide for ${title}; full guidance may require free registration.`,
+        otcConsultGuideSlugs[title]
+          ? `https://otcconsult.co.uk/conditions/${otcConsultGuideSlugs[title]}`
+          : "https://otcconsult.co.uk/conditions",
+      ],
     ],
   });
 
@@ -76,8 +103,8 @@
       "Viral/bacterial conjunctivitis, dry eye, blepharitis, contact-lens reaction, foreign body, keratitis or uveitis.",
       "Urgent same-day assessment for eye pain, photophobia, reduced/changed vision, very red eye, corneal changes or contact-lens wearer with a painful red eye. 999 for sudden sight loss or serious eye injury.",
       "Both eyes? Itch versus pain, discharge, vision and light sensitivity? Seasonal/animal/dust exposure, rhinitis/asthma, contact lenses, cosmetics, new drops, medicines, pregnancy and previous allergies?",
-      "Reduce exposure to triggers; cool compresses and lubricating drops may soothe. A pharmacist can recommend an appropriate antihistamine eye drop or oral allergy treatment after checking age, pregnancy and other medicines.",
-      "Do not rub eyes; wash hands and avoid sharing towels. Remove contact lenses until symptoms resolve and follow lens-care advice. Use drops only as labelled and avoid touching the bottle tip to the eye.",
+      "Reduce exposure to triggers; cool compresses and lubricating drops may soothe. A pharmacist can recommend an appropriate antihistamine eye drop or oral allergy treatment after checking age, pregnancy and other medicines. Contact-lens users may need optometrist assessment to exclude lens-related disease.",
+      "Do not rub eyes; wash hands and avoid sharing towels. Remove contact lenses until symptoms resolve and follow lens-care advice. Check pregnancy before OTC eye drops because many are not licensed for use in pregnancy; seek professional advice instead of self-selecting.",
       "Seek urgent review for pain, photophobia, vision change or marked redness. If symptoms persist despite avoiding triggers and pharmacy treatment, or diagnosis is uncertain, consult an optometrist/GP.",
     ], "NHS: Conjunctivitis", "https://www.nhs.uk/conditions/conjunctivitis/"),
     clinicalCondition("Dry eyes", "A gritty or burning sensation can be caused by reduced tear film, environment, medicines or eye disease.", "dry eye gritty burning watery eyes screen contact lenses", [
@@ -119,10 +146,10 @@
     clinicalCondition("Diarrhoea", "Acute loose stools are often self-limiting; assess dehydration and infection warning signs first.", "diarrhoea diarrhea loose stool gastroenteritis dehydration blood", [
       "Passing loose/watery stools more often than usual, sometimes with cramps, nausea or vomiting. Ask frequency, duration and fluid intake.",
       "Viral/bacterial gastroenteritis, food poisoning, medicine adverse effect, IBS, inflammatory bowel disease, coeliac disease or overflow around constipation.",
-      "Urgent advice for blood/black stool, severe/localised abdominal pain, high fever, confusion, little urine, marked dizziness, inability to keep fluids down, or frail/immunocompromised patient. Review if >7 days or recent travel/antibiotics.",
+      "Urgent advice for blood/black stool, severe/localised abdominal pain, high fever, confusion, little urine, marked dizziness, inability to keep fluids down, or frail/immunocompromised patient. Adults should seek advice if not improving within 48 hours; NHS 111 advice is needed if diarrhoea lasts over 7 days or vomiting over 2 days.",
       "Start, frequency, blood/mucus, fever, pain, vomiting, urine and thirst? Travel, food/water, sick contacts, recent antibiotics, medicines/laxatives, bowel history, pregnancy, chronic illness, diet and hydration?",
-      "Prioritise frequent fluids; pharmacist can advise oral rehydration solution and exact mixing. Continue food as tolerated. Loperamide may be suitable for selected adults for short-term symptom control only after screening; follow pack, do not use >48 hours without advice, and avoid in red-flag illness.",
-      "Do not use loperamide with blood in stool and fever, severe pain, constipation or a swollen abdomen. Keep hands clean, avoid preparing food for others while ill, and check product age/pregnancy limits.",
+      "Prioritise frequent fluids; pharmacist can advise oral rehydration solution and exact mixing. Continue food as tolerated. Many adult episodes settle in 2–4 days. Loperamide is not routinely needed; selected adults may use it briefly for practical symptom control after screening and according to the product label.",
+      "Do not use loperamide with blood or mucus in stool, high fever, severe pain, constipation or a swollen abdomen. Stop and seek advice if no improvement within 48 hours. Keep hands clean, avoid preparing food for others while ill, and check product age/pregnancy limits.",
       "Seek urgent help for dehydration, blood, severe pain or inability to retain fluids. Contact a clinician if symptoms last over 7 days, worsen, follow antibiotics/travel, or the patient is high-risk.",
     ], "NHS: Diarrhoea and vomiting", "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"),
     clinicalCondition("Constipation", "Hard or infrequent stools and straining may respond to lifestyle measures, but new or persistent change needs assessment.", "constipation hard stool straining bloating bowel laxative", [
@@ -130,8 +157,8 @@
       "Low fluid/fibre/activity, medicine effect (opioids, iron, anticholinergics), IBS, hypothyroidism, pregnancy, pelvic-floor dysfunction, faecal impaction or bowel obstruction.",
       "Urgent care for severe abdominal pain/distension, vomiting, inability to pass stool or wind, fever or significant rectal bleeding. Prompt GP review for blood, unexplained weight loss, tiredness/pallor, new persistent bowel-habit change, family history bowel cancer or failure of treatment.",
       "Usual pattern and change, last stool, pain, bloating, vomiting, blood, wind and duration? Fluid/fibre/activity, toileting routine, privacy, mobility, pregnancy, medicines/supplements, diet changes and previous bowel disease?",
-      "Gradually increase fibre if suitable, drink enough, keep active and allow unhurried toilet time. If needed, pharmacist can select a short course of laxative based on stool type and history; follow product label and reassess rather than prolonged unsupervised use.",
-      "Increase fibre gradually to reduce gas; some people with IBS need tailored advice. Do not strain or delay the urge. Ask before laxatives in pregnancy, children, kidney/heart disease or with other medicines; avoid if obstruction symptoms.",
+      "Gradually increase fibre if suitable, drink enough, keep active and allow unhurried toilet time. If lifestyle measures are not enough, a pharmacist may suggest a bulk-forming laxative with adequate fluid; if stools remain hard, an osmotic laxative such as macrogol may be considered. Follow the specific product label.",
+      "Laxatives work over different time frames: bulk-forming and osmotic options can take 1–3 days. Reduce or stop once stools are soft and passing comfortably, following the product advice. Increase fibre gradually; ask a pharmacist before use in pregnancy, children, kidney/heart disease or with other medicines. Opioid-related constipation may need a different clinician-guided plan.",
       "Seek review if regular/recurrent, not improving with appropriate treatment, or accompanied by blood, weight loss or pain. Urgent assessment for obstruction symptoms or severe abdominal pain.",
     ], "NHS: Constipation", "https://www.nhs.uk/conditions/constipation/"),
     clinicalCondition("Irritable bowel syndrome (IBS)", "IBS is a chronic pattern diagnosed clinically after considering other causes; new alarm symptoms should not be attributed to IBS.", "IBS irritable bowel syndrome cramps bloating constipation diarrhoea", [
@@ -139,8 +166,8 @@
       "Coeliac disease, inflammatory bowel disease, infection, endometriosis, colorectal disease, food intolerance or medicine effects. IBS should not be assumed without appropriate assessment.",
       "Prompt GP assessment for rectal bleeding/bloody diarrhoea, unexplained weight loss, abdominal lump, anaemia/pallor/palpitations, persistent nocturnal symptoms, fever or new symptoms at older age. Severe acute pain/dehydration needs urgent care.",
       "Pattern, duration, relation to meals/stool, bowel habit, night symptoms, blood/weight change? Food and symptom diary, fibre/FODMAP use, caffeine/alcohol, stress/sleep, activity, menstrual/pelvic symptoms, medicines, family history and prior tests?",
-      "If diagnosed, regular meals, fluids, activity, sleep/stress support and a symptom diary can help. Diet changes (including low-FODMAP) should be guided by a registered dietitian; a pharmacist/GP can discuss symptom-targeted options after checking subtype and contraindications.",
-      "Avoid broad restrictive diets without professional guidance. Introduce fibre gradually and consider soluble rather than bran fibre if advised. IBS symptoms vary; review medicines before using laxatives, antidiarrhoeals or antispasmodics.",
+      "IBS is a chronic diagnosis; first-time or atypical symptoms need clinical assessment rather than self-treatment. If established, regular meals, fluids, activity, sleep/stress support and a symptom diary can help. Diet changes (including low-FODMAP) should be dietitian-guided; a pharmacist/GP can discuss symptom-targeted options and confirm product licence.",
+      "Avoid broad restrictive diets without professional guidance. Introduce fibre gradually and consider soluble rather than bran fibre if advised. Check the specific product's age/indication: OTC IBS-loperamide products may be restricted to adults (18+). Review medicines before laxatives, antidiarrhoeals or antispasmodics.",
       "Book GP review for persistent or changing symptoms and any alarm sign; do not self-manage bleeding, weight loss, anaemia or a new bowel change as IBS. Seek urgent help for severe pain or dehydration.",
     ], "NHS: Irritable bowel syndrome (IBS)", "https://www.nhs.uk/conditions/irritable-bowel-syndrome-ibs/"),
     clinicalCondition("Haemorrhoids (piles)", "Anal swelling or bleeding may be haemorrhoids, but rectal bleeding must not automatically be attributed to piles.", "haemorrhoids piles anal itch pain bleeding lump", [
