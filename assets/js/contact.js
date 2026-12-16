@@ -1,7 +1,6 @@
 const MIN_HUMAN_TIME_MS = 2500;
 const FORM_ENDPOINTS = {
   "willzofsteel305@gmail.com": "https://formspree.io/f/xaejelap",
-  "psychomillz@proton.me": "https://formspree.io/f/xdezepyl",
 };
 
 function setFormStatus(statusNode, message, type = "info") {
@@ -115,7 +114,7 @@ function initContactForm() {
       console.error("Failed to submit contact form", error);
       setFormStatus(
         status,
-        "Your message could not be sent. Please try again or email us using the addresses listed on this page.",
+        "Your message could not be sent. Please try again or email us using the address listed on this page.",
         "error"
       );
     } finally {

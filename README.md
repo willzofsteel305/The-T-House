@@ -4,7 +4,7 @@ Static pharmacy education website for **The T house**, built with HTML, CSS, and
 
 ## Structure
 
-- `index.html`, `about.html`, `projects.html`, `contact.html`, `health-library.html`, `health-entry.html`, `academy.html`, `health-tools.html`, `resources.html` — site pages
+- `index.html`, `about.html`, `contact.html`, `health-library.html`, `health-entry.html`, `academy.html`, `health-tools.html`, `resources.html` — site pages
 - `404.html` — custom not-found page for GitHub Pages
 - `assets/css/` — shared styling and the pharmacy theme
 - `assets/js/` — shared and page-specific scripts, including health library search, guide rendering, calculators, symptom navigation, and article data
@@ -38,7 +38,7 @@ The health tools run entirely in the browser. The educator matches questions to 
 - includes a honeypot field + minimum submit delay as lightweight spam protection
 - routes each selected inbox to its own Formspree endpoint
 - reports success and failure states in-page
-- lists both email addresses as direct `mailto:` links
+- lists the site feedback email as a direct `mailto:` link
 
 The endpoint IDs are configured in `assets/js/contact.js`. Each Formspree form must be active and configured to deliver to its corresponding verified inbox.
 
@@ -51,7 +51,7 @@ The endpoint IDs are configured in `assets/js/contact.js`. Each Formspree form m
 ## Quick manual QA checklist
 
 - Verify all footer links resolve (no `#` placeholders)
-- Verify learning path content and internal links
+- Verify navigation and internal links
 - Search for a condition, OTC medicine, symptom, and wellness topic in the health library
 - Check academy category links and reveal a case-study answer
 - Test each calculator with ordinary values and boundary/invalid values
