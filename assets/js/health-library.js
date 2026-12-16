@@ -5,12 +5,13 @@
   const count = document.getElementById("health-result-count");
   const groups = {
     condition: document.getElementById("condition-results"),
+    "otc-condition": document.getElementById("otc-condition-results"),
     medicine: document.getElementById("medicine-results"),
     "otc-medicine": document.getElementById("otc-medicine-results"),
     wellness: document.getElementById("wellness-results"),
   };
 
-  if (!searchInput || !filterInput || !clearButton || !count || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
+  if (!searchInput || !filterInput || !clearButton || !count || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
   const entries = window.healthEntries;
   const initialQuery = new URLSearchParams(window.location.search).get("q");
   if (initialQuery) searchInput.value = initialQuery;
@@ -32,6 +33,11 @@
     article.dataset.entryIndex = entryIndex;
     article.id = entryId(entry);
 
+    const guideLink = document.createElement("a");
+    guideLink.className = "health-full-guide";
+    guideLink.href = `health-entry.html?article=${encodeURIComponent(article.id)}`;
+    guideLink.textContent = "Open full guide";
+
     const details = document.createElement("details");
     const summary = document.createElement("summary");
     summary.append(textElement("span", entry.title));
@@ -40,11 +46,6 @@
 
     const content = document.createElement("div");
     content.className = "health-card-content";
-    const guideLink = document.createElement("a");
-    guideLink.className = "health-full-guide";
-    guideLink.href = `health-entry.html?article=${encodeURIComponent(article.id)}`;
-    guideLink.textContent = "Open full guide";
-    content.append(guideLink);
     entry.sections.forEach(([heading, description, url]) => {
       const section = document.createElement("section");
       section.append(textElement("h3", heading));
@@ -63,12 +64,12 @@
 
     details.append(content);
     article.append(details);
+    article.append(guideLink);
     return article;
   }
 
   entries.forEach((entry, index) => {
-    const group = entry.type === "otc-condition" ? groups.condition : groups[entry.type];
-    group.append(createCard(entry, index));
+    groups[entry.type].append(createCard(entry, index));
   });
 
   function filterEntries() {

@@ -47,6 +47,13 @@
               </p>
             </header>
 
+            <nav class="tool-jump" aria-label="Health library sections">
+              <a href="#otc-conditions">OTC conditions</a>
+              <a href="#otc-medicines">OTC medicines</a>
+              <a href="#conditions">Other conditions</a>
+              <a href="#medicines">Other medicines</a>
+            </nav>
+
             <section class="health-search-panel" aria-label="Search health information">
               <label for="health-search">What would you like to know?</label>
               <div class="health-search-controls">
@@ -59,6 +66,7 @@
                 <select id="health-filter">
                   <option value="all">Everything</option>
                   <option value="condition">Conditions</option>
+                  <option value="otc-condition">OTC conditions</option>
                   <option value="medicine">Medicines</option>
                   <option value="otc-medicine">OTC medicines</option>
                   <option value="wellness">Wellness</option>
@@ -83,10 +91,18 @@
 
             <section class="health-group" id="conditions">
               <header class="health-group-heading">
-                <div><div class="section-kicker">Understand your health</div><h2 class="section-title">Conditions</h2></div>
+                <div><div class="section-kicker">Understand your health</div><h2 class="section-title">Other health conditions</h2></div>
                 <p class="section-subtitle">Straightforward introductions and guidance on when to get help.</p>
               </header>
               <div class="health-card-grid" id="condition-results"></div>
+            </section>
+
+            <section class="health-group" id="otc-conditions">
+              <header class="health-group-heading">
+                <div><div class="section-kicker">Self-care reference</div><h2 class="section-title">Common OTC conditions</h2></div>
+                <p class="section-subtitle">Open a guide for symptoms, red flags, adult treatment examples and counselling.</p>
+              </header>
+              <div class="health-card-grid" id="otc-condition-results"></div>
             </section>
 
             <section class="health-group" id="medicines">
@@ -100,7 +116,7 @@
             <section class="health-group" id="otc-medicines">
               <header class="health-group-heading">
                 <div><div class="section-kicker">Self-care reference</div><h2 class="section-title">Common OTC medicines</h2></div>
-                <p class="section-subtitle">Adult example doses, usual duration limits and key cautions. Check the specific product label before use.</p>
+                <p class="section-subtitle">Click a guide for indications, adult example doses, duration limits, contraindications and counselling.</p>
               </header>
               <div class="health-card-grid" id="otc-medicine-results"></div>
             </section>

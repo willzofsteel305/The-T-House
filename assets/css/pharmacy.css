@@ -655,7 +655,7 @@ select option {
 
 .health-full-guide {
   display: inline-flex;
-  margin-bottom: 0.1rem;
+  margin: 0 1.3rem 1.2rem;
   font-size: 0.79rem;
   font-weight: 600;
 }
