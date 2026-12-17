@@ -1,17 +1,148 @@
 (() => {
+  const cksReferences = {
+    Asthma: ["Asthma", "https://cks.nice.org.uk/topics/asthma/"],
+    "High blood pressure (hypertension)": ["Hypertension", "https://cks.nice.org.uk/topics/hypertension/"],
+    "Type 2 diabetes": ["Diabetes - type 2", "https://cks.nice.org.uk/topics/diabetes-type-2/"],
+    Anxiety: ["Generalized anxiety disorder", "https://cks.nice.org.uk/topics/generalized-anxiety-disorder/"],
+    Depression: ["Depression", "https://cks.nice.org.uk/topics/depression/"],
+    "Hay fever": ["Allergic rhinitis", "https://cks.nice.org.uk/topics/allergic-rhinitis/"],
+    "Eczema (atopic eczema)": ["Eczema - atopic", "https://cks.nice.org.uk/topics/eczema-atopic/"],
+    Migraine: ["Migraine", "https://cks.nice.org.uk/topics/migraine/"],
+    "Acid reflux (GORD)": ["Dyspepsia - proven GORD", "https://cks.nice.org.uk/topics/dyspepsia-proven-gord/"],
+    COPD: ["Chronic obstructive pulmonary disease", "https://cks.nice.org.uk/topics/chronic-obstructive-pulmonary-disease/"],
+  };
+  const bnfReferences = {
+    Asthma: ["Asthma, chronic", "https://bnf.nice.org.uk/treatment-summaries/asthma-chronic/"],
+    "High blood pressure (hypertension)": ["Hypertension", "https://bnf.nice.org.uk/treatment-summaries/hypertension/"],
+    "Type 2 diabetes": ["Type 2 diabetes", "https://bnf.nice.org.uk/treatment-summaries/type-2-diabetes/"],
+    Depression: ["Depression", "https://bnf.nice.org.uk/treatment-summaries/depression/"],
+    Migraine: ["Migraine", "https://bnf.nice.org.uk/treatment-summaries/migraine/"],
+    "Acid reflux (GORD)": ["Gastro-oesophageal reflux disease", "https://bnf.nice.org.uk/treatment-summaries/gastro-oesophageal-reflux-disease/"],
+    COPD: ["Chronic obstructive pulmonary disease", "https://bnf.nice.org.uk/treatment-summaries/chronic-obstructive-pulmonary-disease/"],
+  };
+  const otcConsultReferences = {
+    "Acid reflux (GORD)": ["Heartburn (reflux)", "https://otcconsult.co.uk/conditions/heartburn-reflux"],
+    "Hay fever": ["Allergic rhinitis", "https://otcconsult.co.uk/conditions"],
+    Migraine: ["Migraine", "https://otcconsult.co.uk/conditions"],
+  };
+  const conditionReview = {
+    Asthma: {
+      differentials: "COPD, inducible laryngeal obstruction, dysfunctional breathing, viral infection, post-nasal drip, reflux, anxiety/panic, heart failure or another cardiac cause. Wheeze alone does not confirm asthma; diagnosis should be supported by appropriate clinical assessment and objective testing.",
+      questions: "When did symptoms start and how often do they occur? Daytime, night-time, exercise or work triggers; wheeze, cough, chest tightness, breathlessness, reliever use and response, missed preventer doses, oral steroid courses, emergency visits or admissions? Ask about inhaler technique, written action plan, smoking/vaping, allergens, occupation, pets, mould, rhinitis/eczema, pregnancy, medicines (including beta-blockers/NSAIDs), and how symptoms affect sleep, school/work and activity.",
+      redFlags: "Call 999 for severe breathing difficulty, inability to speak in sentences, exhaustion, blue/grey lips, collapse, confusion or a rapidly worsening attack. Follow the person's asthma action plan and emergency instructions; do not delay emergency help if the reliever is not working or symptoms are severe. Urgent same-day clinical review is needed for worsening symptoms, repeated reliever use beyond the plan, or poor response.",
+      treatment: "Asthma treatment is prescribed and reviewed against current NICE/BTS/SIGN guidance. It commonly includes an inhaled corticosteroid-containing preventer and an appropriate reliever strategy; the right regimen depends on age, diagnosis and control. Do not advise a patient to rely on a short-acting reliever alone or to change treatment without their clinician. Check inhaler technique, adherence, prescription access and a written action plan at reviews.",
+      counselling: "Explain the difference between preventer and reliever, demonstrate and recheck technique, and discuss a spacer where appropriate for the device. Rinse and spit after inhaled corticosteroids. Encourage smoking cessation and exposure reduction without blame; address occupational triggers, vaccination and comorbid rhinitis. Do not stop a preventer because symptoms have improved unless the prescriber reviews the plan.",
+      safetyNet: "Arrange routine review if symptoms are not controlled, the reliever is needed more often, night waking/activity limitation occurs, or there has been an exacerbation. After an attack, ensure timely follow-up and an updated action plan. Emergency help for severe attack signs; seek same-day advice for deterioration or poor response.",
+    },
+    "High blood pressure (hypertension)": {
+      differentials: "White-coat or masked hypertension, measurement error, transient elevation from pain/anxiety/illness, medicine or substance effects (for example NSAIDs, decongestants, stimulants, corticosteroids, excess alcohol), kidney disease, endocrine causes, pregnancy-related hypertension or secondary hypertension. A single reading does not establish a diagnosis.",
+      questions: "What were the readings, where/when measured, cuff/device and technique? Any repeat or home/ambulatory measurements? Ask about chest pain, breathlessness, severe headache, visual or neurological symptoms, pregnancy/postpartum status, kidney/cardiovascular disease, diabetes, family history, medicines/supplements/recreational drugs, smoking, alcohol, salt, activity, sleep, stress and barriers to medicines or follow-up.",
+      redFlags: "A very high reading (around 180/120 mmHg or above) with new confusion, chest pain, heart-failure symptoms, acute kidney symptoms, retinal/visual changes or focal neurological signs needs same-day emergency assessment; call 999 for suspected stroke, heart attack, severe breathlessness or collapse. A high number without acute symptoms still needs prompt clinician assessment, not self-adjustment of medicines.",
+      treatment: "Confirm elevated clinic readings with ambulatory or home monitoring as advised and assess cardiovascular risk and possible organ damage. Management may include tailored lifestyle changes and prescribed antihypertensives, with monitoring for effects and interactions. Take medicines as prescribed; do not start, stop or alter doses based on one home reading unless the clinician's plan says to.",
+      counselling: "Use a validated upper-arm monitor and correct cuff; rest quietly, sit with back supported and arm at heart level, and record readings as the clinician instructs. Discuss realistic salt reduction, activity, weight support where appropriate, smoking cessation and alcohol reduction. Review adherence, side effects, medicine access and pregnancy plans; some antihypertensives are unsafe in pregnancy.",
+      safetyNet: "Keep planned blood-pressure, kidney-function and medicine reviews. Share repeated high readings with the clinical team rather than changing doses independently. Seek urgent same-day care for markedly high readings with concerning symptoms; call 999 for acute stroke/heart attack symptoms.",
+    },
+    "Type 2 diabetes": {
+      differentials: "Type 1 diabetes or latent autoimmune diabetes, steroid- or medicine-induced hyperglycaemia, pancreatic disease, gestational diabetes, and transient hyperglycaemia during acute illness. Symptoms and a home glucose reading alone do not establish diagnosis; diagnostic testing and clinical assessment are needed.",
+      questions: "Thirst, urination, weight change, fatigue, blurred vision, infections or slow healing; onset and severity? Ask about current medicines, glucose/HbA1c monitoring plan, hypo/hyperglycaemia episodes, food and drink, activity, sleep, smoking, alcohol, foot/eye/kidney/heart checks, mood, pregnancy plans, cultural or financial barriers and support with self-management.",
+      redFlags: "Urgent same-day assessment for marked thirst/urination with vomiting, abdominal pain, dehydration, rapid/deep breathing, fruity breath, confusion or drowsiness (possible DKA/HHS), or a severe/recurrent hypo. Call 999 for unconsciousness, seizure, inability to swallow safely, severe breathing difficulty or collapse. New diabetes symptoms with rapid weight loss or acute illness need prompt medical assessment.",
+      treatment: "Care is individualised and can include structured education, nutrition/activity support, cardiovascular risk reduction and glucose-lowering medicines chosen for comorbidities, kidney function, pregnancy and patient preference. Monitoring and screening include HbA1c, blood pressure, kidney function/urine albumin, eyes, feet and cardiovascular risk. Do not start, stop or adjust medicine without the diabetes team.",
+      counselling: "Know each medicine's purpose and sick-day instructions; ask the diabetes team what to do during vomiting, dehydration, fasting or surgery. Recognise and treat hypoglycaemia if at risk and carry fast-acting glucose where advised. Encourage regular foot checks, eye screening, smoking cessation and practical, non-stigmatising dietary/activity support.",
+      safetyNet: "Arrange prompt assessment for symptoms of new diabetes and keep routine reviews/screening. Follow the personalised hypo and sick-day plan. Urgent help for repeated vomiting, dehydration, confusion, breathing changes, severe hypo or rapid deterioration.",
+    },
+    Anxiety: {
+      differentials: "Depression, panic disorder, trauma-related conditions, OCD, adjustment disorder, medication/substance effects, hyperthyroidism, arrhythmia, asthma or other physical illness. Anxiety can coexist with physical illness; do not assume palpitations or breathlessness are psychological without assessing concerning features.",
+      questions: "What worries you, for how long and how difficult is it to control? Effect on sleep, work/study, relationships and daily tasks; panic episodes, avoidance, physical symptoms, low mood, trauma, self-harm thoughts and safety? Ask about caffeine/energy drinks, alcohol, nicotine, recreational substances, medicines, physical health, caring/work pressures, social support, culture/language needs and what help the person prefers.",
+      redFlags: "Ask directly and sensitively about suicidal thoughts, intent, plans, self-harm, harm to others, psychosis and ability to stay safe. Imminent danger or inability to maintain safety requires emergency support (999/A&E). New severe chest pain, collapse, marked breathlessness or neurological symptoms need urgent physical-health assessment.",
+      treatment: "Assessment should consider severity, duration, impairment, comorbid depression/substance use and patient preference. Evidence-based options may include guided self-help, psychological therapy such as CBT, or prescribed medication with review. Do not self-start another person's medicine or stop prescribed treatment abruptly.",
+      counselling: "Agree a manageable support plan and follow-up. Explain that sleep routine, regular activity, breathing/relaxation practices, reducing excess caffeine and alcohol, and social support may help but are not substitutes for care when symptoms are significant. Discuss medicine onset, adverse effects and withdrawal with the prescriber; avoid judgement about coping strategies.",
+      safetyNet: "Seek GP/mental-health support when worry is persistent, worsening or impairing life. If risk increases, thoughts of self-harm emerge, or the person cannot stay safe, contact urgent crisis support or 999/A&E. For urgent mental-health help in England, NHS 111 can route callers to local services.",
+    },
+    Depression: {
+      differentials: "Bipolar disorder, grief/adjustment reaction, anxiety/PTSD, substance or medicine effects, hypothyroidism, anaemia, sleep disorders and other physical illness. Ask about past periods of unusually elevated/irritable mood or reduced need for sleep before assuming unipolar depression.",
+      questions: "Low mood or loss of interest, duration, daily pattern and impact? Sleep, appetite, energy, concentration, guilt/hopelessness, agitation/slowing, functioning and previous episodes/treatment? Ask directly about self-harm/suicidal thoughts, intent, plans, access to means and protective supports. Include alcohol/substances, physical health/medicines, pregnancy/postpartum, relationships, bereavement, work/finances, isolation and personal treatment preferences.",
+      redFlags: "Immediate risk of suicide/self-harm, inability to care for basic needs, psychotic symptoms, mania, severe agitation or risk to others requires urgent same-day mental-health assessment; call 999/A&E if danger is imminent. Sudden confusion or severe physical symptoms need urgent medical assessment.",
+      treatment: "Offer assessment and a collaborative plan based on severity, duration, risk, previous response and preference. Options may include guided self-help, talking therapies, antidepressant medicine or combined treatment. Monitor response, adverse effects and suicidality, especially after starting/changing treatment. Do not stop an antidepressant suddenly without prescriber advice.",
+      counselling: "Listen without judgement, agree a practical follow-up and identify trusted support. Explain that sleep, gentle activity and connection can support recovery but are not a substitute for treatment. For antidepressants, discuss time to benefit, common adverse effects, interactions and gradual tapering only with the prescriber.",
+      safetyNet: "Arrange review if symptoms persist, worsen or function declines; make a clear crisis plan. If suicidal intent, self-harm risk, psychosis or inability to stay safe develops, use urgent crisis services or 999/A&E. Encourage the person not to remain alone if immediate risk.",
+    },
+    "Hay fever": {
+      differentials: "Non-allergic rhinitis, viral cold, sinusitis, medication-related rhinitis, nasal polyps, conjunctivitis or asthma. A seasonal trigger and itchy eyes/nose support allergy but do not prove it.",
+      questions: "Which symptoms dominate (nose, eyes, cough/wheeze), when they occur, duration and effect on sleep/work? Pollen, pets, dust, mould, outdoor/work exposures, smoking/vaping, asthma/eczema, contact lenses, pregnancy/breastfeeding, age, medicines, kidney/liver conditions and previous response or side effects from antihistamines/sprays?",
+      redFlags: "Call 999 for tongue/throat swelling, severe breathing difficulty, collapse or suspected anaphylaxis. Urgent assessment for significant wheeze/breathlessness, eye pain or vision change, severe facial pain/swelling, high fever, one-sided persistent symptoms or recurrent nosebleeds.",
+      treatment: "Reduce exposure where practical; a pharmacist can help choose a single appropriate treatment based on dominant symptoms, age, pregnancy and comorbidities, such as a non-sedating antihistamine, intranasal corticosteroid or suitable eye drop. Persistent or severe symptoms need clinician review; check product licences and avoid duplicate combination remedies.",
+      counselling: "Use nasal spray consistently and demonstrate technique: clear the nose, head slightly forward, aim away from the septum and sniff gently. Steroid sprays may take several days to work. Some antihistamines cause drowsiness; do not drive if affected. Avoid prolonged topical decongestant use and check interactions, pregnancy and contact-lens advice.",
+      safetyNet: "Ask a pharmacist/GP if symptoms affect sleep or daily life or are not controlled despite correct use. Seek urgent help for breathing difficulty, facial/throat swelling, eye pain/visual change or severe infection features.",
+    },
+    "Eczema (atopic eczema)": {
+      differentials: "Allergic/irritant contact dermatitis, psoriasis, fungal infection, scabies, seborrhoeic dermatitis, drug eruption and bacterial infection. Consider eczema herpeticum when painful rapidly worsening eczema develops clusters of blisters/erosions or punched-out lesions.",
+      questions: "Age and onset; distribution, itch/pain, sleep impact, flare pattern and skin infection signs? New soaps, cosmetics, detergents, gloves/metals, wet work, occupation, bathing and moisturising routine, asthma/allergies, family history, medicines, pregnancy, stress, smoking and previous treatments/adherence?",
+      redFlags: "Urgent same-day assessment for rapidly worsening painful eczema with clustered blisters/erosions, fever or feeling unwell (possible eczema herpeticum), widespread infection, rapidly spreading redness, facial/eye involvement or severe allergic reaction. Seek review for persistent, severe, infected or diagnostically uncertain rash.",
+      treatment: "Emollients are foundational and should be used regularly; prescribed topical corticosteroids are selected by site, age and flare severity. OTC hydrocortisone is limited to products and sites permitted by its label and should not be used on suspected infection/fungal disease or sensitive sites without professional advice. Refer uncontrolled or moderate/severe disease for clinical review.",
+      counselling: "Apply emollient frequently and after washing; smooth on rather than rubbing. Use a separate pump/tub where possible, and be aware emollient residue on clothing/bedding increases fire risk. If prescribed a topical steroid, demonstrate the amount, site, frequency and review/stop plan; do not undertreat a flare or use another person's steroid. Avoid known irritants and use soap substitute.",
+      safetyNet: "Arrange review if not improving with appropriate emollient/treatment, if sleep/function is affected, or if repeated flares need frequent steroid courses. Urgent same-day review for painful blistering, rapidly spreading infection, fever or eye/face involvement.",
+    },
+    Migraine: {
+      differentials: "Tension-type or cluster headache, medication-overuse headache, sinus/eye disease, infection/meningitis, stroke, subarachnoid haemorrhage, raised intracranial pressure, temporal arteritis or pregnancy-related causes. A changed pattern or new neurological symptoms require reassessment.",
+      questions: "Onset, duration, frequency, disability, location/quality and associated nausea, light/sound sensitivity? Aura type, timing and duration; any new or prolonged neurological deficit? Triggers, menstrual relationship, sleep, meals, hydration, caffeine, stress, work/screen ergonomics, analgesic/triptan days per month, pregnancy, cardiovascular risks, medicines and previous diagnosis/treatment response?",
+      redFlags: "Call 999 for thunderclap/worst-ever headache, new focal weakness/speech/vision loss, seizure, collapse, confusion, fever with stiff neck/rash or severe headache after significant head injury. Urgent assessment for first or atypical aura, persistent neurological deficit, pregnancy/postpartum new severe headache, cancer/immunosuppression, new headache over age 50 or progressive pattern.",
+      treatment: "For an established migraine pattern, a clinician/pharmacist can advise on an acute treatment appropriate to the person; treatment is usually taken early in an attack and preventive options considered for frequent/disabling attacks. Avoid frequent analgesic/triptan use because medication-overuse headache can develop. Do not start prescription migraine medicines without assessment.",
+      counselling: "A headache diary can record attacks, aura, menstrual association, triggers and medicine-use days. Encourage regular meals, fluids and sleep; identify individual triggers rather than restrictive diets. Discuss medicine contraindications, interactions, pregnancy plans and driving if symptoms impair vision/alertness.",
+      safetyNet: "Arrange GP review for frequent, worsening, disabling or treatment-resistant attacks, increasing medicine use, or a changing pattern. Emergency help for sudden severe onset, focal neurological deficit, seizure, meningism or collapse.",
+    },
+    "Acid reflux (GORD)": {
+      differentials: "Cardiac ischaemia, dyspepsia/peptic ulcer, biliary disease, oesophageal motility disorder, medication-induced irritation, functional heartburn or malignancy. Chest symptoms should not automatically be labelled reflux.",
+      questions: "Burning/regurgitation, onset, frequency, meal/posture relationship and response to treatments? Difficulty/pain swallowing, vomiting, bleeding, weight loss, anaemia or persistent cough/hoarseness? Ask about meal size/timing, personal food triggers, alcohol, smoking, pregnancy, weight changes, NSAIDs/other medicines, prior ulcer and cardiovascular risks.",
+      redFlags: "Call 999 for chest pain with breathlessness, sweating, faintness or pain spreading to arm/jaw. Prompt medical assessment for dysphagia/odynophagia, vomiting blood, black stools, persistent vomiting, unexplained weight loss, anaemia, abdominal mass or new persistent symptoms in an older adult.",
+      treatment: "For occasional uncomplicated symptoms, a pharmacist may advise an alginate/antacid for prompt relief; frequent symptoms may need clinician assessment and a time-limited acid-suppression trial. Non-prescription omeprazole has product-specific adult indications and course limits. Check interactions and do not continue repeated courses or long-term treatment without review.",
+      counselling: "Try smaller meals, avoid lying down for 2–3 hours after eating, elevate the head of the bed for night symptoms and identify personal (not assumed) food triggers. Antacids/alginate can affect absorption of other medicines; follow spacing instructions. Review NSAID use with a clinician rather than stopping prescribed medicines independently.",
+      safetyNet: "Seek GP review for symptoms frequent enough to need regular medicine, persistent symptoms, recurrence soon after treatment or any alarm feature. Emergency assessment for possible cardiac pain or gastrointestinal bleeding.",
+    },
+    COPD: {
+      differentials: "Asthma, bronchiectasis, heart failure, lung cancer, interstitial lung disease, pneumonia, pulmonary embolism, anaemia or deconditioning. COPD diagnosis requires compatible history and spirometry; smoking history alone is not diagnostic.",
+      questions: "Baseline and change in breathlessness, cough/sputum amount/colour, wheeze, exercise capacity, exacerbations, admissions, oxygen use and reliever response? Ask smoking/vaping and readiness to quit, work/dust/fume exposure, inhaler technique/adherence, action plan, vaccinations, activity, nutrition, mood, support at home and comorbid heart disease.",
+      redFlags: "Call 999 for severe breathlessness at rest, blue/grey lips, collapse, new confusion/drowsiness, chest pain or inability to speak. Urgent same-day assessment for rapid worsening, new fever, purulent/increased sputum, haemoptysis, oxygen significantly below the person's prescribed target or poor response to their exacerbation plan.",
+      treatment: "Care is based on confirmed diagnosis, symptoms, exacerbation history and lung function. It may include inhaled bronchodilators, pulmonary rehabilitation, vaccinations, smoking-cessation support and a personalised action plan; inhaled corticosteroids are appropriate only for selected patients. Do not alter inhalers or start antibiotics/oral steroids without the person's clinician/action plan.",
+      counselling: "Check inhaler technique and adherence, clarify the action plan, encourage smoking cessation support, activity within ability, vaccination and avoidance of occupational irritants. Discuss breathlessness management, nutrition and mood; ensure the patient knows when and how to obtain urgent help.",
+      safetyNet: "Contact the care team promptly for worsening baseline symptoms, increased reliever use or sputum changes. Use the exacerbation plan and seek same-day care if not responding. Call 999 for severe breathlessness, cyanosis, confusion, chest pain or collapse.",
+    },
+  };
+
   const condition = (title, summary, keywords, path, content) => ({
     type: "condition",
     title,
     summary,
     keywords,
     sections: [
-      ["What is it?", content[0]],
-      ["Symptoms", content[1]],
-      ["Risk factors", content[2]],
-      ["Treatment", content[3]],
-      ["Lifestyle advice", content[4]],
-      ["When to seek help", content[5]],
+      ["What is it?", conditionReview[title]?.definition || content[0]],
+      ["Symptoms", conditionReview[title]?.symptoms || content[1]],
+      ["Differential diagnoses to consider", conditionReview[title]?.differentials || "A clinician may consider other causes based on the symptoms, medical history and examination; this guide cannot diagnose the condition."],
+      ["Risk factors and context", conditionReview[title]?.riskFactors || content[2]],
+      ["Questions to ask (including lifestyle)", conditionReview[title]?.questions || "Ask about onset, duration, severity, associated symptoms, previous episodes and treatment response. Include relevant medicines, medical history, pregnancy where applicable, sleep, activity, diet, smoking/vaping, alcohol, work/home exposures and impact on daily life."],
+      ["Treatment and management", conditionReview[title]?.treatment || content[3]],
+      ["Counselling and self-management", conditionReview[title]?.counselling || content[4]],
+      ["Red flags and when to seek help", conditionReview[title]?.redFlags || content[5]],
+      ["Safety netting", conditionReview[title]?.safetyNet || "Seek clinical review if symptoms are new, persistent, worsening, recurrent or not responding to the agreed plan. Use emergency services for severe or rapidly worsening symptoms."],
       ["Further resources", `Read the NHS ${title} guide`, path.startsWith("http") ? path : `https://www.nhs.uk/conditions/${path}/`],
+      [
+        "OTC Consult reference",
+        otcConsultReferences[title]
+          ? `OTC Consult: ${otcConsultReferences[title][0]}; use the condition index if this link does not match your presentation.`
+          : "OTC Consult is focused on community-pharmacy OTC consultations; use its condition index to find relevant self-care guides. It is not a substitute for chronic-disease assessment or a prescriber's plan.",
+        otcConsultReferences[title]?.[1] || "https://otcconsult.co.uk/conditions",
+      ],
+      [
+        "NICE CKS reference",
+        `NICE CKS: ${cksReferences[title]?.[0] || "topic guidance"}. Confirm the topic scope and patient-group recommendations before applying it.`,
+        cksReferences[title]?.[1] || "https://cks.nice.org.uk/topics/",
+      ],
+      [
+        "BNF Treatment Summary reference",
+        bnfReferences[title]
+          ? `BNF Treatment Summary: ${bnfReferences[title][0]}. Professional reference; confirm current licensing, contraindications and patient-specific suitability.`
+          : "Use the BNF Treatment Summaries index to locate relevant medicine-class guidance; no condition-specific summary was identified for this topic.",
+        bnfReferences[title]?.[1] || "https://bnf.nice.org.uk/treatment-summaries/",
+      ],
     ],
   });
 
