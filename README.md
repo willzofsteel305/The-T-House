@@ -10,7 +10,7 @@ Static pharmacy education website for **The T house**, built with HTML, CSS, and
 - `assets/js/` — shared and page-specific scripts, including health library search, guide rendering, calculators, symptom navigation, and article data
 - `assets/images/` — favicon, profile, and social preview image assets
 - `assets/js/health-data.js` — source of truth for general condition, medicine, and wellness articles
-- `assets/js/otc-data.js` — source of truth for common OTC condition and medicine learning guides
+- `assets/js/otc-data.js` — source of truth for common OTC condition and medicine learning guides, including age/formulation-specific dose examples and contraindications
 - `assets/js/otc-condition-data.js` — source of truth for OTC condition assessment guides and safety-netting, with linked OTC Consult and NHS references
 
 ## Local usage
@@ -27,7 +27,7 @@ Then open `http://localhost:8080`.
 
 ## Updating care information
 
-Use `health-library.html` to search health and OTC guides by condition, medicine, symptom, or wellness topic. Each result links to a shareable guide rendered by `health-entry.html`. The `academy.html` page has introductory lessons and practice cases; `health-tools.html` contains educational calculators, a library-grounded guide finder, and a non-diagnostic symptom navigator; `resources.html` links to the BNF, eMC, OTC Consult and external support services. Keep dose examples clearly scoped, link to current authoritative resources and product information, and do not present educational content as personalised advice. Always check current OTC Consult guidance, the BNF, eMC, NHS guidance and product leaflet before using medicine information in practice.
+Use `health-library.html` to search health and OTC guides by condition, medicine, symptom, or wellness topic. Each result links to a shareable guide rendered by `health-entry.html`. The `academy.html` page has introductory lessons and practice cases; `health-tools.html` contains educational calculators, a library-grounded guide finder, and a non-diagnostic symptom navigator; `resources.html` links to the BNF, eMC, Stockley’s Interactions Checker, OTC Consult and external support services. Keep dose examples clearly scoped by age and formulation, link to current authoritative resources and product information, and do not present educational content as personalised advice. Always check current OTC Consult guidance, the BNF, eMC, NHS guidance and product leaflet before using medicine information in practice.
 
 The health tools run entirely in the browser. The educator matches questions to existing articles and does not use a generative AI service. Calculator inputs and navigator answers are not stored or sent to a service. User accounts and health tracking are not implemented.
 

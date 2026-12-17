@@ -15,6 +15,9 @@
     "Cold sores": "cold-sores",
     "Motion sickness": "motion-sickness",
     "Nausea and vomiting": "nausea-and-vomiting",
+    "Earwax build-up": "ear-wax-impaction",
+    "Otitis externa": "otitis-externa",
+    "Acute otitis media": "acute-otitis-media",
     "Low back pain": "acute-low-back-pain",
     "Shoulder pain": "shoulder-conditions",
   };
@@ -368,6 +371,33 @@
       "Check antacid interactions and spacing from other medicines. Bought omeprazole is not immediate relief and should not be continued beyond the pack's short course (commonly 14 days) without clinical advice. Avoid duplicate treatments and check pregnancy/medicines.",
       "Seek urgent help for possible cardiac pain or bleeding. Arrange GP review if symptoms are frequent, persist, worsen, recur quickly after OTC treatment or any swallowing/weight-loss alarm feature appears.",
     ], "NHS: Heartburn and acid reflux", "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"),
+    clinicalCondition("Earwax build-up", "Earwax is protective; consider treatment only when suspected build-up is causing symptoms and there are no ear warning signs.", "earwax wax blocked ear hearing loss fullness olive oil drops", [
+      "A blocked/full sensation, reduced hearing, tinnitus or mild discomfort may occur. Wax is common and symptoms alone do not prove impaction; avoid diagnosing wax without considering other causes.",
+      "Otitis externa/media, foreign body, eustachian tube dysfunction, sudden sensorineural hearing loss, perforated eardrum or another cause of hearing loss.",
+      "Urgent same-day assessment for sudden hearing loss, severe pain, discharge, bleeding, fever, significant dizziness, facial weakness or a very unwell person. Refer before drops if previous ear surgery, perforation, grommet, recurrent infection or uncertain diagnosis.",
+      "One or both ears; onset and hearing change (sudden or gradual)? Pain, discharge, dizziness, tinnitus, fever? Previous perforation, grommets, surgery or ear problems? Hearing aids/ear plugs, cotton-bud use, swimming, work noise, medicines and impact on daily life?",
+      "If symptoms are mild and wax is likely, a pharmacist may recommend a suitable wax-softening product. A common olive-oil example is 2–3 drops, 1–2 times daily for 5–7 days, only if the product is appropriate and there is no perforation/grommet or other exclusion. Professional removal may be needed.",
+      "Do not insert cotton buds, fingers, ear candles or devices into the canal; do not irrigate at home. Follow the specific product label because ingredients and age restrictions differ. Stop if pain, irritation, dizziness or hearing worsens.",
+      "Arrange review if symptoms do not improve after the product course, recur, or hearing remains reduced. Seek urgent assessment for sudden hearing loss, new pain/discharge, bleeding, fever or severe dizziness.",
+    ], "NHS: Earwax build-up", "https://www.nhs.uk/conditions/earwax-build-up/"),
+    clinicalCondition("Otitis externa", "Inflammation or infection of the outer ear canal; mild cases differ from moderate/severe infection and require screening for eardrum problems.", "otitis externa outer ear infection ear canal itch pain discharge acetic acid", [
+      "Often rapid-onset itching, pain or discharge, with tenderness when moving the outer ear or pressing the tragus; the canal may be red/swollen and hearing can feel muffled.",
+      "Acute otitis media, impacted wax, foreign body, eczema/contact dermatitis, fungal infection, trauma from cotton buds or (with severe pain) complications including mastoiditis.",
+      "Urgent same-day assessment for fever/systemic illness, severe or disproportionate pain, spreading redness/cellulitis, pus, significant canal swelling, new vertigo/facial weakness, swelling behind the ear or the ear pushed forwards. Lower threshold with diabetes or immunosuppression. Do not self-treat if perforation/grommet is known or suspected.",
+      "When did pain/itch/discharge start and how severe? Hearing change, fever, dizziness or swelling? Swimming/water exposure, cotton buds/earphones/hearing aids, scratching, eczema, diabetes/immunosuppression, previous perforation/grommets, medicines and allergies?",
+      "Keep the ear dry and avoid inserting anything. Mild symptoms in someone aged 12+ with an intact eardrum may be suitable for 2% acetic-acid ear spray after a pharmacist checks the product is appropriate; use only as its leaflet directs. Moderate/severe symptoms or diagnostic uncertainty need clinician assessment; antibiotic treatment is not a default OTC recommendation.",
+      "Do not use ear drops if eardrum perforation or grommet is possible unless a clinician says they are safe. Avoid swimming and cotton buds until settled. Ask a pharmacist about age-appropriate pain relief; see the linked medicine guides for formulation-specific doses and cautions.",
+      "Seek assessment if symptoms worsen, have not started improving within 72 hours, or are not resolved after the recommended course. Urgent review for fever, spreading redness, severe pain, new vertigo/facial weakness, or swelling behind the ear.",
+    ], "NHS inform: Otitis externa", "https://www.nhsinform.scot/illnesses-and-conditions/ears-nose-and-throat/otitis-externa"),
+    clinicalCondition("Acute otitis media", "Middle-ear infection often follows a cold; most cases improve without antibiotics, but age, severity and complications determine referral.", "ear infection middle ear otitis media earache fever child", [
+      "Ear pain, fever, reduced hearing/fullness or discharge if the eardrum perforates; young children may be irritable, pull at the ear, feed poorly or be unsettled. Symptoms commonly improve within about 3 days, sometimes taking up to a week.",
+      "Otitis externa, wax, foreign body, teething, viral illness, eustachian tube dysfunction or (with persistent hearing loss) another ear condition. A clinician may need to examine the eardrum to distinguish them.",
+      "Urgent same-day advice for a child under 12 months with earache, under 2 years with pain in both ears, ear discharge, swelling around/behind the ear, new hearing loss, dizziness, vomiting, severe sore throat, very high fever, systemic illness, immunosuppression or significant long-term illness. Emergency care for swelling/redness behind ear with the ear pushed out, facial weakness, meningism, confusion or severe deterioration.",
+      "Age and duration? One/both ears, pain severity, fever, discharge, hearing, dizziness or vomiting? Recent cold, repeated infections, vaccination status, smoke exposure, nursery/school contacts, feeding/hydration, medicines/allergies and long-term conditions?",
+      "Do not try to diagnose or treat middle-ear infection with wax drops or acetic-acid spray. Suitable pain relief (paracetamol or ibuprofen if appropriate) and fluids may help; check the age/formulation-specific OTC medicine guides and product label. A pharmacist/clinician can assess if an examination or local pathway is needed; antibiotics are not routinely required.",
+      "Never put cotton buds, oil or unprescribed drops into a painful or discharging ear. Do not give aspirin under 16. Check child doses against age, weight and exact strength, and do not give paracetamol and ibuprofen at the same time unless a clinician advises.",
+      "Seek medical advice if symptoms worsen, the person becomes systemically unwell, or there is no improvement after 3 days. Urgent care for the red flags above; arrange review for repeated episodes or hearing problems after the infection.",
+    ], "NHS: Ear infections", "https://www.nhs.uk/conditions/ear-infections/"),
   ];
 
   window.otcEntries = [
