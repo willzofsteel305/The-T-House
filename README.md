@@ -9,7 +9,7 @@ Static pharmacy education website for **The T house**, built with HTML, CSS, and
 - `assets/css/` — shared styling and the pharmacy theme
 - `assets/js/` — shared and page-specific scripts, including health library search, guide rendering, calculators, symptom navigation, and article data
 - `assets/images/` — favicon, profile, and social preview image assets
-- `assets/js/health-data.js` — source of truth for general condition, medicine, and wellness articles; condition guides include assessment prompts, differentials, red flags, safety-netting, and linked OTC Consult/NICE CKS/BNF references where relevant
+- `assets/js/health-data.js` — source of truth for general condition, medicine, and wellness articles; condition guides include assessment prompts, differentials, red flags, safety-netting, and linked NICE CKS/BNF references where relevant
 - `assets/js/otc-data.js` — source of truth for common OTC condition and medicine learning guides, including age/formulation-specific dose examples and contraindications
 - `assets/js/otc-condition-data.js` — source of truth for OTC condition assessment guides and safety-netting, with linked OTC Consult and NHS references
 

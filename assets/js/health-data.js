@@ -20,11 +20,6 @@
     "Acid reflux (GORD)": ["Gastro-oesophageal reflux disease", "https://bnf.nice.org.uk/treatment-summaries/gastro-oesophageal-reflux-disease/"],
     COPD: ["Chronic obstructive pulmonary disease", "https://bnf.nice.org.uk/treatment-summaries/chronic-obstructive-pulmonary-disease/"],
   };
-  const otcConsultReferences = {
-    "Acid reflux (GORD)": ["Heartburn (reflux)", "https://otcconsult.co.uk/conditions/heartburn-reflux"],
-    "Hay fever": ["Allergic rhinitis", "https://otcconsult.co.uk/conditions"],
-    Migraine: ["Migraine", "https://otcconsult.co.uk/conditions"],
-  };
   const conditionReview = {
     Asthma: {
       differentials: "COPD, inducible laryngeal obstruction, dysfunctional breathing, viral infection, post-nasal drip, reflux, anxiety/panic, heart failure or another cardiac cause. Wheeze alone does not confirm asthma; diagnosis should be supported by appropriate clinical assessment and objective testing.",
@@ -124,13 +119,6 @@
       ["Red flags and when to seek help", conditionReview[title]?.redFlags || content[5]],
       ["Safety netting", conditionReview[title]?.safetyNet || "Seek clinical review if symptoms are new, persistent, worsening, recurrent or not responding to the agreed plan. Use emergency services for severe or rapidly worsening symptoms."],
       ["Further resources", `Read the NHS ${title} guide`, path.startsWith("http") ? path : `https://www.nhs.uk/conditions/${path}/`],
-      [
-        "OTC Consult reference",
-        otcConsultReferences[title]
-          ? `OTC Consult: ${otcConsultReferences[title][0]}; use the condition index if this link does not match your presentation.`
-          : "OTC Consult is focused on community-pharmacy OTC consultations; use its condition index to find relevant self-care guides. It is not a substitute for chronic-disease assessment or a prescriber's plan.",
-        otcConsultReferences[title]?.[1] || "https://otcconsult.co.uk/conditions",
-      ],
       [
         "NICE CKS reference",
         `NICE CKS: ${cksReferences[title]?.[0] || "topic guidance"}. Confirm the topic scope and patient-group recommendations before applying it.`,
