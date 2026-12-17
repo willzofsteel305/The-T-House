@@ -22,6 +22,56 @@
     "Shoulder pain": "shoulder-conditions",
   };
 
+  const cksReferences = {
+    "Sore throat": ["Sore throat - acute", "https://cks.nice.org.uk/topics/sore-throat-acute/"],
+    "Cough": ["Cough", "https://cks.nice.org.uk/topics/cough/"],
+    "Rhinitis (allergic or non-allergic)": ["Allergic rhinitis", "https://cks.nice.org.uk/topics/allergic-rhinitis/"],
+    "Hay fever": ["Allergic rhinitis", "https://cks.nice.org.uk/topics/allergic-rhinitis/"],
+    "Bacterial conjunctivitis": ["Conjunctivitis - infective", "https://cks.nice.org.uk/topics/conjunctivitis-infective/"],
+    "Allergic conjunctivitis": ["Conjunctivitis - allergic", "https://cks.nice.org.uk/topics/conjunctivitis-allergic/"],
+    "Diarrhoea": ["Diarrhoea - adult assessment (adult-focused)", "https://cks.nice.org.uk/topics/diarrhoea-adults-assessment/"],
+    "Constipation": ["Constipation", "https://cks.nice.org.uk/topics/constipation/"],
+    "Irritable bowel syndrome (IBS)": ["Irritable bowel syndrome", "https://cks.nice.org.uk/topics/irritable-bowel-syndrome/"],
+    "Dermatitis (eczema/contact dermatitis)": ["Eczema - atopic", "https://cks.nice.org.uk/topics/eczema-atopic/"],
+    "Psoriasis": ["Psoriasis", "https://cks.nice.org.uk/topics/psoriasis/"],
+    "Headache": ["Headache - assessment", "https://cks.nice.org.uk/topics/headache-assessment/"],
+    "Acute otitis media": ["Otitis media - acute", "https://cks.nice.org.uk/topics/otitis-media-acute/"],
+  };
+  const bnfReferences = {
+    "Sore throat": [
+      ["Oropharyngeal infections: antibacterial therapy", "https://bnf.nice.org.uk/treatment-summaries/oropharyngeal-infections-antibacterial-therapy/"],
+      ["Oropharyngeal viral infections", "https://bnf.nice.org.uk/treatment-summaries/oropharyngeal-viral-infections/"],
+    ],
+    "Cough": [["Cough preparations and systemic nasal decongestants", "https://bnf.nice.org.uk/treatment-summaries/aromatic-inhalations-cough-preparations-and-systemic-nasal-decongestants/"]],
+    "Common cold": [["Cough preparations and systemic nasal decongestants", "https://bnf.nice.org.uk/treatment-summaries/aromatic-inhalations-cough-preparations-and-systemic-nasal-decongestants/"]],
+    "Rhinitis (allergic or non-allergic)": [["Cough preparations and systemic nasal decongestants", "https://bnf.nice.org.uk/treatment-summaries/aromatic-inhalations-cough-preparations-and-systemic-nasal-decongestants/"]],
+    "Hay fever": [["Cough preparations and systemic nasal decongestants", "https://bnf.nice.org.uk/treatment-summaries/aromatic-inhalations-cough-preparations-and-systemic-nasal-decongestants/"]],
+    "Bacterial conjunctivitis": [["Eye", "https://bnf.nice.org.uk/treatment-summaries/eye/"]],
+    "Allergic conjunctivitis": [["Eye allergy and inflammation", "https://bnf.nice.org.uk/treatment-summaries/eye-allergy-and-inflammation/"]],
+    "Dry eyes": [["Eye", "https://bnf.nice.org.uk/treatment-summaries/eye/"]],
+    "Painful oral lesions": [["Oral ulceration and inflammation", "https://bnf.nice.org.uk/treatment-summaries/oral-ulceration-and-inflammation/"]],
+    "Diarrhoea": [["Diarrhoea (acute)", "https://bnf.nice.org.uk/treatment-summaries/diarrhoea-acute/"]],
+    "Constipation": [["Constipation", "https://bnf.nice.org.uk/treatment-summaries/constipation/"]],
+    "Irritable bowel syndrome (IBS)": [["Irritable bowel syndrome", "https://bnf.nice.org.uk/treatment-summaries/irritable-bowel-syndrome/"]],
+    "Haemorrhoids (piles)": [["Haemorrhoids", "https://bnf.nice.org.uk/treatment-summaries/haemorrhoids/"]],
+    "Fungal skin infections": [["Skin infections", "https://bnf.nice.org.uk/treatment-summaries/skin-infections/"]],
+    "Impetigo": [["Skin infections: antibacterial therapy", "https://bnf.nice.org.uk/treatment-summaries/skin-infections-antibacterial-therapy/"]],
+    "Cold sores": [["Oropharyngeal viral infections", "https://bnf.nice.org.uk/treatment-summaries/oropharyngeal-viral-infections/"]],
+    "Motion sickness": [["Nausea and labyrinth disorders", "https://bnf.nice.org.uk/treatment-summaries/nausea-and-labyrinth-disorders/"]],
+    "Low back pain": [["Non-steroidal anti-inflammatory drugs (medicine safety)", "https://bnf.nice.org.uk/treatment-summaries/non-steroidal-anti-inflammatory-drugs/"]],
+    "Shoulder pain": [["Non-steroidal anti-inflammatory drugs (medicine safety)", "https://bnf.nice.org.uk/treatment-summaries/non-steroidal-anti-inflammatory-drugs/"]],
+    "Wrist pain": [["Non-steroidal anti-inflammatory drugs (medicine safety)", "https://bnf.nice.org.uk/treatment-summaries/non-steroidal-anti-inflammatory-drugs/"]],
+    "Elbow pain": [["Non-steroidal anti-inflammatory drugs (medicine safety)", "https://bnf.nice.org.uk/treatment-summaries/non-steroidal-anti-inflammatory-drugs/"]],
+    "Knee pain": [["Non-steroidal anti-inflammatory drugs (medicine safety)", "https://bnf.nice.org.uk/treatment-summaries/non-steroidal-anti-inflammatory-drugs/"]],
+    "Foot pain": [["Non-steroidal anti-inflammatory drugs (medicine safety)", "https://bnf.nice.org.uk/treatment-summaries/non-steroidal-anti-inflammatory-drugs/"]],
+    "Heartburn and acid reflux": [["Gastro-oesophageal reflux disease", "https://bnf.nice.org.uk/treatment-summaries/gastro-oesophageal-reflux-disease/"]],
+    "Earwax build-up": [["Ear", "https://bnf.nice.org.uk/treatment-summaries/ear/"]],
+    "Otitis externa": [["Ear infections: antibacterial therapy", "https://bnf.nice.org.uk/treatment-summaries/ear-infections-antibacterial-therapy/"]],
+    "Acute otitis media": [["Ear infections: antibacterial therapy", "https://bnf.nice.org.uk/treatment-summaries/ear-infections-antibacterial-therapy/"]],
+  };
+  const cksTopicIndex = "https://cks.nice.org.uk/topics/";
+  const bnfTreatmentSummaryIndex = "https://bnf.nice.org.uk/treatment-summaries/";
+
   const clinicalCondition = (title, summary, keywords, sections, sourceTitle, sourceUrl) => ({
     type: "otc-condition",
     title,
@@ -43,6 +93,29 @@
           ? `https://otcconsult.co.uk/conditions/${otcConsultGuideSlugs[title]}`
           : "https://otcconsult.co.uk/conditions",
       ],
+      cksReferences[title]
+        ? [
+            "NICE CKS reference",
+            `NICE CKS: ${cksReferences[title][0]}. Check the source page for its scope and patient-group recommendations.`,
+            cksReferences[title][1],
+          ]
+        : [
+            "NICE CKS reference",
+            `Open the CKS topic index and search for ${title}; check the topic scope and patient-group recommendations.`,
+            cksTopicIndex,
+          ],
+      ...(bnfReferences[title] || []).map(([summaryTitle, summaryUrl]) => [
+        "BNF Treatment Summary reference",
+        `BNF Treatment Summary: ${summaryTitle}. This is professional reference material; confirm current licensing and patient-specific suitability.`,
+        summaryUrl,
+      ]),
+      ...(!bnfReferences[title]
+        ? [[
+            "BNF Treatment Summary reference",
+            `Open the BNF Treatment Summaries index and search for medicine guidance relevant to ${title}; not every OTC condition has a dedicated summary.`,
+            bnfTreatmentSummaryIndex,
+          ]]
+        : []),
     ],
   });
 
@@ -149,10 +222,10 @@
     clinicalCondition("Diarrhoea", "Acute loose stools are often self-limiting; assess dehydration and infection warning signs first.", "diarrhoea diarrhea loose stool gastroenteritis dehydration blood", [
       "Passing loose/watery stools more often than usual, sometimes with cramps, nausea or vomiting. Ask frequency, duration and fluid intake.",
       "Viral/bacterial gastroenteritis, food poisoning, medicine adverse effect, IBS, inflammatory bowel disease, coeliac disease or overflow around constipation.",
-      "Urgent advice for blood/black stool, severe/localised abdominal pain, high fever, confusion, little urine, marked dizziness, inability to keep fluids down, or frail/immunocompromised patient. Adults should seek advice if not improving within 48 hours; NHS 111 advice is needed if diarrhoea lasts over 7 days or vomiting over 2 days.",
+      "Urgent advice for blood/black stool, severe/localised abdominal pain, high fever, confusion, little urine, marked dizziness, inability to keep fluids down, or a frail/immunocompromised person. Infants and young children can dehydrate quickly; seek advice promptly if feeding/drinking or urine output falls. Seek clinical advice if diarrhoea lasts over 7 days or vomiting over 2 days, or sooner if worsening.",
       "Start, frequency, blood/mucus, fever, pain, vomiting, urine and thirst? Travel, food/water, sick contacts, recent antibiotics, medicines/laxatives, bowel history, pregnancy, chronic illness, diet and hydration?",
-      "Prioritise frequent fluids; pharmacist can advise oral rehydration solution and exact mixing. Continue food as tolerated. Many adult episodes settle in 2–4 days. Loperamide is not routinely needed; selected adults may use it briefly for practical symptom control after screening and according to the product label.",
-      "Do not use loperamide with blood or mucus in stool, high fever, severe pain, constipation or a swollen abdomen. Stop and seek advice if no improvement within 48 hours. Keep hands clean, avoid preparing food for others while ill, and check product age/pregnancy limits.",
+      "Prioritise frequent fluids; pharmacist can advise oral rehydration solution and exact mixing. Continue food as tolerated. Many adult episodes settle in 2–4 days. Loperamide is not routinely needed; adults and other age-eligible people may use it briefly for practical symptom control after screening and according to the product label.",
+      "Do not use loperamide with blood or mucus in stool, high fever, severe pain, constipation or a swollen abdomen. Use only if age-eligible and according to the product leaflet; stop and seek advice if no improvement within 48 hours. Keep hands clean, avoid preparing food for others while ill, and check product age/pregnancy limits.",
       "Seek urgent help for dehydration, blood, severe pain or inability to retain fluids. Contact a clinician if symptoms last over 7 days, worsen, follow antibiotics/travel, or the patient is high-risk.",
     ], "NHS: Diarrhoea and vomiting", "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"),
     clinicalCondition("Constipation", "Hard or infrequent stools and straining may respond to lifestyle measures, but new or persistent change needs assessment.", "constipation hard stool straining bloating bowel laxative", [
@@ -160,7 +233,7 @@
       "Low fluid/fibre/activity, medicine effect (opioids, iron, anticholinergics), IBS, hypothyroidism, pregnancy, pelvic-floor dysfunction, faecal impaction or bowel obstruction.",
       "Urgent care for severe abdominal pain/distension, vomiting, inability to pass stool or wind, fever or significant rectal bleeding. Prompt GP review for blood, unexplained weight loss, tiredness/pallor, new persistent bowel-habit change, family history bowel cancer or failure of treatment.",
       "Usual pattern and change, last stool, pain, bloating, vomiting, blood, wind and duration? Fluid/fibre/activity, toileting routine, privacy, mobility, pregnancy, medicines/supplements, diet changes and previous bowel disease?",
-      "Gradually increase fibre if suitable, drink enough, keep active and allow unhurried toilet time. If lifestyle measures are not enough, a pharmacist may suggest a bulk-forming laxative with adequate fluid; if stools remain hard, an osmotic laxative such as macrogol may be considered. Follow the specific product label.",
+      "Gradually increase fibre if suitable, drink enough, keep active and allow unhurried toilet time. If lifestyle measures are not enough, a pharmacist can help choose a laxative based on stool consistency, symptoms and suitability. The BNF Treatment Summary identifies macrogol as a first-line pharmacological option for appropriate patients, adjusted to response; the exact product and patient group matter. Follow the product label.",
       "Laxatives work over different time frames: bulk-forming and osmotic options can take 1–3 days. Reduce or stop once stools are soft and passing comfortably, following the product advice. Increase fibre gradually; ask a pharmacist before use in pregnancy, children, kidney/heart disease or with other medicines. Opioid-related constipation may need a different clinician-guided plan.",
       "Seek review if regular/recurrent, not improving with appropriate treatment, or accompanied by blood, weight loss or pain. Urgent assessment for obstruction symptoms or severe abdominal pain.",
     ], "NHS: Constipation", "https://www.nhs.uk/conditions/constipation/"),
