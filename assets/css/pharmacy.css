@@ -13,11 +13,12 @@
 }
 
 .brand-mark {
-  width: 92px;
+  width: 64px;
   height: 64px;
   border: 1px solid rgba(194, 196, 203, 0.42);
-  border-radius: 8px;
-  object-fit: cover;
+  border-radius: 10px;
+  background: #000;
+  object-fit: contain;
   box-shadow: 0 0 24px rgba(125, 69, 163, 0.24);
 }
 
@@ -160,7 +161,7 @@
 }
 
 .hero-art {
-  aspect-ratio: 1.426;
+  aspect-ratio: 1;
   isolation: isolate;
   overflow: hidden;
   padding: 0;
@@ -288,12 +289,13 @@
 }
 
 .contact-aside-top img {
-  width: 86px;
-  height: 60px;
+  width: 58px;
+  height: 58px;
   flex: 0 0 auto;
   border: 1px solid rgba(194, 196, 203, 0.42);
-  border-radius: 8px;
-  object-fit: cover;
+  border-radius: 9px;
+  background: #000;
+  object-fit: contain;
 }
 
 .contact-aside-top .section-kicker {
@@ -1089,8 +1091,8 @@ select option {
   }
 
   .brand-mark {
-    width: 76px;
-    height: 53px;
+    width: 54px;
+    height: 54px;
   }
 
   .nav-links {
