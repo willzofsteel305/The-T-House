@@ -37,6 +37,10 @@
   gap: clamp(0.7rem, 1.8vw, 1.4rem);
 }
 
+.mobile-nav {
+  display: none;
+}
+
 .nav-link {
   font-size: 0.75rem;
   letter-spacing: 0.12em;
@@ -1050,16 +1054,39 @@ select option {
     height: auto;
     min-height: var(--nav-height);
     padding-block: 0.75rem;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .nav-links {
+    display: none;
+  }
+
+  .nav-inner > .btn-primary {
+    display: none;
+  }
+
+  .mobile-nav {
     display: flex;
-    flex-wrap: wrap;
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    padding: 0.35rem 0 0.15rem;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mobile-nav select {
+    width: clamp(132px, 30vw, 190px);
+    min-height: 42px;
+    padding: 0.5rem 2rem 0.5rem 0.7rem;
+    border-color: rgba(194, 196, 203, 0.24);
+    border-radius: 10px;
+    background-color: #1c1421;
+    font-size: 0.78rem;
+    letter-spacing: normal;
+    text-transform: none;
   }
 
   .hero-grid {
@@ -1085,24 +1112,24 @@ select option {
     width: min(100% - 1.5rem, 1120px);
   }
 
-  .nav-inner > .btn-primary {
-    padding: 0.55rem 0.8rem;
-    font-size: 0.63rem;
-  }
-
   .brand-mark {
     width: 54px;
     height: 54px;
   }
 
-  .nav-links {
-    justify-content: space-between;
-    gap: 0.4rem;
+  .mobile-nav {
+    gap: 0.35rem;
+    font-size: 0.63rem;
   }
 
-  .nav-link {
-    font-size: 0.64rem;
-    letter-spacing: 0.08em;
+  .mobile-nav > span {
+    display: none;
+  }
+
+  .mobile-nav select {
+    width: clamp(112px, 34vw, 135px);
+    min-height: 40px;
+    font-size: 0.74rem;
   }
 
   .hero-grid {
@@ -1161,6 +1188,30 @@ select option {
   .contact-form .form-row {
     flex-direction: column;
     gap: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-inner {
+    gap: 0.5rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+  }
+
+  .brand-mark {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-text {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .mobile-nav select {
+    width: 118px;
   }
 }
 
