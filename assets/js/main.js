@@ -5,4 +5,17 @@ function setFooterYear() {
   });
 }
 
-document.addEventListener("DOMContentLoaded", setFooterYear);
+function initMobileNavigation() {
+  document.querySelectorAll("[data-mobile-navigation]").forEach((select) => {
+    select.addEventListener("change", () => {
+      if (select.value) {
+        window.location.assign(select.value);
+      }
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setFooterYear();
+  initMobileNavigation();
+});
