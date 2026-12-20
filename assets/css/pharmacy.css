@@ -904,6 +904,68 @@ select option {
   margin: 0;
 }
 
+.alcohol-calculator {
+  grid-column: 1 / -1;
+}
+
+.alcohol-drinks {
+  display: grid;
+  gap: 0.75rem;
+  grid-column: 1 / -1;
+}
+
+.alcohol-drink-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid rgba(194, 196, 203, 0.16);
+  border-radius: 12px;
+}
+
+.alcohol-drink-row legend {
+  padding-inline: 0.35rem;
+  color: #d7a3f4;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.alcohol-drink-row .form-field {
+  align-self: end;
+}
+
+.alcohol-drink-row .alcohol-remove {
+  justify-self: start;
+  align-self: end;
+  min-height: 42px;
+  color: #e5dbe8;
+  font-size: 0.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.alcohol-drink-row .alcohol-remove:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  text-decoration: none;
+}
+
+.alcohol-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  grid-column: 1 / -1;
+}
+
+.alcohol-actions .btn-primary {
+  min-height: 42px;
+  padding-inline: 1rem;
+  font-size: 0.68rem;
+}
+
 .calculator-note {
   margin: 0.8rem 0 0;
   color: var(--text-muted);
