@@ -75,7 +75,7 @@
       other: {
         label: "Other drink",
         abv: 5,
-        servings: [["Enter volume", 330]],
+        servings: [["Small glass", 125], ["Medium glass", 175], ["Large glass", 250], ["Bottle or can", 330]],
       },
     };
 
@@ -111,24 +111,6 @@
       const servingSelect = document.createElement("select");
       servingSelect.id = `alcohol-serving-${rowNumber}`;
       servingSelect.required = true;
-
-      const volumeInput = document.createElement("input");
-      volumeInput.id = `alcohol-volume-${rowNumber}`;
-      volumeInput.type = "number";
-      volumeInput.min = "1";
-      volumeInput.max = "5000";
-      volumeInput.step = "1";
-      volumeInput.required = true;
-      volumeInput.inputMode = "numeric";
-
-      const abvInput = document.createElement("input");
-      abvInput.id = `alcohol-abv-${rowNumber}`;
-      abvInput.type = "number";
-      abvInput.min = "0.1";
-      abvInput.max = "100";
-      abvInput.step = "0.1";
-      abvInput.required = true;
-      abvInput.inputMode = "decimal";
 
       const quantityInput = document.createElement("input");
       quantityInput.id = `alcohol-quantity-${rowNumber}`;
@@ -173,32 +155,18 @@
           option.textContent = label;
           servingSelect.append(option);
         });
-        const customOption = document.createElement("option");
-        customOption.value = "custom";
-        customOption.textContent = "Custom volume";
-        servingSelect.append(customOption);
-        volumeInput.value = String(drink.servings[0][1]);
-        abvInput.value = String(drink.abv);
         byId("alcohol-result").replaceChildren();
       };
 
       servingSelect.addEventListener("change", () => {
-        volumeInput.value = servingSelect.value === "custom" ? "" : servingSelect.value;
         byId("alcohol-result").replaceChildren();
       });
       drinkSelect.addEventListener("change", updateServings);
-      volumeInput.addEventListener("input", () => {
-        servingSelect.value = "custom";
-        byId("alcohol-result").replaceChildren();
-      });
-      abvInput.addEventListener("input", () => byId("alcohol-result").replaceChildren());
       quantityInput.addEventListener("input", () => byId("alcohol-result").replaceChildren());
 
       row.append(
         createField("Drink", drinkSelect),
         createField("Serving size", servingSelect),
-        createField("Volume (ml)", volumeInput),
-        createField("Strength (ABV %)", abvInput),
         createField("Quantity", quantityInput),
         removeButton,
       );
@@ -224,14 +192,13 @@
       if (!alcoholForm.reportValidity()) return;
 
       const drinks = [...alcoholRows.children].map((row) => {
-        const volume = Number(row.querySelector('[id^="alcohol-volume-"]').value);
-        const abv = Number(row.querySelector('[id^="alcohol-abv-"]').value);
-        const quantity = Number(row.querySelector('[id^="alcohol-quantity-"]').value);
-        const label = row.querySelector('[id^="alcohol-type-"]').selectedOptions[0].textContent;
+        const typeControl = row.querySelector('[id^="alcohol-type-"]');
         const servingControl = row.querySelector('[id^="alcohol-serving-"]');
-        const serving = servingControl.value === "custom"
-          ? `${volume} ml`
-          : servingControl.selectedOptions[0]?.textContent || `${volume} ml`;
+        const volume = Number(servingControl.value);
+        const abv = drinkTypes[typeControl.value].abv;
+        const quantity = Number(row.querySelector('[id^="alcohol-quantity-"]').value);
+        const label = typeControl.selectedOptions[0].textContent;
+        const serving = servingControl.selectedOptions[0].textContent;
         return { label, serving, volume, abv, quantity, units: volume * abv * quantity / 1000 };
       });
 
