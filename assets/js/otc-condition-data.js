@@ -13,6 +13,7 @@
     "Warts": "warts-and-verrucae",
     "Verrucas": "warts-and-verrucae",
     "Cold sores": "cold-sores",
+    "Threadworm": "threadworms",
     "Motion sickness": "motion-sickness",
     "Nausea and vomiting": "nausea-and-vomiting",
     "Earwax build-up": "ear-wax-impaction",
@@ -35,6 +36,7 @@
     "Dermatitis (eczema/contact dermatitis)": ["Eczema - atopic", "https://cks.nice.org.uk/topics/eczema-atopic/"],
     "Psoriasis": ["Psoriasis", "https://cks.nice.org.uk/topics/psoriasis/"],
     "Headache": ["Headache - assessment", "https://cks.nice.org.uk/topics/headache-assessment/"],
+    "Threadworm": ["Threadworms", "https://cks.nice.org.uk/topics/threadworms/"],
     "Acute otitis media": ["Otitis media - acute", "https://cks.nice.org.uk/topics/otitis-media-acute/"],
   };
   const bnfReferences = {
@@ -220,6 +222,13 @@
       counselling: "Counselling: treat household/close contacts together, apply from neck down, repeat only when directed and launder clothing/bedding.",
       refer: "Refer for under 2 years, pregnancy or breastfeeding uncertainty, immunosuppression, crusted scabies or persistent symptoms after correct treatment.",
     },
+    "Threadworm": {
+      firstLine: "First line: pharmacist-screened mebendazole 100 mg as a single dose for people aged 2 years and over; check the current Ovex/product leaflet and the linked medicine guide. A repeat dose after 2 weeks may be advised if reinfection is a concern.",
+      secondLine: "Second line: if medicine is unsuitable (including pregnancy or a child under 2), ask a pharmacist/clinician; strict hand and household hygiene for 6 weeks may be advised instead of drug treatment.",
+      contraindications: "Do not self-treat a child under 2 or during pregnancy. Check breastfeeding, other medicines (especially metronidazole), liver disease and uncertain/recurrent symptoms with a pharmacist or clinician before use.",
+      counselling: "Counselling: household members may need simultaneous treatment if eligible. Maintain thorough handwashing, short clean nails, morning washing and frequent laundering of nightwear/bedding; follow professional advice on duration.",
+      refer: "Refer for severe or persistent abdominal symptoms, blood in stool, weight loss, genital/urinary symptoms, recurrent infestation despite correct measures, pregnancy or a child under 2.",
+    },
     "Bites and stings": {
       firstLine: "First line: remove a visible sting safely, cold compress and paracetamol 500–1000 mg every 4–6 hours (maximum 4 g/24 h adult) or ibuprofen 200–400 mg every 6–8 hours if suitable.",
       secondLine: "Second line: cetirizine 10 mg once daily or chlorphenamine 4 mg every 4–6 hours (maximum 24 mg/24 h adult) for itching if licensed and sedating effects are managed.",
@@ -363,6 +372,7 @@
     "Impetigo": "Distinguishing clues (not diagnostic): impetigo often starts as a blister/erosion that develops golden-brown crust and spreads by contact. Cold sores usually cause grouped tingling blisters on the lip border. Eczema is usually an itchy recurrent dry rash; infected eczema may ooze/crust. Chickenpox typically causes crops of itchy blisters at different stages, often with fever. Insect bites have a punctum/local swelling; scabies causes night itch and burrows/affected contacts.",
     "Corns and calluses": "Distinguishing clues (not diagnostic): a corn is a small, well-defined hard area with a central core and often hurts with direct pressure; a callus is broader and usually follows repeated friction. Verrucas may interrupt skin lines and show dark dots. A foreign body can cause focal tenderness after a puncture. An ulcer is broken skin; infection adds warmth, redness, swelling or discharge. High-risk feet need professional assessment.",
     "Scabies": "Distinguishing clues (not diagnostic): scabies often causes intense night-time itch, small papules/burrows between fingers, wrists, waist or genital area, and close contacts may itch too. Eczema/contact dermatitis may match skin exposures and lack household spread. Insect bites are often on exposed areas with a central punctum. Folliculitis causes spots centred on hair follicles, sometimes pustular. Itch alone cannot confirm scabies.",
+    "Threadworm": "Distinguishing clues (not diagnostic): threadworm commonly causes itching around the anus, especially at night, disturbed sleep and sometimes small white thread-like worms around the anus or in stool. Constipation or dietary intolerance is more likely to cause bowel-pattern symptoms without night-time perianal itch or visible worms. Other intestinal parasites may follow travel and cause persistent diarrhoea, abdominal symptoms or weight loss; seek assessment rather than assuming threadworm.",
     "Bites and stings": "Distinguishing clues (not diagnostic): a local bite reaction usually has a visible punctum and localised itch/swelling. Cellulitis causes progressively spreading hot, painful redness and may include fever. Abscess is a tender focal lump with pus. Shingles usually causes burning pain followed by grouped blisters in a one-sided band. Lyme disease may cause an enlarging ring-shaped rash after a tick. Anaphylaxis causes rapid breathing/throat symptoms, widespread swelling/hives, dizziness or collapse.",
     "Psoriasis": "Distinguishing clues (not diagnostic): psoriasis often forms sharply demarcated thick plaques with scale on elbows/knees/scalp and may pit/lift nails; joint stiffness/swelling can suggest psoriatic arthritis. Atopic eczema is often itchier, less sharply defined and flexural. Seborrhoeic dermatitis has greasy scale on scalp/face folds. Ringworm may be annular with a clearer centre. A medicine-related rash follows a new drug and may be widespread.",
     "Cold sores": "Distinguishing clues (not diagnostic): cold sores usually start with tingling/burning then grouped blisters at the lip border that crust and recur in a similar place. Aphthous ulcers occur inside the mouth and are not typically preceded by grouped blisters. Impetigo often forms golden crusts and spreads over skin. Angular cheilitis causes cracking at mouth corners. Eye pain/redness or lesions near the eye need urgent assessment.",
@@ -645,6 +655,15 @@
       "Apply treatment exactly as leaflet directs to all specified skin, repeat when instructed, and launder bedding/clothing as advised. Avoid close skin contact until advised after treatment. Itch can persist for a few weeks even after mites are killed; do not repeatedly apply treatment without advice.",
       "Seek review if new burrows appear, symptoms persist 2–4 weeks after completing treatment, skin becomes infected, or a high-risk contact is involved. Tell close contacts so they can be treated together.",
     ], "NHS: Scabies", "https://www.nhs.uk/conditions/scabies/"),
+    clinicalCondition("Threadworm", "Threadworm is a common intestinal infection, especially in children; night-time anal itching and household spread are typical.", "threadworm threadworms pinworm perianal anal itch worms child household mebendazole", [
+      "Itching around the anus, often worse at night, restless sleep and sometimes small white thread-like worms seen around the anus or in stool. Some people have no symptoms.",
+      "Perianal dermatitis can cause soreness/redness linked to irritants; haemorrhoids may cause a lump, pain or bleeding; scabies usually causes a widespread itchy rash and affected close contacts. Persistent diarrhoea, abdominal symptoms or weight loss after travel may indicate another cause and needs assessment.",
+      "Seek pharmacist/GP advice before treating a child under 2 or anyone who is pregnant. Prompt assessment for severe/persistent abdominal pain, blood in stool, weight loss, genital/urinary symptoms, recurrent symptoms despite correct treatment, or diagnostic uncertainty.",
+      "Is itching worse at night; have worms been seen; when did it start and is sleep affected? Anyone at home or school/nursery itchy? Ask about handwashing, nail biting/sucking, thumb-sucking, shared bedding/towels, recent treatment, travel, medicines, age and pregnancy.",
+      "A pharmacist can assess whether threadworm is likely and if medicine is suitable. Mebendazole 100 mg as a single dose is commonly used for eligible people aged 2 years and over; check the current product leaflet and linked mebendazole guide. A repeat dose after 2 weeks may be advised to reduce reinfection.",
+      "Household contacts may need treatment at the same time if eligible. Wash hands after using the toilet and before eating, keep nails short and clean, shower/wash the anal area in the morning, and wash sleepwear, towels and bedding. If medicine cannot be used, ask a pharmacist/clinician about a hygiene-only plan and its duration.",
+      "Follow the leaflet and pharmacist advice; avoid self-treating during pregnancy or in children under 2. Seek review if symptoms persist or return after treatment and hygiene measures, or if abdominal, genital or urinary symptoms develop.",
+    ], "NHS: Threadworms", "https://www.nhs.uk/conditions/threadworms/"),
     clinicalCondition("Bites and stings", "Most local reactions settle, but assess for anaphylaxis, infection, tick-borne illness and unusual exposures.", "insect bite sting tick bee wasp swelling itch allergy anaphylaxis", [
       "Local pain, itch, redness and swelling around a bite/sting; size can increase over the first day or two. Tick bites may leave a small mark.",
       "Cellulitis, abscess, allergic contact reaction, shingles, retained sting/foreign body, Lyme disease after tick exposure or anaphylaxis.",

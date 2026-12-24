@@ -68,8 +68,12 @@
     return article;
   }
 
-  entries.forEach((entry, index) => {
-    groups[entry.type].append(createCard(entry, index));
+  Object.entries(groups).forEach(([type, group]) => {
+    const sortedEntries = entries
+      .map((entry, index) => ({ entry, index }))
+      .filter(({ entry }) => entry.type === type)
+      .sort((a, b) => a.entry.title.localeCompare(b.entry.title, "en", { sensitivity: "base" }) || a.index - b.index);
+    sortedEntries.forEach(({ entry, index }) => group.append(createCard(entry, index)));
   });
 
   function filterEntries() {
