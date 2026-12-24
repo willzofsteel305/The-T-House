@@ -4,6 +4,8 @@
     "Dry eyes": "dry-eye",
     "Painful oral lesions": "mouth-ulcers",
     "Oral thrush": "oral-thrush-and-angular-cheilitis",
+    "Ringworm": "tinea-corporis-ringworm",
+    "Vaginal thrush": "vaginal-candidiasis",
     "Gingivitis and gum disease": "gingivitis",
     "Diarrhoea": "diarrhoea",
     "Constipation": "constipation",
@@ -32,6 +34,8 @@
     "Bacterial conjunctivitis": ["Conjunctivitis - infective", "https://cks.nice.org.uk/topics/conjunctivitis-infective/"],
     "Allergic conjunctivitis": ["Conjunctivitis - allergic", "https://cks.nice.org.uk/topics/conjunctivitis-allergic/"],
     "Oral thrush": ["Candida - oral", "https://cks.nice.org.uk/topics/candida-oral/"],
+    "Ringworm": ["Fungal skin infection - body and groin", "https://cks.nice.org.uk/topics/fungal-skin-infection-body-groin/"],
+    "Vaginal thrush": ["Candida - female genital", "https://cks.nice.org.uk/topics/candida-female-genital/"],
     "Diarrhoea": ["Diarrhoea - adult assessment (adult-focused)", "https://cks.nice.org.uk/topics/diarrhoea-adults-assessment/"],
     "Constipation": ["Constipation", "https://cks.nice.org.uk/topics/constipation/"],
     "Irritable bowel syndrome (IBS)": ["Irritable bowel syndrome", "https://cks.nice.org.uk/topics/irritable-bowel-syndrome/"],
@@ -55,6 +59,8 @@
     "Dry eyes": [["Eye", "https://bnf.nice.org.uk/treatment-summaries/eye/"]],
     "Painful oral lesions": [["Oral ulceration and inflammation", "https://bnf.nice.org.uk/treatment-summaries/oral-ulceration-and-inflammation/"]],
     "Oral thrush": [["Oropharyngeal fungal infections", "https://bnf.nice.org.uk/treatment-summaries/oropharyngeal-fungal-infections/"]],
+    "Ringworm": [["Skin infections", "https://bnf.nice.org.uk/treatment-summaries/skin-infections/"]],
+    "Vaginal thrush": [["Vaginal and vulval conditions", "https://bnf.nice.org.uk/treatment-summaries/vaginal-and-vulval-conditions/"]],
     "Diarrhoea": [["Diarrhoea (acute)", "https://bnf.nice.org.uk/treatment-summaries/diarrhoea-acute/"]],
     "Constipation": [["Constipation", "https://bnf.nice.org.uk/treatment-summaries/constipation/"]],
     "Irritable bowel syndrome (IBS)": [["Irritable bowel syndrome", "https://bnf.nice.org.uk/treatment-summaries/irritable-bowel-syndrome/"]],
@@ -210,6 +216,20 @@
       contraindications: "Avoid if hypersensitive to the antifungal and do not use alone on scalp/nails or uncertain severe disease. Caution with oral warfarin and topical miconazole.",
       counselling: "Counselling: continue 1–2 weeks after visible clearing for the licensed course, keep the area dry and avoid sharing towels.",
       refer: "Refer for scalp/nail involvement, face/genital area, diabetes, immunosuppression or no improvement after a full course.",
+    },
+    "Ringworm": {
+      firstLine: "First line: for a small, localised ringworm patch on the body, clotrimazole 1% cream thinly 2–3 times daily for at least 2 weeks; some cases need up to 4 weeks. Follow the specific product label and age limits.",
+      secondLine: "Second line: terbinafine 1% cream once daily for 1 week can treat localised body ringworm when the chosen brand is licensed for the person's age; OTC age limits vary (some products are not recommended under 16). Ask a pharmacist if uncertain.",
+      contraindications: "Avoid if allergic to the product. Do not treat scalp, beard, nails, face/eye area, extensive disease, broken/infected skin or an uncertain rash with OTC cream alone. Do not use steroid cream alone; it can mask or worsen fungal infection. Check before use in pregnancy, breastfeeding, young children or with immunosuppression.",
+      counselling: "Counselling: apply to the rash and surrounding skin as directed, wash hands, keep skin clean and dry, avoid sharing towels/clothing and complete the full course. Do not stop early when the rash starts to improve.",
+      refer: "Refer for scalp/beard patches or hair loss, nail involvement, widespread/recurrent rash, infection, immunosuppression, a young child with uncertain diagnosis, or no improvement after the labelled course (up to 4 weeks).",
+    },
+    "Vaginal thrush": {
+      firstLine: "First line: for an adult aged 16–60 with a previous clinician-diagnosed episode and typical uncomplicated symptoms, choose one licensed treatment after pharmacist screening: clotrimazole 500 mg vaginal pessary once at bedtime, or (where licensed and suitable) fluconazole 150 mg by mouth once. They are alternatives, not a combined internal treatment. External clotrimazole 2% cream may be added for vulval itch/soreness: apply thinly 2–3 times daily as the product leaflet directs, usually for up to 7 days.",
+      secondLine: "Second line: if the first treatment does not help within 7 days, symptoms recur within 2 months, or the diagnosis is uncertain, do not repeat self-treatment—arrange GP/sexual-health assessment. A clinician may confirm the diagnosis and choose a different or longer course.",
+      contraindications: "Do not self-treat a first or uncertain episode, age under 16 or over 60, pregnancy, breastfeeding, more than 2 episodes in 6 months, abnormal bleeding/blood-stained discharge, sores/blisters, lower abdominal pain, fever, diabetes/immunosuppression or STI risk. Do not take OTC oral fluconazole if pregnant, possibly pregnant, trying to conceive or breastfeeding; check all medicines and heart/liver/kidney conditions with a pharmacist. Intravaginal clotrimazole can weaken latex condoms/diaphragms during treatment and for at least 5 days after.",
+      counselling: "Counselling: vaginal thrush usually causes itch/soreness and thick white discharge without a strong smell. Use the pessary exactly as directed; avoid intravaginal products during menstruation if the leaflet advises. Do not use douches or perfumed washes. Avoid sex if uncomfortable; topical products may damage latex contraception for at least 5 days after treatment. Partners need treatment only if they have symptoms.",
+      refer: "Refer urgently for fever, pelvic/lower abdominal pain, vomiting, pregnancy with symptoms, abnormal bleeding, sores/blisters or feeling very unwell. Refer for first/uncertain symptoms, foul-smelling discharge, painful urination, STI exposure, age under 16 or over 60, recurrence, or no improvement within 7 days.",
     },
     "Impetigo": {
       firstLine: "First line: prompt pharmacist/GP assessment. Hydrogen peroxide 1% cream may be an NHS/community option for very localised non-bullous impetigo in eligible patients after examination.",
@@ -370,6 +390,8 @@
     "Dry eyes": "Distinguishing clues (not diagnostic): dry eye commonly causes bilateral grittiness/burning that fluctuates and can briefly blur vision, often relieved by blinking. Allergy is usually itchier with watery eyes and sneezing; infection may cause persistent redness and discharge. Blepharitis may cause crusting at the lashes and sore eyelid margins. A corneal injury is often sudden and painful, usually one-sided; autoimmune dryness may occur with persistent dry mouth or joint symptoms.",
     "Painful oral lesions": "Distinguishing clues (not diagnostic): aphthous ulcers are usually round, shallow and inside the mouth with a pale centre/red rim; cold sores usually begin as grouped blisters on/near the lip border. Thrush often causes creamy white patches that wipe away and leave red soreness. Hand-foot-mouth disease may include fever and spots/blisters on hands or feet. Dental abscess may cause a painful tooth, gum swelling, bad taste or facial swelling.",
     "Oral thrush": "Distinguishing clues (not diagnostic): pseudomembranous thrush often causes creamy white plaques that wipe away, leaving a red or sore surface; erythematous thrush may cause a red, sore tongue or palate without obvious plaques. Milk residue in an infant is usually on the tongue and wipes away without leaving inflamed tissue. Leukoplakia is a persistent white patch that does not wipe off; lichen planus may form lacy white lines on both cheeks; geographic tongue has smooth red patches with pale borders that change location. Angular cheilitis is cracking and soreness at the mouth corners. Persistent or uncertain lesions need dental/medical assessment.",
+    "Ringworm": "Distinguishing clues (not diagnostic): body ringworm often expands outward with a raised, scaly edge and clearer centre, and may itch. Eczema is often less ring-shaped, may affect flexures and can be recurrent; psoriasis tends to form thicker, sharply outlined plaques with scale. Granuloma annulare can form a smooth ring without the scaly active edge. An insect bite is usually a local bump/punctum; an enlarging rash after a tick bite, especially with flu-like symptoms, needs clinical assessment for Lyme disease. Scalp ringworm may cause broken hairs or patchy hair loss and needs assessment.",
+    "Vaginal thrush": "Distinguishing clues (not diagnostic): thrush commonly causes vulval/vaginal itch, soreness and thick white discharge without a strong smell. Bacterial vaginosis more often causes thin grey-white discharge with a fishy odour and less itch. Trichomoniasis may cause yellow-green or frothy discharge and irritation; cervicitis/STIs may cause unusual discharge, bleeding after sex or pelvic pain. Vulval dermatitis may follow soaps/pads and cause external irritation without typical discharge. A urinary tract infection more often causes urinary frequency/urgency and pain passing urine without vaginal itch/discharge. These conditions can overlap; seek testing/assessment if uncertain or STI exposure is possible.",
     "Painless oral lesions": "Distinguishing clues (not diagnostic): denture/tooth trauma often corresponds to a rubbing point and should improve once the cause is corrected. Thrush may produce removable white patches with soreness; lichen planus can appear as persistent lacy white lines or red erosions, often on both cheeks. Leukoplakia is a persistent white patch that does not rub off; red/white patches, ulcers or lumps lasting 3 weeks require prompt dental/medical examination to exclude serious disease.",
     "Gingivitis and gum disease": "Distinguishing clues (not diagnostic): gingivitis typically causes red, swollen gums that bleed with brushing but no tooth loosening or deep gum pockets. Periodontitis may cause gum recession, persistent bad breath, loose teeth or spaces changing. A dental abscess often causes localised severe tooth/gum pain, pus/bad taste or facial swelling. Brushing trauma tends to affect a specific area and follow vigorous brushing; persistent unexplained bleeding needs assessment.",
     "Diarrhoea": "Distinguishing clues (not diagnostic): viral gastroenteritis often has abrupt watery diarrhoea with vomiting and sick contacts; foodborne illness may follow a shared meal and can include fever/cramps. Medicine-related diarrhoea follows a new medicine/dose (including antibiotics). IBS tends to recur with abdominal pain linked to bowel movements and no fever/blood. IBD/coeliac disease may cause persistent or recurrent symptoms, blood, weight loss, fatigue or nutritional problems. Overflow diarrhoea may occur around hard stool/constipation.",
@@ -462,6 +484,27 @@
             "eMC: Daktarin Sugar Free 2% Oral Gel patient leaflet. Check the current leaflet for age restrictions, directions and interactions.",
             "https://www.medicines.org.uk/emc/files/pil.6597.pdf",
           ]]
+        : []),
+      ...(title === "Ringworm"
+        ? [[
+            "eMC product information",
+            "eMC: Canesten 1% Cream patient leaflet. Check current directions, treatment duration and age suitability.",
+            "https://www.medicines.org.uk/emc/files/pil.1282.pdf?view=pil",
+          ]]
+        : []),
+      ...(title === "Vaginal thrush"
+        ? [
+            [
+              "eMC product information",
+              "eMC: Canesten Thrush Pessary patient leaflet. Check current warnings, directions and suitability.",
+              "https://www.medicines.org.uk/emc/files/pil.2042.pdf?view=pil",
+            ],
+            [
+              "eMC product information",
+              "eMC: Fluconazole 150 mg Capsules patient leaflet. Check interactions, pregnancy warnings, age limits and current advice.",
+              "https://www.medicines.org.uk/emc/files/pil.4438.pdf",
+            ],
+          ]
         : []),
       ...(!bnfReferences[title]
         ? [[
@@ -655,6 +698,15 @@
       "Use only on the indicated site and for the labelled duration; wash hands after application and avoid steroid combinations unless directed. Do not share towels, footwear or hairbrushes; treat affected household/pet sources with professional advice.",
       "Seek review if worsening, spreading, infected, involving scalp/nails, high-risk health conditions, or not improving after completing treatment.",
     ], "NHS: Fungal skin infection", "https://www.nhs.uk/conditions/fungal-skin-infections/"),
+    clinicalCondition("Ringworm", "Ringworm (tinea corporis) is a contagious fungal rash that often spreads outward in a scaly ring; scalp and widespread disease need assessment.", "ringworm tinea corporis fungal rash scaly itchy circular pet child athlete", [
+      "One or more itchy, dry or scaly patches that slowly enlarge; on lighter skin they may look pink/red, and on darker skin darker or lighter than surrounding skin. The edge may be raised/scaly with a clearer centre, but not every case looks like a ring.",
+      "Eczema/contact dermatitis may be less ring-shaped and linked to atopy or an exposure; psoriasis often forms thicker sharply edged plaques; granuloma annulare can form a smooth non-scaly ring. Insect bites tend to be local bumps. An expanding rash after a tick bite, especially with flu-like symptoms, needs assessment for Lyme disease. Scalp ringworm may cause scale, broken hairs or patchy hair loss.",
+      "Prompt assessment for scalp/beard or nail involvement, face/eye area, extensive or rapidly spreading rash, pus/pain/fever, recurrent disease, diabetes/immunosuppression, pregnancy, very young child, uncertain diagnosis or failure to improve after a full labelled course. Seek urgent care for severe infection or systemic illness.",
+      "Where did it start and how is it changing? Itch, scale, central clearing, pain or hair loss? Contact with affected people, pets (especially new/bald patches), shared towels/clothing, contact sports, communal changing rooms, diabetes/immune conditions, pregnancy, age, prior steroid creams or antifungals?",
+      "For a small, localised body patch, a pharmacist may recommend clotrimazole 1% cream, thinly 2–3 times daily for at least 2 weeks (sometimes up to 4), following the exact age/product instructions. Terbinafine 1% once daily for 1 week is another option only if that brand is licensed for the person's age; some products are not recommended under 16. Scalp, beard and nail infection cannot be cleared with OTC cream alone.",
+      "Apply only to the skin/site stated on the pack, including the margin around the rash; wash hands before/after and complete the course. Keep the area dry, avoid scratching, do not share towels/clothes/hairbrushes and clean shared sports equipment. Avoid steroid-only creams because they can disguise/worsen fungus. A pet may need veterinary assessment.",
+      "Seek review if the rash spreads, becomes painful/infected, hair loss develops, or it has not improved after the full product course (up to 4 weeks). Refer scalp/beard, nail, extensive/recurrent disease and anyone immunocompromised.",
+    ], "NHS: Ringworm", "https://www.nhs.uk/conditions/ringworm/"),
     clinicalCondition("Impetigo", "A contagious bacterial skin infection often causing golden crusts; it needs prompt assessment for appropriate treatment.", "impetigo golden crust blister bacterial infection contagious", [
       "Small blisters or sores that burst and form golden-brown crusts, often around nose/mouth or on limbs; may spread and itch.",
       "Cold sores, eczema, contact dermatitis, insect bites, chickenpox, scabies or other bacterial skin infection.",
@@ -691,6 +743,15 @@
       "Household contacts may need treatment at the same time if eligible. Wash hands after using the toilet and before eating, keep nails short and clean, shower/wash the anal area in the morning, and wash sleepwear, towels and bedding. If medicine cannot be used, ask a pharmacist/clinician about a hygiene-only plan and its duration.",
       "Follow the leaflet and pharmacist advice; avoid self-treating during pregnancy or in children under 2. Seek review if symptoms persist or return after treatment and hygiene measures, or if abdominal, genital or urinary symptoms develop.",
     ], "NHS: Threadworms", "https://www.nhs.uk/conditions/threadworms/"),
+    clinicalCondition("Vaginal thrush", "Vaginal thrush can cause vulval itching/soreness and thick white discharge, but other vaginal and urinary conditions can look similar.", "vaginal thrush vulvovaginal candidiasis yeast candida itching white discharge clotrimazole fluconazole", [
+      "Vulval/vaginal itching, irritation, soreness or redness; thick white discharge is common and usually has no strong smell. Stinging during sex or when passing urine may occur. Symptoms alone do not confirm thrush.",
+      "Bacterial vaginosis more often causes thin grey-white discharge with fishy odour; trichomoniasis may cause yellow-green/frothy discharge; chlamydia/gonorrhoea or other cervicitis may cause unusual discharge, bleeding after sex or pelvic pain. Vulval dermatitis may follow soaps/pads; genitourinary syndrome of menopause causes dryness/irritation; UTI more often causes frequency/urgency and dysuria without vaginal itch/discharge. Genital herpes causes painful blisters/ulcers.",
+      "Urgent assessment for fever, pelvic/lower abdominal pain, vomiting, abnormal bleeding, sores/blisters, severe urinary symptoms or feeling very unwell. Anyone pregnant or possibly pregnant should seek prompt clinician/pharmacist advice rather than self-treat. Refer for first/uncertain episode, age under 16 or over 60, possible STI, foul-smelling discharge, diabetes/immunosuppression, breastfeeding, more than 2 episodes in 6 months, or symptoms not improving within 7 days/returning within 2 months.",
+      "Is this the first episode and has a clinician previously diagnosed thrush? Itch, soreness, discharge colour/consistency/odour, bleeding, sores, pelvic pain, urinary symptoms or fever? Pregnancy possibility, breastfeeding, menopause, periods, new partners/STI exposure, recent antibiotics, diabetes, immunity, medicines, contraception and use of perfumed washes/pads?",
+      "For an adult aged 16–60 with a previous clinician-diagnosed episode and typical uncomplicated symptoms, a pharmacist may recommend one internal option after screening: clotrimazole 500 mg vaginal pessary once at bedtime, or fluconazole 150 mg by mouth once if suitable. Do not combine these as internal treatments. For external vulval symptoms, clotrimazole 2% cream may be applied thinly 2–3 times daily until symptoms resolve, following its leaflet; external cream alone does not treat internal infection. Pregnancy, breastfeeding and age outside the OTC licence need clinician advice rather than self-treatment.",
+      "Check all medicines/conditions before fluconazole; important interactions and heart/liver/kidney cautions apply. Do not use OTC oral fluconazole if pregnant, possibly pregnant, trying to conceive or breastfeeding. If pregnant, a clinician may recommend a topical azole and pessary insertion without an applicator. Clotrimazole can weaken latex condoms/diaphragms during treatment and for at least 5 days after. Avoid douching and perfumed products; partners need treatment only if symptomatic.",
+      "Seek urgent care for fever, pelvic pain, abnormal bleeding, genital sores or severe illness; if pregnant or possibly pregnant, promptly contact a clinician/pharmacist for appropriate treatment. Arrange GP/sexual-health review for first or uncertain symptoms, STI risk, foul odour, age under 16 or over 60, recurrent symptoms, or no improvement within 7 days. Do not keep repeating pharmacy treatment without reassessment.",
+    ], "NHS: Thrush in men and women", "https://www.nhs.uk/conditions/thrush-in-men-and-women/"),
     clinicalCondition("Bites and stings", "Most local reactions settle, but assess for anaphylaxis, infection, tick-borne illness and unusual exposures.", "insect bite sting tick bee wasp swelling itch allergy anaphylaxis", [
       "Local pain, itch, redness and swelling around a bite/sting; size can increase over the first day or two. Tick bites may leave a small mark.",
       "Cellulitis, abscess, allergic contact reaction, shingles, retained sting/foreign body, Lyme disease after tick exposure or anaphylaxis.",
