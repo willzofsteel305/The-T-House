@@ -304,6 +304,17 @@
       ["Trusted medicine information", "eMC: Co-codamol 8/500 mg patient leaflet", "https://www.medicines.org.uk/emc/files/pil.4459.pdf"],
       ["OTC Consult", "OTC Consult pharmacy reference resources (check current P-medicine supply requirements)", "https://otcconsult.co.uk/resources"],
     ]),
+    medicine("Aspirin 75 mg dispersible tablets (low-dose)", "Low-dose antiplatelet aspirin is generally used on a clinician's advice to reduce blood-clot risk; it is not the same as aspirin taken for pain.", "aspirin 75mg dispersible low dose antiplatelet blood clot heart attack stroke prevention", [
+      ["Indication", "Low-dose aspirin may be prescribed to reduce the risk of blood clots, for example after certain heart or vascular events. It may also be prescribed for selected pregnancy-related indications. Do not start it for prevention or pain relief without a clinician's advice.", ""],
+      ["Adult example dose", "A common prescribed dose is one 75 mg tablet once daily. Follow the prescription and the exact product leaflet; do not increase the dose or take an extra dose if one is missed.", ""],
+      ["Age-specific doses", "Not for self-treatment in anyone under 16 years. A specialist may prescribe aspirin for a child or young person for a specific condition; follow that clinician's instructions exactly.", ""],
+      ["Duration", "Take for the duration specified by the prescriber. Do not stop prescribed antiplatelet aspirin without discussing it with the prescriber, as stopping may increase clot risk.", ""],
+      ["Contraindications and cautions", "Do not self-start if you have an aspirin/NSAID allergy or asthma reaction, current or recurrent stomach ulcer/bleeding, a bleeding disorder, or gout. Check with a prescriber/pharmacist before use with anticoagulants, other antiplatelets, ibuprofen/other NSAIDs, methotrexate, kidney/liver disease, pregnancy or breastfeeding. Low-dose aspirin in pregnancy must be clinician-directed.", ""],
+      ["Counselling", "Disperse the tablet in water and take as directed by its leaflet, commonly with or after food. It can increase bruising and bleeding. Seek urgent help for vomiting blood, black stools, severe stomach pain, breathing difficulty or a serious allergic reaction. Ask a pharmacist before taking ibuprofen or another NSAID; do not take aspirin for pain using this low-dose regimen.", ""],
+      ["Trusted medicine information", "NHS: Aspirin", "https://www.nhs.uk/medicines/aspirin/"],
+      ["eMC", "eMC: Aspirin 75 mg dispersible tablets patient leaflet", "https://www.medicines.org.uk/emc/files/pil.8273.pdf"],
+      ["BNF", "BNF: Aspirin", "https://bnf.nice.org.uk/drugs/aspirin/"],
+    ]),
     medicine("Ibuprofen 200 mg with codeine 12.8 mg (Nurofen Plus)", "Pharmacy-only opioid/NSAID combination for short-term moderate pain after pharmacist screening.", "ibuprofen codeine Nurofen Plus pain opioid NSAID", [
       ["Indication", "Short-term treatment of acute moderate pain not relieved by paracetamol, ibuprofen or aspirin alone. Supply is pharmacy-supervised; avoid treating an undiagnosed or persistent pain problem with repeated courses.", ""],
       ["Adult example dose", "For tablets containing ibuprofen 200 mg and codeine phosphate 12.8 mg: adults and people aged 16 years and over usually take 1–2 tablets up to 3 times daily, at least 4 hours apart; maximum 6 tablets in 24 hours. Follow the exact leaflet.", ""],
