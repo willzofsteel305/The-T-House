@@ -315,6 +315,17 @@
       ["eMC", "eMC: Aspirin 75 mg dispersible tablets patient leaflet", "https://www.medicines.org.uk/emc/files/pil.8273.pdf"],
       ["BNF", "BNF: Aspirin", "https://bnf.nice.org.uk/drugs/aspirin/"],
     ]),
+    medicine("Aspirin 300 mg dispersible tablets (pain relief)", "Aspirin for short-term pain or fever relief; this 300 mg strength is different from prescribed low-dose 75 mg antiplatelet aspirin.", "aspirin 300mg dispersible pain relief headache toothache period pain fever analgesic", [
+      ["Indication", "Short-term relief of pain or fever in suitable people. It is not the usual low-dose regimen for preventing blood clots; do not take it for that purpose unless a prescriber specifically instructs you.", ""],
+      ["Adult example dose", "For the linked 300 mg dispersible product, adults and people aged 16 years and over: 1–3 tablets with water every 4 hours as needed, with no more than 4 doses in 24 hours. Follow the exact pack; the elderly may need a lower dose.", ""],
+      ["Age-specific doses", "Do not give to anyone under 16 years unless a doctor specifically advises it, because of the risk of Reye's syndrome. The 300 mg adult dose is not suitable for children.", ""],
+      ["Duration", "Use the lowest effective dose for the shortest time. Do not continue beyond the product leaflet's limit; seek medical advice if pain or fever persists, worsens or returns.", ""],
+      ["Contraindications and cautions", "Do not use with aspirin/NSAID allergy or an asthma reaction, current or previous stomach ulcer, bleeding disorder, gout, breastfeeding, or in the last 3 months of pregnancy. Ask a pharmacist/clinician first if pregnant, taking anticoagulants or antiplatelets, taking methotrexate, or if you have asthma, kidney/liver disease, or take another NSAID. Do not combine with low-dose aspirin unless a clinician says to.", ""],
+      ["Counselling", "Disperse/take with water exactly as the leaflet directs; taking with or after food may reduce stomach irritation. It can cause indigestion and increase bleeding. Stop and seek urgent help for vomiting blood, black stools, severe stomach pain, wheezing or facial/throat swelling. Check cold and pain remedies for other aspirin/NSAIDs.", ""],
+      ["Trusted medicine information", "NHS: Aspirin", "https://www.nhs.uk/medicines/aspirin/"],
+      ["eMC", "eMC: Aspirin 300 mg dispersible tablets patient leaflet", "https://www.medicines.org.uk/emc/files/pil.1910.pdf"],
+      ["BNF", "BNF: Aspirin", "https://bnf.nice.org.uk/drugs/aspirin/"],
+    ]),
     medicine("Ibuprofen 200 mg with codeine 12.8 mg (Nurofen Plus)", "Pharmacy-only opioid/NSAID combination for short-term moderate pain after pharmacist screening.", "ibuprofen codeine Nurofen Plus pain opioid NSAID", [
       ["Indication", "Short-term treatment of acute moderate pain not relieved by paracetamol, ibuprofen or aspirin alone. Supply is pharmacy-supervised; avoid treating an undiagnosed or persistent pain problem with repeated courses.", ""],
       ["Adult example dose", "For tablets containing ibuprofen 200 mg and codeine phosphate 12.8 mg: adults and people aged 16 years and over usually take 1–2 tablets up to 3 times daily, at least 4 hours apart; maximum 6 tablets in 24 hours. Follow the exact leaflet.", ""],
