@@ -111,26 +111,26 @@
               <div class="health-card-grid" id="condition-results"></div>
             </section>
 
-            <div id="otc-conditions">
+            <section class="health-group" id="otc-conditions">
               <header class="health-group-heading">
                 <div><div class="section-kicker">Self-care reference</div><h2 class="section-title">Common OTC conditions</h2></div>
-                <p class="section-subtitle">Browse each condition with adult or child age-specific dose cautions. A listing does not mean every treatment is suitable for that age group.</p>
+                <p class="section-subtitle">Choose a condition, then select adult or child guidance to open its full guide.</p>
               </header>
-              <section class="health-group" id="otc-adult-conditions">
-                <header class="health-group-heading">
-                  <div><div class="section-kicker">Adult guidance</div><h3 class="section-title">For Adults</h3></div>
-                  <p class="section-subtitle">Use adult doses only where explicitly stated; check the exact product and suitability.</p>
-                </header>
-                <div class="health-card-grid" id="otc-condition-adult-results"></div>
-              </section>
-              <section class="health-group" id="otc-child-conditions">
-                <header class="health-group-heading">
-                  <div><div class="section-kicker">Paediatric guidance</div><h3 class="section-title">For Children</h3></div>
-                  <p class="section-subtitle">Never use an adult dose for a child. Child doses depend on age, weight and product; seek pharmacist or clinician advice if a child dose is not specified.</p>
-                </header>
-                <div class="health-card-grid" id="otc-condition-child-results"></div>
-              </section>
-            </div>
+              <div class="health-card-grid" id="otc-condition-results"></div>
+            </section>
+
+            <dialog class="health-audience-dialog" id="otc-audience-dialog" aria-labelledby="otc-audience-title" aria-describedby="otc-audience-note">
+              <div class="health-audience-dialog-content">
+                <button class="health-audience-close" id="otc-audience-close" type="button" aria-label="Close age-group selection">×</button>
+                <div class="section-kicker">Choose a guide</div>
+                <h2 id="otc-audience-title"></h2>
+                <p id="otc-audience-note">Choose the age group to open the full condition guide. Child doses depend on age, weight and product; never use an adult dose for a child.</p>
+                <div class="health-audience-options">
+                  <button class="btn-primary" id="otc-audience-adults" type="button">For adults</button>
+                  <button class="btn-primary" id="otc-audience-children" type="button">For children</button>
+                </div>
+              </div>
+            </dialog>
 
             <section class="health-group" id="medicines">
               <header class="health-group-heading">
