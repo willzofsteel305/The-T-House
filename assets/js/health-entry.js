@@ -46,12 +46,18 @@
   container.append(disclaimer);
 
   const audience = new URLSearchParams(window.location.search).get("audience");
-  if (entry.type === "otc-condition" && ["adults", "children"].includes(audience)) {
+  if (["condition", "otc-condition"].includes(entry.type) && ["adults", "children"].includes(audience)) {
     const audienceNote = document.createElement("aside");
     audienceNote.className = "health-disclaimer";
-    audienceNote.textContent = audience === "children"
-      ? "Child-specific guidance: Never use an adult dose for a child. Check the exact product's age limits and dose for the child's age and weight. If this guide does not state a suitable child dose, ask a pharmacist or clinician rather than estimating one. Some conditions or treatments require clinical assessment and are not appropriate for self-care."
-      : "Adult-specific guidance: Use adult doses only where explicitly stated and follow the exact product's dose, maximum daily amount and duration. Do not apply adult doses to children. Check contraindications, other medicines and health conditions before treatment.";
+    if (entry.type === "condition") {
+      audienceNote.textContent = audience === "children"
+        ? "Child and young-person guidance: This general condition guide and its medicine pathway are educational and may reflect adult treatment. They are not pediatric prescribing instructions. Assessment and treatment depend on age, development, diagnosis and weight; use current child-specific NICE/BNF guidance and consult an appropriate clinician. Never calculate a child's dose from an adult dose."
+        : "Adult guidance: Treatment options and doses in this educational guide are examples, not personalised prescribing instructions. Confirm suitability, contraindications and the current adult pathway with the linked NICE/BNF sources and the person's clinician.";
+    } else {
+      audienceNote.textContent = audience === "children"
+        ? "Child-specific guidance: Never use an adult dose for a child. Check the exact product's age limits and dose for the child's age and weight. If this guide does not state a suitable child dose, ask a pharmacist or clinician rather than estimating one. Some conditions or treatments require clinical assessment and are not appropriate for self-care."
+        : "Adult-specific guidance: Use adult doses only where explicitly stated and follow the exact product's dose, maximum daily amount and duration. Do not apply adult doses to children. Check contraindications, other medicines and health conditions before treatment.";
+    }
     container.append(audienceNote);
   }
 

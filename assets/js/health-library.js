@@ -35,6 +35,9 @@
 
   function openAudienceDialog(entry) {
     audienceTitle.textContent = entry.title;
+    audienceNote.textContent = entry.type === "condition"
+      ? "Choose an age group to open the full guide. Treatment pathways may vary by age; the child guide includes a reminder to use age-appropriate clinical guidance."
+      : "Choose the age group to open the full condition guide. Child doses depend on age, weight and product; never use an adult dose for a child.";
     audienceDialog.dataset.entryIndex = entries.indexOf(entry);
     if (audienceDialog.showModal) audienceDialog.showModal();
     else audienceDialog.setAttribute("open", "");
@@ -42,7 +45,7 @@
 
   function openGuideForAudience(audience) {
     const entry = entries[Number(audienceDialog.dataset.entryIndex)];
-    if (!entry || entry.type !== "otc-condition") return;
+    if (!entry || !["condition", "otc-condition"].includes(entry.type)) return;
     const article = entryId(entry);
     window.location.href = `health-entry.html?article=${encodeURIComponent(article)}&audience=${audience}`;
   }
@@ -60,7 +63,7 @@
     article.dataset.entryIndex = entryIndex;
     article.id = entryId(entry);
 
-    if (entry.type === "otc-condition") {
+    if (["condition", "otc-condition"].includes(entry.type)) {
       const chooseButton = document.createElement("button");
       chooseButton.type = "button";
       chooseButton.className = "health-condition-select";
