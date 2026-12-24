@@ -3,6 +3,7 @@
     "Allergic conjunctivitis": "conjunctivitis-allergic",
     "Dry eyes": "dry-eye",
     "Painful oral lesions": "mouth-ulcers",
+    "Oral thrush": "oral-thrush-and-angular-cheilitis",
     "Gingivitis and gum disease": "gingivitis",
     "Diarrhoea": "diarrhoea",
     "Constipation": "constipation",
@@ -30,6 +31,7 @@
     "Hay fever": ["Allergic rhinitis", "https://cks.nice.org.uk/topics/allergic-rhinitis/"],
     "Bacterial conjunctivitis": ["Conjunctivitis - infective", "https://cks.nice.org.uk/topics/conjunctivitis-infective/"],
     "Allergic conjunctivitis": ["Conjunctivitis - allergic", "https://cks.nice.org.uk/topics/conjunctivitis-allergic/"],
+    "Oral thrush": ["Candida - oral", "https://cks.nice.org.uk/topics/candida-oral/"],
     "Diarrhoea": ["Diarrhoea - adult assessment (adult-focused)", "https://cks.nice.org.uk/topics/diarrhoea-adults-assessment/"],
     "Constipation": ["Constipation", "https://cks.nice.org.uk/topics/constipation/"],
     "Irritable bowel syndrome (IBS)": ["Irritable bowel syndrome", "https://cks.nice.org.uk/topics/irritable-bowel-syndrome/"],
@@ -52,6 +54,7 @@
     "Allergic conjunctivitis": [["Eye allergy and inflammation", "https://bnf.nice.org.uk/treatment-summaries/eye-allergy-and-inflammation/"]],
     "Dry eyes": [["Eye", "https://bnf.nice.org.uk/treatment-summaries/eye/"]],
     "Painful oral lesions": [["Oral ulceration and inflammation", "https://bnf.nice.org.uk/treatment-summaries/oral-ulceration-and-inflammation/"]],
+    "Oral thrush": [["Oropharyngeal fungal infections", "https://bnf.nice.org.uk/treatment-summaries/oropharyngeal-fungal-infections/"]],
     "Diarrhoea": [["Diarrhoea (acute)", "https://bnf.nice.org.uk/treatment-summaries/diarrhoea-acute/"]],
     "Constipation": [["Constipation", "https://bnf.nice.org.uk/treatment-summaries/constipation/"]],
     "Irritable bowel syndrome (IBS)": [["Irritable bowel syndrome", "https://bnf.nice.org.uk/treatment-summaries/irritable-bowel-syndrome/"]],
@@ -130,6 +133,13 @@
       contraindications: "Avoid aspirin-based gels in under-16s, known aspirin allergy or where the product is contraindicated. Avoid benzocaine/other anaesthetic gels in allergy or repeated use.",
       counselling: "Counselling: do not apply aspirin directly to an ulcer. Avoid irritant foods and smoking, and use a soft brush.",
       refer: "Refer if an ulcer lasts over 3 weeks, recurs, is very large, bleeding or accompanied by systemic or genital/skin symptoms.",
+    },
+    "Oral thrush": {
+      firstLine: "First line: after a pharmacist confirms the presentation is suitable for self-care, miconazole 2% oral gel (Daktarin Sugar Free; pharmacy medicine) is a common option. Adults and children aged 2 years and over: 2.5 mL four times daily after meals. Infants aged 4–24 months: 1.25 mL four times daily after meals, divided into small portions and applied to affected areas with a clean finger. Do not apply to the back of an infant's throat because of choking risk. Continue for at least 7 days after symptoms resolve, following the product leaflet. Do not use in infants under 4 months; premature infants may have a higher age restriction (often until 5–6 months)—ask a pharmacist or clinician.",
+      secondLine: "Second line: if miconazole is unsuitable, symptoms are severe/recurrent, or treatment fails, refer for assessment. A prescriber may choose nystatin oral suspension or another treatment; do not substitute a different antifungal without advice.",
+      contraindications: "Do not use OTC miconazole oral gel with warfarin. It has important interactions, including some medicines affecting heart rhythm, oral midazolam/triazolam and simvastatin/lovastatin; the pharmacist must check the full current interaction list. Avoid with miconazole allergy, in infants under 4 months, or if an infant's swallowing reflex is not developed. Seek advice for pregnancy, breastfeeding, liver disease, immunosuppression or other regular medicines.",
+      counselling: "Counselling: spread each dose over affected areas and keep it in the mouth as long as possible; do not swallow immediately. For infants, use only a clean finger, tiny portions and never the back of the throat. Clean feeding equipment as advised, wash hands, remove dentures overnight and clean them; rinse and spit after steroid inhalers. Continue the course for at least 7 days after lesions clear as directed.",
+      refer: "Refer urgently for difficulty or pain swallowing, inability to drink, breathing problems or a very unwell person. Refer a baby under 4 months, poor feeding/dehydration, immunosuppression, recurrent episodes, diagnostic uncertainty or no improvement after 1 week of gel treatment.",
     },
     "Painless oral lesions": {
       firstLine: "First line: no OTC lesion treatment is appropriate until a persistent or unexplained lesion has been examined.",
@@ -359,6 +369,7 @@
     "Allergic conjunctivitis": "Distinguishing clues (not diagnostic): allergy is usually very itchy, watery and affects both eyes, often with rhinitis and a recurring exposure/seasonal pattern. Bacterial infection more often causes sticky/purulent discharge and eyelids stuck on waking; viral infection is watery and may follow a cold. Dry eye tends to cause fluctuating grittiness/burning. Pain, photophobia or vision change suggests another eye problem and needs urgent assessment.",
     "Dry eyes": "Distinguishing clues (not diagnostic): dry eye commonly causes bilateral grittiness/burning that fluctuates and can briefly blur vision, often relieved by blinking. Allergy is usually itchier with watery eyes and sneezing; infection may cause persistent redness and discharge. Blepharitis may cause crusting at the lashes and sore eyelid margins. A corneal injury is often sudden and painful, usually one-sided; autoimmune dryness may occur with persistent dry mouth or joint symptoms.",
     "Painful oral lesions": "Distinguishing clues (not diagnostic): aphthous ulcers are usually round, shallow and inside the mouth with a pale centre/red rim; cold sores usually begin as grouped blisters on/near the lip border. Thrush often causes creamy white patches that wipe away and leave red soreness. Hand-foot-mouth disease may include fever and spots/blisters on hands or feet. Dental abscess may cause a painful tooth, gum swelling, bad taste or facial swelling.",
+    "Oral thrush": "Distinguishing clues (not diagnostic): pseudomembranous thrush often causes creamy white plaques that wipe away, leaving a red or sore surface; erythematous thrush may cause a red, sore tongue or palate without obvious plaques. Milk residue in an infant is usually on the tongue and wipes away without leaving inflamed tissue. Leukoplakia is a persistent white patch that does not wipe off; lichen planus may form lacy white lines on both cheeks; geographic tongue has smooth red patches with pale borders that change location. Angular cheilitis is cracking and soreness at the mouth corners. Persistent or uncertain lesions need dental/medical assessment.",
     "Painless oral lesions": "Distinguishing clues (not diagnostic): denture/tooth trauma often corresponds to a rubbing point and should improve once the cause is corrected. Thrush may produce removable white patches with soreness; lichen planus can appear as persistent lacy white lines or red erosions, often on both cheeks. Leukoplakia is a persistent white patch that does not rub off; red/white patches, ulcers or lumps lasting 3 weeks require prompt dental/medical examination to exclude serious disease.",
     "Gingivitis and gum disease": "Distinguishing clues (not diagnostic): gingivitis typically causes red, swollen gums that bleed with brushing but no tooth loosening or deep gum pockets. Periodontitis may cause gum recession, persistent bad breath, loose teeth or spaces changing. A dental abscess often causes localised severe tooth/gum pain, pus/bad taste or facial swelling. Brushing trauma tends to affect a specific area and follow vigorous brushing; persistent unexplained bleeding needs assessment.",
     "Diarrhoea": "Distinguishing clues (not diagnostic): viral gastroenteritis often has abrupt watery diarrhoea with vomiting and sick contacts; foodborne illness may follow a shared meal and can include fever/cramps. Medicine-related diarrhoea follows a new medicine/dose (including antibiotics). IBS tends to recur with abdominal pain linked to bowel movements and no fever/blood. IBD/coeliac disease may cause persistent or recurrent symptoms, blood, weight loss, fatigue or nutritional problems. Overflow diarrhoea may occur around hard stool/constipation.",
@@ -445,6 +456,13 @@
         `BNF Treatment Summary: ${summaryTitle}. This is professional reference material; confirm current licensing and patient-specific suitability.`,
         summaryUrl,
       ]),
+      ...(title === "Oral thrush"
+        ? [[
+            "eMC product information",
+            "eMC: Daktarin Sugar Free 2% Oral Gel patient leaflet. Check the current leaflet for age restrictions, directions and interactions.",
+            "https://www.medicines.org.uk/emc/files/pil.6597.pdf",
+          ]]
+        : []),
       ...(!bnfReferences[title]
         ? [[
             "BNF Treatment Summary reference",
@@ -538,6 +556,15 @@
       "Avoid very spicy, salty, acidic or rough foods and smoking; use a soft toothbrush. Do not put aspirin directly on an ulcer. Check product age limits and do not mask persistent lesions with repeated OTC treatment.",
       "Seek dental/medical assessment if not healing by 3 weeks, keeps returning, worsens, bleeds or comes with systemic symptoms. Urgent help for swallowing/breathing problems or severe dehydration.",
     ], "NHS: Mouth ulcers", "https://www.nhs.uk/conditions/mouth-ulcers/"),
+    clinicalCondition("Oral thrush", "Oral thrush is a Candida infection that can cause removable white patches or a sore, red mouth; confirm suitability before pharmacy treatment.", "oral thrush oral candidiasis candida white patches sore mouth baby infant miconazole", [
+      "Creamy white patches on the tongue, inner cheeks or palate that may wipe away and leave a red, sore or slightly bleeding surface; some people have a red/sore mouth without plaques, altered taste or cracks at the mouth corners. Infants may be unsettled or feed less.",
+      "Milk residue (usually wipes away without an inflamed surface), leukoplakia or other persistent white lesion (does not wipe off), oral lichen planus (often lacy white lines), geographic tongue, aphthous ulcers, cold sores, angular cheilitis, denture trauma or bacterial infection. Appearance alone is not always diagnostic.",
+      "Urgent assessment for painful/difficult swallowing, breathing difficulty, inability to maintain fluids, dehydration or a systemically unwell person. Prompt GP/dental review for an infant under 4 months, poor feeding, immunosuppression, recurrent episodes, extensive lesions, diagnostic uncertainty or no improvement after 1 week of pharmacy treatment.",
+      "When did it start; where are patches and do they wipe away? Pain, taste change, mouth-corner cracks, swallowing or feeding difficulty? Recent antibiotics, inhaled/oral steroids (rinse technique), dentures/hygiene, dry mouth, diabetes, smoking, nutrition, immune conditions, pregnancy/breastfeeding, age/prematurity, feeding equipment and all medicines (especially warfarin and interacting drugs)?",
+      "A pharmacist can assess whether oral thrush is likely and if a pharmacy medicine is suitable. Miconazole 2% oral gel is a common option: adults and children 2 years+ 2.5 mL four times daily after meals; infants 4–24 months 1.25 mL four times daily after meals, applied in small portions to affected areas with a clean finger. Do not apply infant gel to the back of the throat. Do not use under 4 months; premature infants may have a higher age restriction (often until 5–6 months). Continue at least 7 days after symptoms resolve as the product leaflet directs. If unsuitable or persistent, refer; a prescriber may use a different antifungal.",
+      "Do not use OTC miconazole gel with warfarin; it has important interactions and a pharmacist must check all medicines against the current leaflet. Use a measuring spoon, not a kitchen spoon. Keep gel in the mouth as long as possible; for infants apply small divided amounts only to affected areas, never the back of the throat. Clean feeding equipment, wash hands, remove/clean dentures overnight and rinse/spit after inhaled corticosteroids. Ask before use in pregnancy, breastfeeding, liver disease or immunosuppression.",
+      "Seek urgent care for swallowing/breathing problems, dehydration or severe illness. Refer babies under 4 months, people with weakened immunity, recurrent thrush, uncertainty about a persistent/non-wiping lesion, or no improvement after 1 week. Review possible contributing causes such as medicines, dentures, diabetes or dry mouth.",
+    ], "NHS: Oral thrush", "https://www.nhs.uk/conditions/oral-thrush-mouth-thrush/"),
     clinicalCondition("Painless oral lesions", "A painless patch, lump or ulcer may be benign but persistent changes need prompt dental or medical examination.", "painless mouth ulcer white patch red patch lump oral cancer leukoplakia", [
       "Persistent white/red patch, lump, painless ulcer or thickened area in mouth/on lip; early oral disease can cause little or no pain.",
       "Trauma, oral lichen planus, thrush, leukoplakia, denture irritation, benign cyst or oral cancer. A visual description cannot distinguish these reliably.",
