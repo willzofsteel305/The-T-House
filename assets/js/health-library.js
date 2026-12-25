@@ -11,13 +11,14 @@
   const closeAudienceButton = document.getElementById("otc-audience-close");
   const groups = {
     condition: document.getElementById("condition-results"),
+    "pharmacy-first": document.getElementById("pharmacy-first-results"),
     "otc-condition": document.getElementById("otc-condition-results"),
     medicine: document.getElementById("medicine-results"),
     "otc-medicine": document.getElementById("otc-medicine-results"),
     wellness: document.getElementById("wellness-results"),
   };
 
-  if (!searchInput || !filterInput || !clearButton || !count || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
+  if (!searchInput || !filterInput || !clearButton || !count || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || !groups["pharmacy-first"] || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
   const entries = window.healthEntries;
   const initialQuery = new URLSearchParams(window.location.search).get("q");
   if (initialQuery) searchInput.value = initialQuery;
@@ -97,7 +98,21 @@
     entry.sections.forEach(([heading, description, url]) => {
       const section = document.createElement("section");
       section.append(textElement("h3", heading));
-      if (url) {
+      if (heading.startsWith("Step-by-step treatment")) {
+        const steps = document.createElement("ol");
+        description.split(/(?=\d+\.\s)/).filter(Boolean).forEach((step) => {
+          steps.append(textElement("li", step.replace(/^\d+\.\s/, "")));
+        });
+        section.append(steps);
+        if (url) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "NICE guidance";
+          section.append(link);
+        }
+      } else if (url) {
         const link = document.createElement("a");
         link.href = url;
         link.target = "_blank";

@@ -14,6 +14,16 @@
     parent.append(element);
     return element;
   };
+  const bulletItems = (text) => text
+    .split(/;\s+(?=[A-Z])|(?<=[.!?])\s+(?=[A-Z])/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+
+  const createBulletList = (text, parent) => {
+    const list = document.createElement("ul");
+    bulletItems(text).forEach((item) => addText("li", item, list));
+    parent.append(list);
+  };
 
   if (!entry) {
     addText("p", "We could not find that guide. Browse the health library to see all available information.", container);
@@ -32,6 +42,7 @@
     condition: "Condition guide",
     medicine: "Medicine guide",
     wellness: "Wellness guide",
+    "pharmacy-first": "Pharmacy First clinical pathway",
     "otc-condition": "OTC condition guide",
     "otc-medicine": "OTC medicine guide",
   };
@@ -120,16 +131,56 @@
     }
 
     const section = document.createElement("section");
-    addText("h2", heading, section);
-    if (url) {
-      const link = document.createElement("a");
-      link.href = url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = description;
-      section.append(link);
+    if (["condition", "otc-condition"].includes(entry.type)) {
+      section.className = "health-topic-accordion";
+      const details = document.createElement("details");
+      addText("summary", heading, details);
+      section.append(details);
+      const content = document.createElement("div");
+      content.className = "health-topic-content";
+      if (url) {
+        const list = document.createElement("ul");
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = description;
+        item.append(link);
+        list.append(item);
+        content.append(list);
+      } else {
+        createBulletList(description, content);
+      }
+      details.append(content);
     } else {
-      addText("p", description, section);
+      addText("h2", heading, section);
+      if (heading.startsWith("Step-by-step treatment")) {
+        const steps = document.createElement("ol");
+        description.split(/(?=\d+\.\s)/).filter(Boolean).forEach((step) => {
+          const item = document.createElement("li");
+          item.textContent = step.replace(/^\d+\.\s/, "");
+          steps.append(item);
+        });
+        section.append(steps);
+        if (url) {
+          const link = document.createElement("a");
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "NICE guidance";
+          section.append(link);
+        }
+      } else if (url) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = description;
+        section.append(link);
+      } else {
+        addText("p", description, section);
+      }
     }
     article.append(section);
   });

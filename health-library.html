@@ -59,6 +59,7 @@
             </header>
 
             <nav class="tool-jump" aria-label="Health library sections">
+              <a href="#pharmacy-first">Pharmacy First</a>
               <a href="#otc-conditions">OTC conditions</a>
               <a href="#otc-medicines">OTC medicines</a>
               <a href="#conditions">Other conditions</a>
@@ -76,6 +77,7 @@
                 <label class="health-filter-label" for="health-filter">Show</label>
                 <select id="health-filter">
                   <option value="all">Everything</option>
+                  <option value="pharmacy-first">Pharmacy First</option>
                   <option value="condition">Conditions</option>
                   <option value="otc-condition">OTC conditions</option>
                   <option value="medicine">Medicines</option>
@@ -109,6 +111,17 @@
                 <p class="section-subtitle">Straightforward introductions and guidance on when to get help.</p>
               </header>
               <div class="health-card-grid" id="condition-results"></div>
+            </section>
+
+            <section class="health-group" id="pharmacy-first">
+              <header class="health-group-heading">
+                <div><div class="section-kicker">NHS commissioned service</div><h2 class="section-title">Pharmacy First</h2></div>
+                <p class="section-subtitle">Age eligibility, consultation checks, stepwise treatment regimens, pregnancy choices, counselling and referral triggers for the seven clinical pathways.</p>
+              </header>
+              <div class="health-disclaimer">
+                These are educational summaries of the NHS England service, not prescribing instructions. Actual supply is limited to the current signed Pharmacy First pathway and PGD, with eligibility, contraindications, interaction checks and child weight-based dosing confirmed at consultation. Pregnancy-specific regimens below apply only where stated; otherwise refer to a prescriber.
+              </div>
+              <div class="health-card-grid" id="pharmacy-first-results"></div>
             </section>
 
             <section class="health-group" id="otc-conditions">
@@ -170,6 +183,7 @@
     <script src="assets/js/health-data.js"></script>
     <script src="assets/js/otc-data.js"></script>
     <script src="assets/js/otc-condition-data.js"></script>
+    <script src="assets/js/pharmacy-first-data.js"></script>
     <script src="assets/js/otc-condition-illustrations.js"></script>
     <script src="assets/js/health-library.js"></script>
     <script src="assets/js/scroll.js"></script>

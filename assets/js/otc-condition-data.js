@@ -436,7 +436,7 @@
       ["Symptoms", sections[0]],
       [
         "Differential diagnoses to consider",
-        `${sections[1]} ${differentialClues[title] || "Symptoms can overlap; these clues are not diagnostic and clinical examination may be needed."}`,
+        `${(differentialClues[title] || sections[1]).replace(/^Distinguishing clues \(not diagnostic\):\s*/i, "")} These clues are not diagnostic; symptoms can overlap and clinical assessment may be needed.`,
       ],
       ["Red flags and referral", sections[2]],
       ["Questions to ask (including lifestyle)", sections[3]],
