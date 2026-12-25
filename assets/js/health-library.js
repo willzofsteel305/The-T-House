@@ -29,6 +29,67 @@
     return element;
   }
 
+  function bulletItems(text) {
+    const value = String(text || "").trim();
+    if (typeof Intl.Segmenter === "function") {
+      return Array.from(new Intl.Segmenter("en", { granularity: "sentence" }).segment(value), ({ segment }) => segment.trim())
+        .flatMap((sentence) => sentence.split(/;\s+(?=[A-Z])/))
+        .filter(Boolean);
+    }
+    return value.split(/;\s+(?=[A-Z])|(?<=[.!?])\s+(?=[A-Z])/).map((item) => item.trim()).filter(Boolean);
+  }
+
+  function createSectionContent(heading, description, url, parent) {
+    if (heading.startsWith("Step-by-step treatment")) {
+      const steps = document.createElement("ol");
+      const text = String(description || "");
+      const numberedSteps = text.split(/(?=\d+\.\s)/).filter(Boolean);
+      if (numberedSteps.length > 1 || /^\d+\.\s/.test(text)) {
+        numberedSteps.forEach((step) => steps.append(textElement("li", step.replace(/^\d+\.\s/, ""))));
+        parent.append(steps);
+      } else {
+        const list = document.createElement("ul");
+        bulletItems(text).forEach((item) => list.append(textElement("li", item)));
+        parent.append(list);
+      }
+      if (url) {
+        const list = document.createElement("ul");
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "NICE guidance";
+        item.append(link);
+        list.append(item);
+        parent.append(list);
+      }
+      return;
+    }
+
+    const list = document.createElement("ul");
+    if (url) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = description;
+      item.append(link);
+      list.append(item);
+    } else if (Array.isArray(description)) {
+      description.forEach(([label, explanation]) => {
+        const item = document.createElement("li");
+        item.append(textElement("strong", `${label}: `));
+        item.append(document.createTextNode(explanation));
+        list.append(item);
+      });
+    } else {
+      bulletItems(description).forEach((item) => list.append(textElement("li", item)));
+    }
+    parent.append(list);
+  }
+
   function entryId(entry) {
     const slug = entry.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     return `${entry.type}-${slug}`;
@@ -97,31 +158,14 @@
     content.className = "health-card-content";
     entry.sections.forEach(([heading, description, url]) => {
       const section = document.createElement("section");
-      section.append(textElement("h3", heading));
-      if (heading.startsWith("Step-by-step treatment")) {
-        const steps = document.createElement("ol");
-        description.split(/(?=\d+\.\s)/).filter(Boolean).forEach((step) => {
-          steps.append(textElement("li", step.replace(/^\d+\.\s/, "")));
-        });
-        section.append(steps);
-        if (url) {
-          const link = document.createElement("a");
-          link.href = url;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.textContent = "NICE guidance";
-          section.append(link);
-        }
-      } else if (url) {
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = description;
-        section.append(link);
-      } else {
-        section.append(textElement("p", description));
-      }
+      section.className = "health-topic-accordion";
+      const sectionDetails = document.createElement("details");
+      sectionDetails.append(textElement("summary", heading));
+      const sectionContent = document.createElement("div");
+      sectionContent.className = "health-topic-content";
+      createSectionContent(heading, description, url, sectionContent);
+      sectionDetails.append(sectionContent);
+      section.append(sectionDetails);
       content.append(section);
     });
 

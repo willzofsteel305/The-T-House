@@ -874,7 +874,8 @@ select option {
   border-top: 1px solid rgba(194, 196, 203, 0.12);
 }
 
-.health-entry-section-content ul {
+.health-entry-section-content ul,
+.health-entry-section-content ol {
   display: grid;
   gap: 0.55rem;
   margin: 0;
@@ -962,7 +963,8 @@ select option {
   padding: 1.1rem 1.3rem 1.3rem;
 }
 
-.health-topic-content ul {
+.health-topic-content ul,
+.health-topic-content ol {
   display: grid;
   gap: 0.65rem;
   margin: 0;
