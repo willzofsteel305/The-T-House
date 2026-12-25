@@ -80,7 +80,23 @@
   entry.sections.forEach(([heading, description, url]) => {
     const section = document.createElement("section");
     addText("h2", heading, section);
-    if (url) {
+    if (heading.startsWith("Step-by-step treatment")) {
+      const steps = document.createElement("ol");
+      description.split(/(?=\d+\.\s)/).filter(Boolean).forEach((step) => {
+        const item = document.createElement("li");
+        item.textContent = step.replace(/^\d+\.\s/, "");
+        steps.append(item);
+      });
+      section.append(steps);
+      if (url) {
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "NICE guidance";
+        section.append(link);
+      }
+    } else if (url) {
       const link = document.createElement("a");
       link.href = url;
       link.target = "_blank";
