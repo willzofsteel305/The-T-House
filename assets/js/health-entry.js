@@ -36,6 +36,17 @@
     "otc-medicine": "OTC medicine guide",
   };
   addText("div", guideType[entry.type] || "Health guide", header).className = "section-kicker";
+  if (entry.type === "otc-condition") {
+    const illustration = window.otcConditionIllustrations?.[entry.title];
+    if (illustration) {
+      const image = document.createElement("img");
+      image.className = "health-condition-illustration health-entry-illustration";
+      image.src = illustration.src;
+      image.alt = illustration.alt;
+      image.decoding = "async";
+      header.append(image);
+    }
+  }
   addText("h1", entry.title, header);
   addText("p", entry.summary, header);
   container.append(header);

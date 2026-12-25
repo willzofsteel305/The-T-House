@@ -67,6 +67,18 @@
       const chooseButton = document.createElement("button");
       chooseButton.type = "button";
       chooseButton.className = "health-condition-select";
+      if (entry.type === "otc-condition") {
+        const illustration = window.otcConditionIllustrations?.[entry.title];
+        if (illustration) {
+          const image = document.createElement("img");
+          image.className = "health-condition-illustration";
+          image.src = illustration.src;
+          image.alt = illustration.alt;
+          image.loading = "lazy";
+          image.decoding = "async";
+          chooseButton.append(image);
+        }
+      }
       chooseButton.append(textElement("span", entry.title));
       chooseButton.append(textElement("small", entry.summary));
       chooseButton.addEventListener("click", () => openAudienceDialog(entry));
