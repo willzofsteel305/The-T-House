@@ -32,6 +32,7 @@
     condition: "Condition guide",
     medicine: "Medicine guide",
     wellness: "Wellness guide",
+    "pharmacy-first": "Pharmacy First clinical pathway",
     "otc-condition": "OTC condition guide",
     "otc-medicine": "OTC medicine guide",
   };
