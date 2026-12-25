@@ -841,6 +841,70 @@ select option {
   text-underline-offset: 0.15em;
 }
 
+.health-entry-sections .health-topic-accordion {
+  padding: 0;
+  overflow: hidden;
+}
+
+.health-topic-accordion details > summary {
+  position: relative;
+  padding: 1.15rem 3rem 1.15rem 1.3rem;
+  color: #d7a3f4;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.health-topic-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.health-topic-accordion details > summary::after {
+  position: absolute;
+  top: 50%;
+  right: 1.3rem;
+  color: var(--gold);
+  content: "+";
+  font-size: 1.3rem;
+  transform: translateY(-50%);
+}
+
+.health-topic-accordion details[open] > summary {
+  border-bottom: 1px solid rgba(194, 196, 203, 0.13);
+}
+
+.health-topic-accordion details[open] > summary::after {
+  content: "-";
+}
+
+.health-topic-accordion details > summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.health-topic-content {
+  padding: 1.1rem 1.3rem 1.3rem;
+}
+
+.health-topic-content ul {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.health-topic-content li {
+  padding-left: 0.2rem;
+  color: #c9c0cc;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.health-topic-content li::marker {
+  color: var(--gold);
+}
+
 .academy-section,
 .tool-section,
 .resource-section {
