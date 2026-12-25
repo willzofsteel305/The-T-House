@@ -812,6 +812,10 @@ select option {
   gap: 1rem;
 }
 
+.health-entry-sections--interactive {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .health-entry-sections section {
   padding: 1.3rem;
   border: 1px solid rgba(194, 196, 203, 0.13);
@@ -819,6 +823,77 @@ select option {
   background:
     radial-gradient(ellipse at top left, rgba(125, 69, 163, 0.15), transparent 70%),
     linear-gradient(145deg, #211827, #17111c);
+}
+
+.health-entry-section {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(194, 196, 203, 0.18);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at top left, rgba(125, 69, 163, 0.15), transparent 70%),
+    linear-gradient(145deg, #211827, #17111c);
+}
+
+.health-entry-section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.3rem;
+  color: #d7a3f4;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 650;
+  list-style: none;
+}
+
+.health-entry-section-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.health-entry-section-toggle::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--gold);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.health-entry-section[open] > .health-entry-section-toggle::after {
+  content: "−";
+}
+
+.health-entry-section-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+
+.health-entry-section-content {
+  padding: 0 1.5rem 1.15rem;
+  border-top: 1px solid rgba(194, 196, 203, 0.12);
+}
+
+.health-entry-section-content ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.9rem 0 0 1.15rem;
+  color: #c9c0cc;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.health-entry-section-content li {
+  padding-left: 0.2rem;
+}
+
+.health-entry-section-content li::marker {
+  color: var(--gold);
+}
+
+.health-entry-section-content strong {
+  color: var(--text-main);
 }
 
 .health-entry-sections h2 {

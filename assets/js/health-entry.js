@@ -75,8 +75,50 @@
   }
 
   const article = document.createElement("article");
-  article.className = "health-entry-sections";
+  article.className = entry.type === "condition"
+    ? "health-entry-sections health-entry-sections--interactive"
+    : "health-entry-sections";
   entry.sections.forEach(([heading, description, url]) => {
+    if (entry.type === "condition") {
+      const section = document.createElement("details");
+      section.className = "health-entry-section";
+      const toggle = document.createElement("summary");
+      toggle.className = "health-entry-section-toggle";
+      addText("span", heading, toggle);
+      section.append(toggle);
+
+      const content = document.createElement("div");
+      content.className = "health-entry-section-content";
+      const list = document.createElement("ul");
+      if (url) {
+        const item = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = description;
+        item.append(link);
+        list.append(item);
+      } else if (Array.isArray(description)) {
+        description.forEach(([label, explanation]) => {
+          const item = document.createElement("li");
+          addText("strong", `${label}: `, item);
+          item.append(document.createTextNode(explanation));
+          list.append(item);
+        });
+      } else {
+        const text = String(description || "").trim();
+        const sentences = typeof Intl.Segmenter === "function"
+          ? Array.from(new Intl.Segmenter("en", { granularity: "sentence" }).segment(text), ({ segment }) => segment.trim()).filter(Boolean)
+          : [text];
+        sentences.forEach((sentence) => addText("li", sentence, list));
+      }
+      content.append(list);
+      section.append(content);
+      article.append(section);
+      return;
+    }
+
     const section = document.createElement("section");
     addText("h2", heading, section);
     if (url) {
