@@ -158,7 +158,13 @@
   article.className = "health-entry-sections health-entry-sections--interactive";
   const audienceDoseSelector = createAudienceDoseSelector(entry.audienceDoses, entry.title);
   if (audienceDoseSelector) article.append(audienceDoseSelector);
-  entry.sections.forEach(([heading, description, url]) => {
+  const sections = ["medicine", "antibiotics"].includes(entry.type)
+    ? entry.sections
+      .map((section, index) => ({ section, index }))
+      .sort((a, b) => a.section[0].localeCompare(b.section[0], "en", { sensitivity: "base" }) || a.index - b.index)
+      .map(({ section }) => section)
+    : entry.sections;
+  sections.forEach(([heading, description, url]) => {
     const section = document.createElement("details");
     section.className = "health-entry-section";
     const toggle = document.createElement("summary");
