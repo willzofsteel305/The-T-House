@@ -59,10 +59,10 @@
             </header>
 
             <nav class="tool-jump" aria-label="Health library sections">
-              <a href="#pharmacy-first">Pharmacy First</a>
               <a href="#antibiotics">Antibiotics</a>
               <a href="#otc-conditions">OTC conditions</a>
               <a href="#otc-medicines">OTC medicines</a>
+              <a href="#pharmacy-first">Pharmacy First</a>
               <a href="#conditions">POM conditions</a>
               <a href="#medicines">Prescription Only Medicines (POM)</a>
             </nav>
@@ -78,12 +78,12 @@
                 <label class="health-filter-label" for="health-filter">Show</label>
                 <select id="health-filter">
                   <option value="all">Everything</option>
-                  <option value="pharmacy-first">Pharmacy First</option>
                   <option value="antibiotics">Antibiotics</option>
-                  <option value="condition">POM conditions</option>
                   <option value="otc-condition">OTC conditions</option>
-                  <option value="medicine">Prescription Only Medicines (POM)</option>
                   <option value="otc-medicine">OTC medicines</option>
+                  <option value="pharmacy-first">Pharmacy First</option>
+                  <option value="condition">POM conditions</option>
+                  <option value="medicine">Prescription Only Medicines (POM)</option>
                   <option value="wellness">Wellness</option>
                 </select>
               </div>
@@ -107,24 +107,18 @@
               Check the current source, local pathway and appropriate paediatric guidance.
             </div>
 
-            <section class="health-group" id="conditions">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Prescription-only condition guides</div><h2 class="section-title">POM Conditions</h2></div>
-                <p class="section-subtitle">Straightforward introductions and guidance on when to get help.</p>
-              </header>
-              <div class="health-card-grid" id="condition-results"></div>
-            </section>
-
-            <section class="health-group" id="pharmacy-first">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">NHS commissioned service</div><h2 class="section-title">Pharmacy First</h2></div>
-                <p class="section-subtitle">Age eligibility, consultation checks, stepwise treatment regimens, pregnancy choices, counselling and referral triggers for the seven clinical pathways.</p>
-              </header>
-              <div class="health-disclaimer">
-                These are educational summaries of the NHS England service, not prescribing instructions. Actual supply is limited to the current signed Pharmacy First pathway and PGD, with eligibility, contraindications, interaction checks and child weight-based dosing confirmed at consultation. Pregnancy-specific regimens below apply only where stated; otherwise refer to a prescriber.
+            <dialog class="health-audience-dialog" id="otc-audience-dialog" aria-labelledby="otc-audience-title" aria-describedby="otc-audience-note">
+              <div class="health-audience-dialog-content">
+                <button class="health-audience-close" id="otc-audience-close" type="button" aria-label="Close age-group selection">×</button>
+                <div class="section-kicker">Choose a guide</div>
+                <h2 id="otc-audience-title"></h2>
+                <p id="otc-audience-note">Choose the age group to open the full condition guide. Child doses depend on age, weight and product; never use an adult dose for a child.</p>
+                <div class="health-audience-options">
+                  <button class="btn-primary" id="otc-audience-adults" type="button">For adults</button>
+                  <button class="btn-primary" id="otc-audience-children" type="button">For children</button>
+                </div>
               </div>
-              <div class="health-card-grid" id="pharmacy-first-results"></div>
-            </section>
+            </dialog>
 
             <section class="health-group" id="antibiotics">
               <header class="health-group-heading">
@@ -145,18 +139,32 @@
               <div class="health-card-grid" id="otc-condition-results"></div>
             </section>
 
-            <dialog class="health-audience-dialog" id="otc-audience-dialog" aria-labelledby="otc-audience-title" aria-describedby="otc-audience-note">
-              <div class="health-audience-dialog-content">
-                <button class="health-audience-close" id="otc-audience-close" type="button" aria-label="Close age-group selection">×</button>
-                <div class="section-kicker">Choose a guide</div>
-                <h2 id="otc-audience-title"></h2>
-                <p id="otc-audience-note">Choose the age group to open the full condition guide. Child doses depend on age, weight and product; never use an adult dose for a child.</p>
-                <div class="health-audience-options">
-                  <button class="btn-primary" id="otc-audience-adults" type="button">For adults</button>
-                  <button class="btn-primary" id="otc-audience-children" type="button">For children</button>
-                </div>
+            <section class="health-group" id="otc-medicines">
+              <header class="health-group-heading">
+                <div><div class="section-kicker">Self-care reference</div><h2 class="section-title">Common OTC medicines</h2></div>
+                <p class="section-subtitle">Click a guide for indications, age-specific dose examples, duration limits, contraindications and counselling.</p>
+              </header>
+              <div class="health-card-grid" id="otc-medicine-results"></div>
+            </section>
+
+            <section class="health-group" id="pharmacy-first">
+              <header class="health-group-heading">
+                <div><div class="section-kicker">NHS commissioned service</div><h2 class="section-title">Pharmacy First</h2></div>
+                <p class="section-subtitle">Age eligibility, consultation checks, stepwise treatment regimens, pregnancy choices, counselling and referral triggers for the seven clinical pathways.</p>
+              </header>
+              <div class="health-disclaimer">
+                These are educational summaries of the NHS England service, not prescribing instructions. Actual supply is limited to the current signed Pharmacy First pathway and PGD, with eligibility, contraindications, interaction checks and child weight-based dosing confirmed at consultation. Pregnancy-specific regimens below apply only where stated; otherwise refer to a prescriber.
               </div>
-            </dialog>
+              <div class="health-card-grid" id="pharmacy-first-results"></div>
+            </section>
+
+            <section class="health-group" id="conditions">
+              <header class="health-group-heading">
+                <div><div class="section-kicker">Prescription-only condition guides</div><h2 class="section-title">POM Conditions</h2></div>
+                <p class="section-subtitle">Straightforward introductions and guidance on when to get help.</p>
+              </header>
+              <div class="health-card-grid" id="condition-results"></div>
+            </section>
 
             <section class="health-group" id="medicines">
               <header class="health-group-heading">
@@ -164,14 +172,6 @@
                 <p class="section-subtitle">Browse by therapeutic category. Indications, dose examples and counselling are educational; check current BNF/BNFC and the exact product information.</p>
               </header>
               <div class="health-card-grid" id="medicine-results"></div>
-            </section>
-
-            <section class="health-group" id="otc-medicines">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Self-care reference</div><h2 class="section-title">Common OTC medicines</h2></div>
-                <p class="section-subtitle">Click a guide for indications, age-specific dose examples, duration limits, contraindications and counselling.</p>
-              </header>
-              <div class="health-card-grid" id="otc-medicine-results"></div>
             </section>
 
             <section class="health-group" id="wellness">
