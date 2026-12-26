@@ -71,6 +71,29 @@
     },
     {
       type: "antibiotics",
+      title: "Clarithromycin",
+      summary: "A macrolide antibiotic used as an alternative for selected bacterial infections, including acute sore throat when penicillin is unsuitable.",
+      keywords: "antibiotic clarithromycin macrolide sore throat tonsillitis pharyngitis adult child dose duration tablet oral suspension fridge refrigerate interactions",
+      audienceDoses: {
+        adults: [
+          "Acute sore throat when an antibiotic is indicated and penicillin is unsuitable: 250 mg twice daily for 5 days; increase to 500 mg twice daily for severe infection as directed by the prescriber.",
+        ],
+        children: [
+          "Acute sore throat for 5 days: under 8 kg, 7.5 mg/kg twice daily; 8 to 11 kg, 62.5 mg twice daily; 12 to 19 kg, 125 mg twice daily; 20 to 29 kg, 187.5 mg twice daily; 30 to 40 kg, 250 mg twice daily. Ages 12 to 17 years: 250 mg twice daily, increasing to 500 mg twice daily for severe infection if prescribed. Confirm the child's weight, dose, formulation and product age limits; never estimate a dose.",
+        ],
+      },
+      sections: [
+        ["Indications", "NICE example: an alternative for acute sore throat when an antibiotic is indicated and penicillin is unsuitable. Sore throat is often viral, so clarithromycin is not routinely needed. Other infections have different doses and durations; do not transfer the regimen below to another indication."],
+        ["Formulations", "Immediate-release tablets commonly contain 250 mg or 500 mg; paediatric oral suspension commonly contains 125 mg/5 mL or 250 mg/5 mL. Modified-release tablets are a different formulation and are not interchangeable with the twice-daily regimens above. Product age licensing varies; check the exact pack and prescription."],
+        ["Counselling and storage", "Take doses evenly spaced and complete the prescribed course; immediate-release tablets can usually be taken with or without food. Shake suspension well and measure with an oral syringe; it can usually be taken with or without food, including milk. Some reconstituted clarithromycin suspensions must not be refrigerated and may have a 14-day in-use period; storage limits vary by manufacturer. Follow the dispensed bottle label and discard date, and do not put it in the fridge unless that product's label directs you to."],
+        ["Important cautions and side effects", "Check for macrolide allergy, heart-rhythm problems or prolonged QT, liver or kidney problems, and interactions before use. Clarithromycin has important interactions, including with some statins, warfarin, colchicine and medicines that affect heart rhythm; a pharmacist or prescriber should check the full medication list. Nausea, vomiting, abdominal discomfort, diarrhoea and altered taste can occur. Seek urgent help for facial/throat swelling, breathing difficulty, fainting or a severe rash; seek prompt review for jaundice, severe diarrhoea or a fast/irregular heartbeat."],
+        ["Safety-netting", "For sore throat, seek medical advice if symptoms worsen rapidly, the person becomes very unwell or symptoms do not start to improve within 3 to 5 days after starting treatment. Breathing difficulty, drooling, inability to swallow fluids, trismus or a muffled voice needs urgent assessment."],
+        ["Further resources", "NICE NG84: Sore throat (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng84/chapter/Recommendations"],
+        ["Medicine information", "NHS: Clarithromycin — how and when to take it.", "https://www.nhs.uk/medicines/clarithromycin/how-and-when-to-take-clarithromycin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
       title: "Nitrofurantoin",
       summary: "An antibiotic for selected lower urinary tract infections; suitability depends on kidney function and infection site.",
       keywords: "antibiotic nitrofurantoin UTI cystitis urinary infection adult child age weight dose duration capsule tablet suspension renal kidney pregnancy",
