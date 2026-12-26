@@ -52,6 +52,45 @@
     parent.append(list);
   };
 
+  const createAudienceDoseSelector = (doseOptions, title) => {
+    if (!doseOptions) return null;
+    const selector = document.createElement("section");
+    selector.className = "antibiotic-audience-doses";
+    const controls = document.createElement("div");
+    controls.className = "antibiotic-audience-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", `${title} dosage audience`);
+    const panels = {};
+
+    ["adults", "children"].forEach((audience, index) => {
+      const label = audience === "adults" ? "Adults" : "Children";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "btn-primary antibiotic-audience-button";
+      button.textContent = label;
+      button.setAttribute("aria-pressed", String(index === 0));
+      button.dataset.audience = audience;
+      const panel = document.createElement("div");
+      panel.className = "antibiotic-audience-panel";
+      panel.hidden = index !== 0;
+      addText("h2", `${label} dosage and duration`, panel);
+      createBulletList(doseOptions[audience], panel);
+      panels[audience] = panel;
+      button.addEventListener("click", () => {
+        Object.entries(panels).forEach(([panelAudience, audiencePanel]) => {
+          const selected = panelAudience === audience;
+          audiencePanel.hidden = !selected;
+          controls.querySelector(`[data-audience="${panelAudience}"]`)?.setAttribute("aria-pressed", String(selected));
+        });
+      });
+      controls.append(button);
+      selector.append(panel);
+    });
+
+    selector.prepend(controls);
+    return selector;
+  };
+
   if (!entry) {
     addText("p", "We could not find that guide. Browse the health library to see all available information.", container);
     const link = document.createElement("a");
@@ -117,6 +156,8 @@
 
   const article = document.createElement("article");
   article.className = "health-entry-sections health-entry-sections--interactive";
+  const audienceDoseSelector = createAudienceDoseSelector(entry.audienceDoses, entry.title);
+  if (audienceDoseSelector) article.append(audienceDoseSelector);
   entry.sections.forEach(([heading, description, url]) => {
     const section = document.createElement("details");
     section.className = "health-entry-section";

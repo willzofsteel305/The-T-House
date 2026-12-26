@@ -91,6 +91,46 @@
     parent.append(list);
   }
 
+  function createAudienceDoseSelector(entry) {
+    if (!entry.audienceDoses) return null;
+    const selector = document.createElement("section");
+    selector.className = "antibiotic-audience-doses";
+    const controls = document.createElement("div");
+    controls.className = "antibiotic-audience-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", `${entry.title} dosage audience`);
+    const panels = {};
+
+    ["adults", "children"].forEach((audience, index) => {
+      const label = audience === "adults" ? "Adults" : "Children";
+      const button = textElement("button", label);
+      button.type = "button";
+      button.className = "btn-primary antibiotic-audience-button";
+      button.setAttribute("aria-pressed", String(index === 0));
+      const panel = document.createElement("div");
+      panel.className = "antibiotic-audience-panel";
+      panel.hidden = index !== 0;
+      panel.append(textElement("h3", `${label} dosage and duration`));
+      const list = document.createElement("ul");
+      entry.audienceDoses[audience].forEach((dose) => list.append(textElement("li", dose)));
+      panel.append(list);
+      panels[audience] = panel;
+      button.addEventListener("click", () => {
+        Object.entries(panels).forEach(([panelAudience, audiencePanel]) => {
+          const selected = panelAudience === audience;
+          audiencePanel.hidden = !selected;
+          controls.querySelector(`[data-audience="${panelAudience}"]`)?.setAttribute("aria-pressed", String(selected));
+        });
+      });
+      button.dataset.audience = audience;
+      controls.append(button);
+      selector.append(panel);
+    });
+
+    selector.prepend(controls);
+    return selector;
+  }
+
   function entryId(entry) {
     const slug = entry.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     return `${entry.type}-${slug}`;
@@ -157,6 +197,8 @@
 
     const content = document.createElement("div");
     content.className = "health-card-content";
+    const audienceDoseSelector = createAudienceDoseSelector(entry);
+    if (audienceDoseSelector) content.append(audienceDoseSelector);
     entry.sections.forEach(([heading, description, url]) => {
       const section = document.createElement("section");
       section.className = "health-topic-accordion";

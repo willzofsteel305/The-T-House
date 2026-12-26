@@ -634,6 +634,64 @@ select option {
   padding: 0 1.3rem 1.3rem;
 }
 
+.antibiotic-audience-doses {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid rgba(194, 196, 203, 0.18);
+  border-radius: var(--radius-md);
+  background: rgba(16, 12, 19, 0.58);
+}
+
+.antibiotic-audience-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.antibiotic-audience-button {
+  min-height: 42px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+  font-size: 0.72rem;
+}
+
+.antibiotic-audience-button[aria-pressed="false"] {
+  border-color: rgba(194, 196, 203, 0.3);
+  background: transparent;
+  color: var(--text-main);
+  box-shadow: none;
+}
+
+.antibiotic-audience-button[aria-pressed="false"]:hover {
+  border-color: var(--gold);
+  box-shadow: none;
+}
+
+.antibiotic-audience-panel h2,
+.antibiotic-audience-panel h3 {
+  margin: 0 0 0.55rem;
+  color: #d7a3f4;
+  font-size: 0.95rem;
+}
+
+.antibiotic-audience-panel ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.antibiotic-audience-panel li {
+  color: #c9c0cc;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.antibiotic-audience-panel li::marker {
+  color: var(--gold);
+}
+
 .health-card-content section {
   padding-top: 0.85rem;
   border-top: 1px solid rgba(194, 196, 203, 0.11);
