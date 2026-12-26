@@ -205,6 +205,31 @@
     },
     {
       type: "antibiotics",
+      title: "Metronidazole",
+      summary: "An antibiotic active against anaerobic bacteria, used for selected dental infections.",
+      keywords: "antibiotic metronidazole anaerobic dental abscess tooth infection penicillin allergy adult child dose duration tablets suspension alcohol warfarin",
+      audienceDoses: {
+        adults: [
+          "Dental abscess when antibiotic treatment is indicated: 400 mg by mouth three times daily for 5 days. Some dental guidance recommends an overall 3-to-5-day course with review, so follow current local guidance and the prescriber's directions.",
+        ],
+        children: [
+          "Dental abscess for 5 days: ages 1 to 2 years, 50 mg three times daily; 3 to 6 years, 100 mg twice daily; 7 to 9 years, 100 mg three times daily; 10 to 17 years, 200 mg three times daily. Not licensed for children under 1 year for this dental regimen. Confirm exact age, weight, product concentration and prescribed volume; use an oral syringe and do not estimate a dose.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Nitroimidazole antibiotic."],
+        ["Mechanism of action", "In susceptible anaerobic bacteria, metronidazole is reduced to reactive metabolites that damage DNA and inhibit nucleic-acid synthesis."],
+        ["Indications", "Selected dental abscesses when antibiotic treatment is indicated, including penicillin allergy; it may be used alongside a penicillin for severe spreading infection or systemic involvement when prescribed. Antibiotics do not replace urgent dental treatment such as drainage or other source control."],
+        ["Formulations", "Tablets commonly contain 200 mg or 400 mg. Oral suspension is available, for example 200 mg/5 mL, though strengths and licensed ages vary by product. Check the exact concentration and prescription before measuring a dose."],
+        ["Counselling and storage", "Take doses evenly spaced and with or just after food if this helps stomach upset; complete the prescribed course. Do not drink alcohol during treatment or for 48 hours after the last dose. Check labels for alcohol in medicines or mouthwashes. Shake suspension if directed and measure with an oral syringe. Most products do not need refrigeration; follow the exact product label, protect from light if instructed and observe its in-use discard date."],
+        ["Important cautions and side effects", "Check for interactions before prescribing; dental prescribing guidance advises not to prescribe with warfarin because anticoagulant effect can increase. Also review liver disease, neurological disorders and other interacting medicines. Nausea, diarrhoea and a metallic taste can occur. Seek prompt advice for numbness/tingling, unsteadiness, jaundice or severe/persistent diarrhoea; emergency help for a serious allergic reaction."],
+        ["Safety-netting", "Dental abscess needs urgent dental assessment; seek emergency care for difficulty breathing or swallowing, rapidly spreading facial/neck swelling, swelling around the eye, or severe systemic illness. Arrange review if symptoms worsen or are not improving; antibiotics alone will not cure the source of a dental abscess."],
+        ["Further resources", "SDCEP: Drug Prescribing for Dentistry — Dental abscess, metronidazole.", "https://www.sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/dental-abscess/first-line-antibiotics/metronidazole/"],
+        ["NICE CKS reference", "NICE CKS: Dental abscess — metronidazole prescribing information.", "https://cks.nice.org.uk/topics/dental-abscess/prescribing-information/metronidazole/"],
+      ],
+    },
+    {
+      type: "antibiotics",
       title: "Fusidic acid (topical)",
       summary: "A topical antibiotic reserved for suitable localised impetigo when first-choice care is unsuitable or ineffective.",
       keywords: "antibiotic fusidic acid impetigo topical cream ointment localised skin infection child adult dose duration storage",
