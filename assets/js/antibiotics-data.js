@@ -14,6 +14,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Aminopenicillin beta-lactam antibiotic."],
+        ["Mechanism of action", "Amoxicillin is a beta-lactam antibiotic that binds penicillin-binding proteins and inhibits bacterial cell-wall synthesis, leading to bacterial cell death."],
         ["Indications", "NICE example: acute otitis media when clinical assessment indicates an antibiotic (many cases need no antibiotic or a back-up prescription). Amoxicillin is also used for other bacterial infections, but those regimens are indication-specific and are not covered here."],
         ["Formulations", "Capsules or tablets commonly contain 250 mg or 500 mg. Oral suspension is commonly 125 mg/5 mL or 250 mg/5 mL. Check the dispensed product's exact strength before calculating a liquid volume."],
         ["Counselling and storage", "Space doses evenly and complete the prescribed course. It can be taken with or without food. Shake liquid well and measure with an oral syringe. Some reconstituted amoxicillin suspensions must be refrigerated at 2–8°C and used within 7 days; storage differs by manufacturer, so follow the dispensing label and discard date. Do not assume all products have identical storage instructions."],
@@ -38,6 +40,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Natural penicillin beta-lactam antibiotic."],
+        ["Mechanism of action", "Phenoxymethylpenicillin is a beta-lactam antibiotic that binds penicillin-binding proteins and inhibits bacterial cell-wall synthesis."],
         ["Indications", "Selected cases of acute sore throat and acute sinusitis, only when clinical assessment and current guidance support antibiotic treatment. Most sore throats and acute sinusitis episodes are viral and do not need antibiotics."],
         ["Formulations", "250 mg tablets and oral solution, commonly 125 mg/5 mL or 250 mg/5 mL. Check the bottle strength and prescribed volume."],
         ["Counselling and storage", "Take on an empty stomach: ideally at least 30 minutes before food or at least 2 hours after food. Space doses evenly and use the measured dose. Reconstituted oral solutions for some products require refrigeration and have a short in-use period (often 7 days); check the exact pharmacy label for fridge instructions and the discard date."],
@@ -61,6 +65,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Tetracycline antibiotic."],
+        ["Mechanism of action", "Doxycycline binds the bacterial 30S ribosomal subunit and inhibits protein synthesis, usually producing a bacteriostatic effect."],
         ["Indications", "An alternative for acute sinusitis when an antibiotic is indicated and penicillin is unsuitable, for adults and eligible people aged 12 years and over. It is not a treatment for a routine viral cold or uncomplicated sinusitis that does not meet antibiotic criteria."],
         ["Formulations", "Usually 100 mg capsules or tablets; dispersible tablets are available for some products. Follow the specific product directions."],
         ["Counselling and storage", "Swallow with a full glass of water while sitting or standing, and stay upright for at least 30 minutes; do not take immediately before bed. Separate from antacids and iron, calcium or magnesium products as directed by the leaflet. It may increase sun sensitivity, so use suitable sun protection. Store as stated on the pack (commonly below 25°C); do not refrigerate unless the product label specifically says to."],
@@ -83,6 +89,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Macrolide antibiotic."],
+        ["Mechanism of action", "Clarithromycin binds the bacterial 50S ribosomal subunit and inhibits protein synthesis."],
         ["Indications", "NICE example: an alternative for acute sore throat when an antibiotic is indicated and penicillin is unsuitable. Sore throat is often viral, so clarithromycin is not routinely needed. Other infections have different doses and durations; do not transfer the regimen below to another indication."],
         ["Formulations", "Immediate-release tablets commonly contain 250 mg or 500 mg; paediatric oral suspension commonly contains 125 mg/5 mL or 250 mg/5 mL. Modified-release tablets are a different formulation and are not interchangeable with the twice-daily regimens above. Product age licensing varies; check the exact pack and prescription."],
         ["Counselling and storage", "Take doses evenly spaced and complete the prescribed course; immediate-release tablets can usually be taken with or without food. Shake suspension well and measure with an oral syringe; it can usually be taken with or without food, including milk. Some reconstituted clarithromycin suspensions must not be refrigerated and may have a 14-day in-use period; storage limits vary by manufacturer. Follow the dispensed bottle label and discard date, and do not put it in the fridge unless that product's label directs you to."],
@@ -107,6 +115,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Macrolide antibiotic."],
+        ["Mechanism of action", "Erythromycin binds the bacterial 50S ribosomal subunit and inhibits protein synthesis."],
         ["Indications", "NICE examples covered here are acute sore throat and acute sinusitis during pregnancy, when an antibiotic is clinically indicated and penicillin is unsuitable. Erythromycin is preferred if a macrolide is needed in pregnancy. Most sore throats and acute sinusitis episodes are viral and do not need antibiotics; use the relevant guidance and clinical assessment."],
         ["Formulations", "Immediate-release tablets/capsules and oral suspension are available; paediatric suspensions commonly contain 125 mg/5 mL or 250 mg/5 mL. Erythromycin products may contain different salts or release forms, so check the prescribed formulation and exact product directions."],
         ["Counselling and storage", "Follow the specific product's instructions about food because directions vary by formulation; take doses evenly spaced and complete the prescribed course. Shake liquid and measure with an oral syringe. Some reconstituted erythromycin suspensions need refrigeration at 2–8°C and should be discarded after the product's stated in-use period (often 14 days); other products may have different instructions. Follow the dispensed bottle label and discard date."],
@@ -133,6 +143,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Nitrofuran antibiotic."],
+        ["Mechanism of action", "Nitrofurantoin is reduced by bacterial enzymes to reactive intermediates that damage bacterial ribosomal proteins, DNA and other cellular components."],
         ["Indications", "Selected uncomplicated lower UTIs when the organism and clinical picture are suitable. It does not treat kidney infection and is not recommended for men with suspected prostate involvement because it does not reach adequate prostate levels."],
         ["Formulations", "50 mg immediate-release tablets/capsules, 100 mg modified-release capsules, and oral suspension commonly 25 mg/5 mL. Immediate-release and modified-release products are not interchangeable dose-for-dose without checking the prescription."],
         ["Counselling and storage", "Take with or after food or milk; complete the prescribed course. Urine may become dark yellow or brown. Measure liquid with an oral syringe. Refrigeration is not universal: for example, a 25 mg/5 mL product may instruct storage below 25°C after opening, not in the fridge. Follow the exact bottle label, including its in-use date."],
@@ -157,6 +169,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Dihydrofolate reductase-inhibiting antibiotic (diaminopyrimidine)."],
+        ["Mechanism of action", "Trimethoprim inhibits bacterial dihydrofolate reductase, reducing tetrahydrofolate needed for bacterial DNA synthesis."],
         ["Indications", "An option for lower UTI when the likely organism is susceptible and local resistance risk is low. Choice depends on culture results, previous antibiotic use, pregnancy, age, renal function and other medicines."],
         ["Formulations", "100 mg or 200 mg tablets and oral suspension commonly 50 mg/5 mL. Check the exact concentration before measuring a child dose."],
         ["Counselling and storage", "Take doses evenly spaced with water and finish the prescribed course. Shake liquid if directed and measure using an oral syringe. Storage requirements vary by product; follow the supplied label and do not refrigerate unless it specifically instructs this."],
@@ -179,6 +193,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Penicillinase-resistant penicillin; beta-lactam antibiotic."],
+        ["Mechanism of action", "Flucloxacillin is a beta-lactam penicillin that binds penicillin-binding proteins and inhibits bacterial cell-wall synthesis; it resists staphylococcal penicillinase."],
         ["Indications", "Suspected cellulitis when antibiotic treatment is indicated after clinical assessment. Other infections have different regimens. Rapidly spreading infection, severe pain, systemic illness or suspected sepsis needs urgent assessment."],
         ["Formulations", "250 mg or 500 mg capsules/tablets and oral solution commonly 125 mg/5 mL or 250 mg/5 mL. Confirm the product strength and dose volume."],
         ["Counselling and storage", "Take on an empty stomach, at least 1 hour before or 2 hours after food, with doses evenly spaced and at least 4 hours apart. Shake liquid as directed and measure with an oral syringe. Reconstituted flucloxacillin oral solution products may require refrigeration at 2–8°C and use within 7 days; follow the exact pharmacy label and discard date."],
@@ -201,6 +217,8 @@
         ],
       },
       sections: [
+        ["Drug class", "Topical steroidal antibiotic (fusidane antibiotic)."],
+        ["Mechanism of action", "Fusidic acid inhibits bacterial protein synthesis by preventing elongation factor G from moving the ribosome along messenger RNA."],
         ["Indications", "Localised non-bullous impetigo when hydrogen peroxide 1% cream is unsuitable or ineffective. Widespread or bullous impetigo, systemic illness, or infection near the eye needs clinical assessment. Repeated or prolonged topical antibiotic use increases resistance."],
         ["Formulations", "Fusidic acid 2% (20 mg/g) cream or ointment for skin use. Do not use a skin product in the eye."],
         ["Counselling and storage", "Wash hands before and after application unless treating the hands. Apply a thin layer only to affected skin and use for the prescribed duration. Avoid sharing towels and maintain hand hygiene. Store the tube as stated on its label; some products specify below 25°C. It is not normally a fridge item unless the product label says otherwise."],

@@ -24,6 +24,10 @@
     "CATEGORY 3: MENTAL HEALTH AND NEUROLOGICAL MEDICINES",
     "CATEGORY 4: RESPIRATORY MEDICINES",
     "CATEGORY 5: GASTROINTESTINAL MEDICINES",
+    "CATEGORY 6: MUSCULOSKELETAL SYSTEM MEDICINES",
+    "CATEGORY 7: LIVER MEDICINES",
+    "CATEGORY 8: KIDNEY MEDICINES",
+    "CATEGORY 9: SKIN MEDICINES",
   ];
 
   if (!searchInput || !filterInput || !clearButton || !count || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || !groups["pharmacy-first"] || !groups.antibiotics || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
