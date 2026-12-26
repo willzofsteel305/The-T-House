@@ -1,0 +1,100 @@
+(() => {
+  const entries = [
+    {
+      type: "antibiotics",
+      title: "Acute otitis media",
+      summary: "NICE-based amoxicillin example for acute middle-ear infection when an antibiotic is appropriate.",
+      keywords: "antibiotic amoxicillin ear infection otalgia child adult dose duration capsule tablet oral suspension",
+      sections: [
+        ["When an antibiotic may be appropriate", "Most acute otitis media improves without antibiotics. Consider no antibiotic or a back-up prescription for many people; an immediate prescription may be appropriate when the person is systemically very unwell, at high risk of complications, or in an age/severity group for whom NICE recommends it. Confirm the diagnosis and assess for complications before prescribing."],
+        ["Adult and child doses, formulation and duration", "Adults: amoxicillin 500 mg by mouth three times daily for 5 to 7 days. Children aged 1 month to 11 months: 125 mg three times daily for 5 to 7 days; 1 year to 4 years: 250 mg three times daily for 5 to 7 days; 5 years to 17 years: 500 mg three times daily for 5 to 7 days. Formulations include 250 mg or 500 mg capsules/tablets and oral suspension, commonly 125 mg/5 mL or 250 mg/5 mL. Select a formulation and volume that deliver the prescribed dose; check product strength and child weight where required."],
+        ["Contraindications and cautions", "Do not use in a person with a history of serious penicillin or amoxicillin allergy. Check for previous antibiotic-associated jaundice or liver problems, renal impairment, infectious mononucleosis, pregnancy, and interactions such as warfarin or methotrexate; the prescriber may need to select or adjust treatment."],
+        ["Adverse effects", "Common effects include nausea, diarrhoea and skin rash. Seek urgent help for facial, lip, tongue or throat swelling, breathing difficulty or collapse. A severe, blistering or widespread rash, or severe/persistent diarrhoea, needs prompt medical assessment."],
+        ["Counselling", "Take doses at evenly spaced times and finish the prescribed course unless a clinician tells you to stop or change it. It can be taken with or without food. Shake liquid well and measure with an oral syringe or supplied measure; do not use a kitchen spoon. Do not share antibiotics or keep leftover doses."],
+        ["Safety-netting and review", "Ear pain often starts to improve within about 3 days and can last up to a week. Seek medical advice if symptoms worsen rapidly, the person becomes very unwell, or improvement has not started after 3 days. Urgent assessment is needed for swelling or redness behind the ear, the ear sticking out, facial weakness, severe headache, neck stiffness, confusion or marked drowsiness."],
+        ["Further resources", "NICE NG91: Otitis media (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng91/chapter/Recommendations"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Acute sore throat",
+      summary: "Phenoxymethylpenicillin (penicillin V) regimens when an antibiotic is indicated after clinical assessment.",
+      keywords: "antibiotic phenoxymethylpenicillin penicillin V sore throat tonsillitis pharyngitis adult child dose duration tablet solution suspension",
+      sections: [
+        ["When an antibiotic may be appropriate", "Most acute sore throats are viral and resolve without antibiotics. Use clinical assessment, including FeverPAIN or Centor where appropriate, to guide no-antibiotic, back-up or immediate-antibiotic decisions. Assess urgently for airway compromise, quinsy or severe systemic illness."],
+        ["Adult and child doses, formulation and duration", "Adults: phenoxymethylpenicillin 500 mg four times daily or 1 g twice daily for 5 to 10 days. Children aged 1 month to 11 months: 62.5 mg four times daily or 125 mg twice daily; 1 year to 5 years: 125 mg four times daily or 250 mg twice daily; 6 years to 11 years: 250 mg four times daily or 500 mg twice daily; 12 years to 17 years: 500 mg four times daily or 1 g twice daily. Treat for 5 to 10 days as directed; 5 days may be enough for symptomatic cure, while 10 days may improve microbiological cure. Formulations include 250 mg tablets and oral solution/suspension, commonly 125 mg/5 mL or 250 mg/5 mL."],
+        ["Contraindications and cautions", "Avoid with a history of serious penicillin hypersensitivity. Check other beta-lactam allergy history, renal impairment and interacting medicines, including methotrexate and anticoagulants. Confirm that bacterial infection is sufficiently likely; antibiotics do not treat viral sore throat."],
+        ["Adverse effects", "Possible effects include nausea, diarrhoea and rash. Urgent help is needed for swelling of the face or throat, breathing difficulty or collapse. Seek prompt assessment for severe or persistent diarrhoea, or a severe/widespread rash."],
+        ["Counselling", "Take phenoxymethylpenicillin on an empty stomach: ideally at least 30 minutes before food or at least 2 hours after food. Space doses evenly, use the exact prescribed liquid volume and complete the prescribed course. Encourage fluids and suitable pain relief; do not share or save antibiotics."],
+        ["Safety-netting and review", "A sore throat commonly lasts about a week. Seek medical advice if symptoms rapidly worsen, the person becomes very unwell, or symptoms do not start to improve within 3 to 5 days after starting an antibiotic. Call 999 for breathing difficulty or a threatened airway; urgent same-day assessment is needed for drooling, inability to swallow fluids, trismus, a muffled voice or severe dehydration."],
+        ["Further resources", "NICE NG84: Sore throat (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng84/chapter/Recommendations"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Acute sinusitis",
+      summary: "Phenoxymethylpenicillin first choice, with doxycycline as an option for eligible people aged 12 and over.",
+      keywords: "antibiotic phenoxymethylpenicillin penicillin V doxycycline sinusitis rhinosinusitis adult child dose duration tablet capsule pregnancy",
+      sections: [
+        ["When an antibiotic may be appropriate", "Acute sinusitis is usually viral and can last 2 to 3 weeks. Do not routinely offer an antibiotic when symptoms have lasted around 10 days or less. If symptoms persist for around 10 days or more without improvement, consider a back-up or immediate antibiotic based on severity, complications risk and clinical assessment."],
+        ["Adult and child doses, formulation and duration", "Phenoxymethylpenicillin: adults 500 mg four times daily for 5 days; children aged 1 month to 11 months 62.5 mg four times daily, 1 year to 5 years 125 mg four times daily, 6 years to 11 years 250 mg four times daily, and 12 years to 17 years 500 mg four times daily, all for 5 days. Formulations include 250 mg tablets and oral solution/suspension, commonly 125 mg/5 mL or 250 mg/5 mL. For eligible people aged 12 years and over when penicillin is unsuitable, doxycycline is 200 mg on day 1, then 100 mg once daily on days 2 to 5 (5 days total); use 100 mg capsules or tablets."],
+        ["Contraindications and cautions", "Avoid phenoxymethylpenicillin with serious penicillin allergy. Doxycycline is not suitable under 12 years or during pregnancy; seek prescriber advice during breastfeeding. Review doxycycline interactions, including antacids and iron, calcium or magnesium products, and check the person's medicines and medical history. Do not use an antibiotic for likely viral illness."],
+        ["Adverse effects", "Penicillin V can cause nausea, diarrhoea or rash. Doxycycline can cause nausea, diarrhoea, oesophageal irritation and increased sensitivity to sunlight. Urgent help is needed for signs of a serious allergic reaction; seek prompt review for severe or persistent diarrhoea, painful swallowing or a severe skin reaction."],
+        ["Counselling", "Take penicillin V on an empty stomach, with evenly spaced doses. Take doxycycline with a full glass of water while sitting or standing, and remain upright for at least 30 minutes; do not take immediately before bed. Separate it from antacids and iron/calcium/magnesium products according to the product leaflet, and use sun protection. Complete the prescribed course."],
+        ["Safety-netting and review", "Seek medical advice if symptoms rapidly worsen, the person becomes systemically very unwell, or symptoms do not start to improve within 3 to 5 days of antibiotic treatment. Urgent assessment is needed for swelling around the eye, double or reduced vision, severe frontal headache, meningism, confusion or neurological symptoms."],
+        ["Further resources", "NICE NG79: Sinusitis (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng79/chapter/Recommendations"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Lower urinary tract infection",
+      summary: "Nitrofurantoin and trimethoprim examples with separate adult and child regimens.",
+      keywords: "antibiotic nitrofurantoin trimethoprim UTI cystitis urinary infection adult child age weight dose duration capsule tablet suspension pregnancy kidney",
+      sections: [
+        ["When an antibiotic may be appropriate", "Select treatment after assessing symptoms, likely site of infection, pregnancy, previous cultures and local resistance. Fever, flank/back pain, vomiting or systemic illness may indicate kidney infection rather than simple cystitis and needs prompt assessment. In children, obtain an appropriate urine sample and arrange age-specific clinical assessment; suspected UTI in a child under 3 months needs urgent paediatric specialist assessment."],
+        ["Adult doses, formulation and duration", "For non-pregnant women aged 16 years and over: nitrofurantoin 100 mg modified-release twice daily, or 50 mg four times daily if modified-release is unavailable, for 3 days, provided eGFR is 45 mL/minute or more; trimethoprim 200 mg twice daily for 3 days is an option only when resistance risk is low. For men and pregnant women, usual courses are 7 days: nitrofurantoin 100 mg modified-release twice daily or 50 mg four times daily if suitable, or trimethoprim 200 mg twice daily when appropriate. Nitrofurantoin is not suitable when prostate involvement is suspected. Formulations include nitrofurantoin 100 mg modified-release capsules, 50 mg immediate-release tablets/capsules and 25 mg/5 mL oral suspension; trimethoprim 100 mg or 200 mg tablets and 50 mg/5 mL oral suspension."],
+        ["Child doses, formulation and duration", "These NICE examples are for lower UTI; use a clinician-selected dose based on the child's exact age, weight, renal function and formulation. Ages 3 months to 11 years: nitrofurantoin 750 micrograms/kg four times daily for 3 days; ages 12 to 15 years: 50 mg four times daily or 100 mg modified-release twice daily for 3 days. Trimethoprim for 3 days: ages 3 to 5 months, 4 mg/kg (maximum 200 mg per dose) or 25 mg twice daily; 6 months to 5 years, 4 mg/kg (maximum 200 mg per dose) or 50 mg twice daily; 6 to 11 years, 4 mg/kg (maximum 200 mg per dose) or 100 mg twice daily; 12 to 15 years, 200 mg twice daily. Child liquid strengths commonly include nitrofurantoin 25 mg/5 mL and trimethoprim 50 mg/5 mL; confirm the supplied product and calculate the volume from its label, using an oral syringe."],
+        ["Contraindications and cautions", "Nitrofurantoin is generally unsuitable when eGFR is below 45 mL/minute; check renal function, G6PD deficiency, previous nitrofurantoin lung/liver reactions and pregnancy stage. Avoid nitrofurantoin at term or when labour is imminent. Trimethoprim is generally avoided in the first trimester of pregnancy and needs extra caution with renal impairment, blood disorders, folate deficiency, warfarin, methotrexate and medicines that raise potassium. Pregnancy treatment should be selected by a prescriber using culture results and current local guidance."],
+        ["Adverse effects", "Nitrofurantoin can cause nausea, loss of appetite, headache or dark yellow/brown urine. New cough, breathlessness, chest pain, jaundice, numbness or tingling needs prompt medical review. Trimethoprim can cause nausea, rash and, rarely, blood or potassium abnormalities. Seek urgent help for a severe allergic reaction, blistering rash or severe/persistent diarrhoea."],
+        ["Counselling", "Take nitrofurantoin with or after food or milk and complete the prescribed course; it may darken urine. Take trimethoprim at evenly spaced times with water. For children, shake liquid if directed and measure with an oral syringe; never estimate a volume or use an adult dose. Do not use leftover antibiotics."],
+        ["Safety-netting and review", "Symptoms should start improving within about 48 hours. Seek medical advice if symptoms worsen or have not begun to improve after 48 hours of treatment. Urgent same-day assessment is needed for fever or shivering, flank/back pain, vomiting, blood in urine with systemic illness, pregnancy with worsening symptoms, or a child who is drowsy, dehydrated or very unwell. Recurrent, atypical or persistent symptoms need clinical review and may require urine culture."],
+        ["Further resources", "NICE NG109: Urinary tract infection (lower), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng109/chapter/Recommendations"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Cellulitis",
+      summary: "Oral flucloxacillin regimens for suspected uncomplicated cellulitis when treatment is prescribed.",
+      keywords: "antibiotic flucloxacillin cellulitis skin infection adult child dose duration capsule tablet suspension",
+      sections: [
+        ["When an antibiotic may be appropriate", "Cellulitis is a spreading bacterial infection of the skin and deeper tissues; redness, heat, swelling and tenderness may occur. Consider other causes of redness, mark the affected edge where useful, and assess severity, extent, fever, abscess, comorbidities and systemic illness. Suspected sepsis, rapidly spreading infection, severe pain or infection near the eye needs urgent escalation."],
+        ["Adult and child doses, formulation and duration", "Adults: flucloxacillin 500 mg to 1 g four times daily for 5 to 7 days. Children aged 1 month to 1 year: 62.5 mg to 125 mg four times daily; 2 years to 9 years: 125 mg to 250 mg four times daily; 10 years to 17 years: 250 mg to 500 mg four times daily. Child treatment is usually 5 to 7 days; confirm the exact regimen with current local guidance, especially for ages or weights not represented in these bands. Formulations include 250 mg or 500 mg capsules/tablets and oral solution/suspension, commonly 125 mg/5 mL or 250 mg/5 mL."],
+        ["Contraindications and cautions", "Do not use with serious penicillin allergy or a previous flucloxacillin-associated jaundice/liver disorder. Review hepatic and renal function, pregnancy and concurrent medicines. Severe or rapidly progressive infection may need hospital assessment and a different route or antibiotic."],
+        ["Adverse effects", "Common effects include nausea, vomiting, diarrhoea and rash. Rarely, flucloxacillin can cause serious liver problems, sometimes after treatment has ended. Seek prompt advice for jaundice, dark urine, pale stools, severe itching, persistent fever or a severe rash; call 999 for breathing difficulty, facial/throat swelling or collapse."],
+        ["Counselling", "Take flucloxacillin on an empty stomach, at least 1 hour before or 2 hours after food. Space doses evenly, at least 4 hours apart, and complete the prescribed course. Shake oral suspension as directed and measure with an oral syringe. Cellulitis redness can take time to settle even after treatment starts; do not extend or repeat antibiotics without review."],
+        ["Safety-netting and review", "Seek medical advice if the affected area continues to spread, symptoms worsen, the person becomes unwell or there is no initial improvement within 2 to 3 days. Urgent same-day assessment is needed for rapidly spreading redness, severe pain, blistering or skin discoloration, red streaks, fever with shivering or marked systemic illness."],
+        ["Further resources", "NICE NG141: Cellulitis and erysipelas, antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng141/chapter/Recommendations"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Localised impetigo",
+      summary: "Topical fusidic acid is reserved for suitable localised impetigo when first-choice care is unsuitable or ineffective.",
+      keywords: "antibiotic fusidic acid impetigo topical cream ointment localised skin infection child adult dose duration resistance",
+      sections: [
+        ["When an antibiotic may be appropriate", "Impetigo is a contagious superficial skin infection, often with golden crusts. For localised non-bullous impetigo, NICE recommends hydrogen peroxide 1% cream first where suitable; fusidic acid is an alternative when that is unsuitable or ineffective. Widespread, bullous or systemically unwell cases need clinician assessment and may require a different treatment."],
+        ["Adult and child dose, formulation and duration", "Apply fusidic acid 2% cream or ointment as a thin layer to affected skin three times daily, usually for 5 days. NICE guidance allows 5 to 7 days based on clinical judgement; only extend to 7 days if directed after review. The same topical regimen is used in adults and children when appropriate. This is a skin preparation only: do not swallow, put it in the eye, or use it as an eye product."],
+        ["Contraindications and cautions", "Avoid if allergic to fusidic acid or an ingredient in the product. Use only on the affected skin and avoid the eyes and mucous membranes. Repeated or prolonged courses promote resistance; do not use for recurrent episodes without clinical review. Check the product leaflet for age restrictions and excipients."],
+        ["Adverse effects", "Local irritation, stinging, itching, redness or rash can occur. Stop and seek advice if irritation is severe or worsening. Facial/throat swelling or breathing difficulty may indicate a serious allergy and needs emergency help."],
+        ["Counselling", "Wash hands before and after application, unless treating the hands. Apply a thin layer only to affected areas and follow the prescribed duration. Avoid sharing towels, clothing or face cloths; cover lesions when practical and maintain hand hygiene to reduce spread. Do not share the medicine."],
+        ["Safety-netting and review", "Seek medical advice if lesions spread, symptoms worsen rapidly, there is fever or the person becomes unwell, or the skin has not started to improve after treatment. Urgent assessment is needed for infection near the eye, widespread blistering, severe pain, rapidly spreading redness or systemic illness."],
+        ["Further resources", "NICE NG153: Impetigo, antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng153/chapter/Recommendations"],
+      ],
+    },
+  ];
+
+  window.healthEntries = [
+    ...(window.healthEntries || []).filter((entry) => entry.type !== "antibiotics"),
+    ...entries,
+  ];
+})();

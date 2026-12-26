@@ -70,6 +70,7 @@
     medicine: "Medicine guide",
     wellness: "Wellness guide",
     "pharmacy-first": "Pharmacy First clinical pathway",
+    antibiotics: "Antibiotic learning guide",
     "otc-condition": "OTC condition guide",
     "otc-medicine": "OTC medicine guide",
   };
@@ -91,7 +92,9 @@
 
   const disclaimer = document.createElement("aside");
   disclaimer.className = "health-disclaimer";
-  disclaimer.textContent = "For general education only; this guide is not a diagnosis or a substitute for advice from your doctor or pharmacist. Follow your care plan and medicine instructions. If someone may be in immediate danger, call 999 in the UK. For urgent medical advice that is not an emergency, contact NHS 111.";
+  disclaimer.textContent = entry.type === "antibiotics"
+    ? "For general education only; this guide is not a diagnosis or a prescription. Antibiotics should only be used following clinical assessment and an authorised prescription or supply pathway. Confirm the current local guideline, allergy history, age and weight, pregnancy, renal function, interactions, culture results and exact product formulation with an appropriate clinician. Never share antibiotics or use leftovers. If someone may be in immediate danger, call 999 in the UK; for urgent medical advice that is not an emergency, contact NHS 111."
+    : "For general education only; this guide is not a diagnosis or a substitute for advice from your doctor or pharmacist. Follow your care plan and medicine instructions. If someone may be in immediate danger, call 999 in the UK. For urgent medical advice that is not an emergency, contact NHS 111.";
   container.append(disclaimer);
 
   const audience = new URLSearchParams(window.location.search).get("audience");

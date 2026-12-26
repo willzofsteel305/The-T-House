@@ -13,6 +13,7 @@ Static pharmacy education website for **The T house**, built with HTML, CSS, and
 - `assets/js/otc-data.js` — source of truth for common OTC condition and medicine learning guides, including pharmacy-supply context, brand/formulation-specific dose examples, contraindications and links to current medicine information
 - `assets/js/otc-condition-data.js` — source of truth for OTC condition assessment guides and safety-netting, with linked OTC Consult and NHS references
 - `assets/js/pharmacy-first-data.js` — source of truth for the seven NHS Pharmacy First clinical pathways, including age eligibility, consultation checks, stepwise dose/formulation/duration summaries, pregnancy-specific choices, counselling and referral triggers; verify all supply against current signed PGDs and NICE guidance
+- `assets/js/antibiotics-data.js` — source of truth for common primary-care antibiotic learning guides, with indication-specific adult and child doses, formulations, durations, adverse effects, counselling, safety-netting and NICE references; confirm every regimen against current local guidance and product information
 
 ## Local usage
 

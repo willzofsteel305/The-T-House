@@ -60,6 +60,7 @@
 
             <nav class="tool-jump" aria-label="Health library sections">
               <a href="#pharmacy-first">Pharmacy First</a>
+              <a href="#antibiotics">Antibiotics</a>
               <a href="#otc-conditions">OTC conditions</a>
               <a href="#otc-medicines">OTC medicines</a>
               <a href="#conditions">Other conditions</a>
@@ -78,6 +79,7 @@
                 <select id="health-filter">
                   <option value="all">Everything</option>
                   <option value="pharmacy-first">Pharmacy First</option>
+                  <option value="antibiotics">Antibiotics</option>
                   <option value="condition">Conditions</option>
                   <option value="otc-condition">OTC conditions</option>
                   <option value="medicine">Medicines</option>
@@ -122,6 +124,17 @@
                 These are educational summaries of the NHS England service, not prescribing instructions. Actual supply is limited to the current signed Pharmacy First pathway and PGD, with eligibility, contraindications, interaction checks and child weight-based dosing confirmed at consultation. Pregnancy-specific regimens below apply only where stated; otherwise refer to a prescriber.
               </div>
               <div class="health-card-grid" id="pharmacy-first-results"></div>
+            </section>
+
+            <section class="health-group" id="antibiotics">
+              <header class="health-group-heading">
+                <div><div class="section-kicker">Antimicrobial learning</div><h2 class="section-title">Common primary-care antibiotics</h2></div>
+                <p class="section-subtitle">Indication-specific adult and child regimens, formulations, durations, adverse effects, counselling and safety-netting.</p>
+              </header>
+              <div class="health-disclaimer">
+                Antibiotics require a clinical diagnosis and an authorised prescription or supply pathway. These NICE-based examples are for education, not self-treatment. Check current local antimicrobial guidance, allergy history, age and weight, pregnancy, renal function, interactions, culture results and the exact product formulation before prescribing or supplying. Never share antibiotics or use leftovers; do not calculate a child's dose from an adult dose.
+              </div>
+              <div class="health-card-grid" id="antibiotics-results"></div>
             </section>
 
             <section class="health-group" id="otc-conditions">
@@ -184,6 +197,7 @@
     <script src="assets/js/otc-data.js"></script>
     <script src="assets/js/otc-condition-data.js"></script>
     <script src="assets/js/pharmacy-first-data.js"></script>
+    <script src="assets/js/antibiotics-data.js"></script>
     <script src="assets/js/otc-condition-illustrations.js"></script>
     <script src="assets/js/health-library.js"></script>
     <script src="assets/js/scroll.js"></script>

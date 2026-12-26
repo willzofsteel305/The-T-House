@@ -12,13 +12,14 @@
   const groups = {
     condition: document.getElementById("condition-results"),
     "pharmacy-first": document.getElementById("pharmacy-first-results"),
+    antibiotics: document.getElementById("antibiotics-results"),
     "otc-condition": document.getElementById("otc-condition-results"),
     medicine: document.getElementById("medicine-results"),
     "otc-medicine": document.getElementById("otc-medicine-results"),
     wellness: document.getElementById("wellness-results"),
   };
 
-  if (!searchInput || !filterInput || !clearButton || !count || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || !groups["pharmacy-first"] || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
+  if (!searchInput || !filterInput || !clearButton || !count || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || !groups["pharmacy-first"] || !groups.antibiotics || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
   const entries = window.healthEntries;
   const initialQuery = new URLSearchParams(window.location.search).get("q");
   if (initialQuery) searchInput.value = initialQuery;
