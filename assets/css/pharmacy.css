@@ -574,6 +574,24 @@ select option {
   gap: 1rem;
 }
 
+.pom-medicine-category {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.pom-medicine-category-heading {
+  margin: 0 0 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid rgba(194, 196, 203, 0.18);
+  color: #d7a3f4;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.pom-medicine-category-grid {
+  margin-bottom: 2rem;
+}
+
 .health-card[hidden],
 .health-group[hidden] {
   display: none !important;

@@ -18,6 +18,13 @@
     "otc-medicine": document.getElementById("otc-medicine-results"),
     wellness: document.getElementById("wellness-results"),
   };
+  const medicineCategories = [
+    "CATEGORY 1: CARDIOVASCULAR MEDICINES",
+    "CATEGORY 2: DIABETES AND ENDOCRINE MEDICINES",
+    "CATEGORY 3: MENTAL HEALTH AND NEUROLOGICAL MEDICINES",
+    "CATEGORY 4: RESPIRATORY MEDICINES",
+    "CATEGORY 5: GASTROINTESTINAL MEDICINES",
+  ];
 
   if (!searchInput || !filterInput || !clearButton || !count || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || !groups["pharmacy-first"] || !groups.antibiotics || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
   const entries = window.healthEntries;
@@ -221,8 +228,35 @@
     const sortedEntries = entries
       .map((entry, index) => ({ entry, index }))
       .filter(({ entry }) => entry.type === type)
-      .sort((a, b) => a.entry.title.localeCompare(b.entry.title, "en", { sensitivity: "base" }) || a.index - b.index);
-    sortedEntries.forEach(({ entry, index }) => group.append(createCard(entry, index)));
+      .sort((a, b) => {
+        if (type === "medicine") {
+          const categoryDifference = medicineCategories.indexOf(a.entry.category) - medicineCategories.indexOf(b.entry.category);
+          if (categoryDifference !== 0) return categoryDifference;
+          const orderDifference = (a.entry.categoryOrder ?? Number.MAX_SAFE_INTEGER) - (b.entry.categoryOrder ?? Number.MAX_SAFE_INTEGER);
+          if (orderDifference !== 0) return orderDifference;
+        }
+        return a.entry.title.localeCompare(b.entry.title, "en", { sensitivity: "base" }) || a.index - b.index;
+      });
+    if (type === "medicine") {
+      const categoryGroups = new Map();
+      sortedEntries.forEach(({ entry, index }) => {
+        const category = medicineCategories.includes(entry.category) ? entry.category : "Other POM medicine guides";
+        if (!categoryGroups.has(category)) {
+          const categorySection = document.createElement("section");
+          categorySection.className = "pom-medicine-category";
+          const heading = textElement("h3", category);
+          heading.className = "pom-medicine-category-heading";
+          const categoryGrid = document.createElement("div");
+          categoryGrid.className = "health-card-grid pom-medicine-category-grid";
+          categorySection.append(heading, categoryGrid);
+          group.append(categorySection);
+          categoryGroups.set(category, categoryGrid);
+        }
+        categoryGroups.get(category).append(createCard(entry, index));
+      });
+    } else {
+      sortedEntries.forEach(({ entry, index }) => group.append(createCard(entry, index)));
+    }
   });
 
   function filterEntries() {
@@ -232,7 +266,7 @@
 
     Object.entries(groups).forEach(([type, group]) => {
       let groupCount = 0;
-      Array.from(group.children).forEach((card) => {
+      Array.from(group.querySelectorAll(".health-card")).forEach((card) => {
         const entry = entries[Number(card.dataset.entryIndex)];
         const searchableText = [
           entry.title,
@@ -242,7 +276,7 @@
         ].join(" ").toLocaleLowerCase();
         const matchesQuery = queryTerms.every((term) => searchableText.includes(term));
         const matchesType = selectedType === "all"
-          || (selectedType === "condition" && ["condition", "otc-condition"].includes(entry.type))
+          || (selectedType === "condition" && entry.type === "condition")
           || entry.type === selectedType;
         const isVisible = matchesType && matchesQuery;
         card.hidden = !isVisible;
@@ -250,6 +284,9 @@
           groupCount += 1;
           visibleEntries.add(`${entry.type}:${entry.title}`);
         }
+      });
+      group.querySelectorAll(".pom-medicine-category").forEach((category) => {
+        category.hidden = !category.querySelector(".health-card:not([hidden])");
       });
       group.closest(".health-group").hidden = groupCount === 0;
     });
