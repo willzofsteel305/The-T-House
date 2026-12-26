@@ -236,8 +236,6 @@
         if (type === "medicine") {
           const categoryDifference = medicineCategories.indexOf(a.entry.category) - medicineCategories.indexOf(b.entry.category);
           if (categoryDifference !== 0) return categoryDifference;
-          const orderDifference = (a.entry.categoryOrder ?? Number.MAX_SAFE_INTEGER) - (b.entry.categoryOrder ?? Number.MAX_SAFE_INTEGER);
-          if (orderDifference !== 0) return orderDifference;
         }
         return a.entry.title.localeCompare(b.entry.title, "en", { sensitivity: "base" }) || a.index - b.index;
       });
