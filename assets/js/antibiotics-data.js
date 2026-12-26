@@ -102,6 +102,31 @@
     },
     {
       type: "antibiotics",
+      title: "Clindamycin",
+      summary: "A lincosamide antibiotic restricted to specialist-directed second-line treatment of severe dental infections.",
+      keywords: "antibiotic clindamycin lincosamide dental abscess second line severe infection adult child dose duration capsule oral solution fridge C difficile colitis diarrhoea",
+      audienceDoses: {
+        adults: [
+          "Dental abscess only when first-line treatment has failed after review, or for severe infection with spreading cellulitis, and when a dentist or specialist considers it appropriate: 300 mg by mouth four times daily for 5 days. Severe infection may require up to 450 mg four times daily under the prescriber's direction. Ensure dental source control; do not use routinely as first-line treatment.",
+        ],
+        children: [
+          "Ages 12 to 17 years: SDCEP dental guidance gives the adult regimen, 300 mg four times daily for 5 days; for severe infection, a prescriber may increase to 450 mg four times daily. Under 12 years: this dental guidance does not provide a routine clindamycin regimen; do not extrapolate or calculate from an adult dose. Seek urgent dental or specialist advice and current BNFC/local guidance.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Lincosamide antibiotic."],
+        ["Mechanism of action", "Binds the bacterial 50S ribosomal subunit and inhibits protein synthesis, usually producing a bacteriostatic effect."],
+        ["Indications", "Restricted to second-line treatment of severe dental infection when the person has not responded to a full first-line course after reassessment, or when a specialist recommends it for severe spreading infection. Review diagnosis, adherence and dental source control first. Clindamycin is not a routine first-line dental antibiotic because of its comparatively high risk of antibiotic-associated colitis, including Clostridioides difficile infection."],
+        ["Formulations", "Capsules commonly contain 150 mg or 300 mg. Oral solution is available in some products (for example, 75 mg/5 mL); check local availability, exact strength and age-specific licensing. Capsule regimens and liquid volumes are not interchangeable without calculation and prescription."],
+        ["Counselling and storage", "Swallow capsules whole with a full glass of water and remain upright for at least 30 minutes to reduce the risk of oesophageal irritation. Take doses evenly spaced and complete only the prescribed course. Some reconstituted oral solution products require storage below 30°C, protection from light, no refrigeration and disposal after 14 days; instructions are product-specific, so follow the supplied label and discard date."],
+        ["Important cautions and side effects", "Avoid or seek specialist advice with previous antibiotic-associated colitis or significant bowel disease. Diarrhoea, nausea, abdominal pain and rash can occur. Clindamycin has a particularly important risk of severe or bloody diarrhoea/colitis, which can occur during treatment or weeks after finishing: stop and seek urgent medical advice if this develops; do not self-treat with anti-diarrhoeal medicine. Check liver/kidney disease and interactions, including neuromuscular-blocking medicines and warfarin monitoring."],
+        ["Safety-netting", "A dental abscess requires urgent dental assessment and source control; antibiotics alone will not cure it. Emergency assessment is needed for difficulty breathing or swallowing, rapidly spreading facial/neck swelling, swelling around the eye or severe systemic illness. Seek urgent medical advice for severe, persistent or bloody diarrhoea during or after clindamycin."],
+        ["Further resources", "SDCEP: Dental abscess — clindamycin (second-line antibiotic).", "https://www.sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/dental-abscess/second-line-antibiotics/clindamycin/"],
+        ["Further resources", "NICE BNFC: Clindamycin.", "https://bnfc.nice.org.uk/drugs/clindamycin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
       title: "Erythromycin",
       summary: "A macrolide option for selected infections in pregnancy when penicillin is unsuitable and antibiotic treatment is indicated.",
       keywords: "antibiotic erythromycin macrolide sore throat sinusitis pregnancy adult child dose duration tablets capsules oral suspension fridge refrigerate interactions",
