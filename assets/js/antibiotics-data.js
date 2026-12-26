@@ -94,6 +94,31 @@
     },
     {
       type: "antibiotics",
+      title: "Erythromycin",
+      summary: "A macrolide option for selected infections in pregnancy when penicillin is unsuitable and antibiotic treatment is indicated.",
+      keywords: "antibiotic erythromycin macrolide sore throat sinusitis pregnancy adult child dose duration tablets capsules oral suspension fridge refrigerate interactions",
+      audienceDoses: {
+        adults: [
+          "Acute sore throat in pregnancy, when an antibiotic is indicated and penicillin is unsuitable: 250 mg to 500 mg four times daily or 500 mg to 1,000 mg twice daily for 5 days, as prescribed.",
+          "Acute sinusitis in pregnancy, only when antibiotic treatment is appropriate and penicillin cannot be used: 250 mg to 500 mg four times daily or 500 mg to 1,000 mg twice daily for 5 days.",
+        ],
+        children: [
+          "Acute sore throat in pregnancy, ages 8 to 17 years, when an antibiotic is indicated and penicillin is unsuitable: 250 mg to 500 mg four times daily or 500 mg to 1,000 mg twice daily for 5 days. This NICE pregnancy alternative is not a general child regimen. For children under 8 years or for other indications, do not estimate a dose; seek current BNFC/local specialist guidance.",
+        ],
+      },
+      sections: [
+        ["Indications", "NICE examples covered here are acute sore throat and acute sinusitis during pregnancy, when an antibiotic is clinically indicated and penicillin is unsuitable. Erythromycin is preferred if a macrolide is needed in pregnancy. Most sore throats and acute sinusitis episodes are viral and do not need antibiotics; use the relevant guidance and clinical assessment."],
+        ["Formulations", "Immediate-release tablets/capsules and oral suspension are available; paediatric suspensions commonly contain 125 mg/5 mL or 250 mg/5 mL. Erythromycin products may contain different salts or release forms, so check the prescribed formulation and exact product directions."],
+        ["Counselling and storage", "Follow the specific product's instructions about food because directions vary by formulation; take doses evenly spaced and complete the prescribed course. Shake liquid and measure with an oral syringe. Some reconstituted erythromycin suspensions need refrigeration at 2–8°C and should be discarded after the product's stated in-use period (often 14 days); other products may have different instructions. Follow the dispensed bottle label and discard date."],
+        ["Important cautions and side effects", "Check for macrolide allergy, heart-rhythm problems/prolonged QT, liver or kidney problems, and interactions before use. Erythromycin can interact with medicines including some statins, warfarin, colchicine and medicines that affect heart rhythm; review the full medication list with a pharmacist or prescriber. Nausea, vomiting, abdominal discomfort and diarrhoea are common. Seek urgent help for facial/throat swelling, breathing difficulty, fainting or a severe rash; seek prompt review for jaundice, severe diarrhoea or a fast/irregular heartbeat."],
+        ["Safety-netting", "For sore throat, seek medical advice if symptoms worsen rapidly, the person becomes very unwell or symptoms do not start to improve within 3 to 5 days after starting treatment. For sinusitis, seek urgent assessment for eye swelling, visual changes, severe frontal headache, meningism, confusion or neurological symptoms."],
+        ["Further resources", "NICE NG84: Sore throat (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng84/chapter/Recommendations"],
+        ["Sinusitis guidance", "NICE NG79: Sinusitis (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng79/chapter/Recommendations"],
+        ["Medicine information", "BNFC: Erythromycin.", "https://bnfc.nice.org.uk/drugs/erythromycin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
       title: "Nitrofurantoin",
       summary: "An antibiotic for selected lower urinary tract infections; suitability depends on kidney function and infection site.",
       keywords: "antibiotic nitrofurantoin UTI cystitis urinary infection adult child age weight dose duration capsule tablet suspension renal kidney pregnancy",
