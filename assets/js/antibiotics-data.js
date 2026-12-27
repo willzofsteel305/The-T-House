@@ -77,6 +77,32 @@
     },
     {
       type: "antibiotics",
+      title: "Lymecycline",
+      summary: "A tetracycline antibiotic used with topical treatment for moderate to severe acne in people aged 12 years and over.",
+      keywords: "antibiotic lymecycline tetracycline acne spots adult child adolescent dose duration capsule pregnancy breastfeeding photosensitivity",
+      audienceDoses: {
+        adults: [
+          "Moderate to severe acne: 408 mg by mouth once daily as part of a 12-week treatment course, alongside an appropriate topical non-antibiotic treatment. Review at 12 weeks; do not continue routinely without review.",
+        ],
+        children: [
+          "Acne in adolescents aged 12 to 17 years: 408 mg by mouth once daily as part of a 12-week course, alongside an appropriate topical non-antibiotic treatment and under prescriber supervision. Do not use in children under 12 years. Review response and adverse effects at 12 weeks.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Tetracycline antibiotic."],
+        ["Mechanism of action", "Binds the bacterial 30S ribosomal subunit and inhibits protein synthesis. In acne, it reduces Cutibacterium acnes and inflammation."],
+        ["Indications", "NICE NG198 includes oral lymecycline as one option for moderate to severe acne as part of a 12-week combination treatment with topical adapalene/benzoyl peroxide. Do not use oral antibiotic monotherapy or combine an oral antibiotic with a topical antibiotic. It is not for immediate treatment of individual spots."],
+        ["Formulations", "408 mg capsules (equivalent to 300 mg tetracycline base). Check the product leaflet and prescription; do not substitute strengths or another tetracycline without prescriber advice."],
+        ["Counselling and storage", "Swallow the capsule whole with a full glass of water; take it at a consistent time and remain upright after taking it to reduce oesophageal irritation. Separate the dose from antacids and supplements containing iron, calcium, magnesium, zinc or aluminium as directed by the leaflet or pharmacist. Use sun protection because photosensitivity can occur. Store as stated on the pack."],
+        ["Important cautions and side effects", "Do not use during pregnancy or in children under 12 years because tetracyclines can affect developing teeth and bones. Seek prescriber advice if breastfeeding, planning pregnancy, or if there is significant kidney/liver disease. Do not take with oral retinoids such as isotretinoin unless specifically directed due to risk of raised intracranial pressure. Nausea, diarrhoea, headache, thrush and sun sensitivity can occur; severe headache with visual disturbance, painful swallowing, a severe rash or allergic symptoms needs urgent review."],
+        ["Safety-netting", "Review acne response, tolerability and mental wellbeing at 12 weeks. If clear, stop the oral antibiotic and continue suitable topical maintenance. If improved but not clear, a prescriber may continue the antibiotic with topical treatment for up to another 12 weeks; longer antibiotic use should be exceptional, reviewed regularly and stopped as soon as possible. Seek clinical review for scarring, severe distress or worsening acne."],
+        ["Further resources", "NICE NG198: Acne vulgaris — recommendations.", "https://www.nice.org.uk/guidance/ng198/chapter/Recommendations"],
+        ["Medicine information", "NHS: Lymecycline — how and when to take it.", "https://www.nhs.uk/medicines/lymecycline/how-and-when-to-take-lymecycline/"],
+        ["Medicine information", "NICE BNFC: Lymecycline.", "https://bnfc.nice.org.uk/drugs/lymecycline/"],
+      ],
+    },
+    {
+      type: "antibiotics",
       title: "Clarithromycin",
       summary: "A macrolide antibiotic used as an alternative for selected bacterial infections, including acute sore throat when penicillin is unsuitable.",
       keywords: "antibiotic clarithromycin macrolide sore throat tonsillitis pharyngitis adult child dose duration tablet oral suspension fridge refrigerate interactions",
@@ -123,6 +149,57 @@
         ["Safety-netting", "A dental abscess requires urgent dental assessment and source control; antibiotics alone will not cure it. Emergency assessment is needed for difficulty breathing or swallowing, rapidly spreading facial/neck swelling, swelling around the eye or severe systemic illness. Seek urgent medical advice for severe, persistent or bloody diarrhoea during or after clindamycin."],
         ["Further resources", "SDCEP: Dental abscess — clindamycin (second-line antibiotic).", "https://www.sdcepdentalprescribing.nhs.scot/guidance/bacterial-infections/dental-abscess/second-line-antibiotics/clindamycin/"],
         ["Further resources", "NICE BNFC: Clindamycin.", "https://bnfc.nice.org.uk/drugs/clindamycin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Ciprofloxacin",
+      summary: "A fluoroquinolone antibiotic for selected acute kidney infections only when other recommended antibiotics are inappropriate.",
+      keywords: "antibiotic ciprofloxacin fluoroquinolone pyelonephritis kidney infection urinary infection adult child dose duration tendon neuropathy restrictions",
+      audienceDoses: {
+        adults: [
+          "Acute pyelonephritis, age 16 years and over: 500 mg by mouth twice daily for 7 days, only when other commonly recommended antibiotics are inappropriate and the clinical assessment, culture results and local guidance support ciprofloxacin. This is not a routine first-choice antibiotic.",
+        ],
+        children: [
+          "Under 16 years: acute pyelonephritis needs urgent paediatric assessment, urine culture and child-specific treatment. NICE does not give a routine ciprofloxacin oral dose in its child regimen; if a specialist decides it is necessary, the dose, route and duration must be set using current BNFC and local microbiology guidance. Do not use the adult dose or calculate one independently.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Fluoroquinolone antibiotic."],
+        ["Mechanism of action", "Inhibits bacterial DNA gyrase and topoisomerase IV, preventing DNA replication and repair."],
+        ["Indications", "This guide covers acute pyelonephritis in people aged 16 years and over only when other commonly recommended antibiotics are inappropriate, and after considering urine culture and susceptibility. Systemic fluoroquinolones are restricted by MHRA because they can cause rare, disabling, potentially long-lasting or irreversible adverse effects. Do not use for mild, self-limiting or non-bacterial illness."],
+        ["Formulations", "Oral tablets commonly contain 250 mg or 500 mg; 750 mg tablets and oral suspension are also available. Product and route choice, especially in children, is specialist-directed. Check the prescribed formulation and exact pack."],
+        ["Counselling and storage", "Take doses evenly spaced with water and complete only the prescribed course. Do not take a dose with milk, yoghurt or calcium-fortified drinks; separate from antacids and mineral supplements such as iron, calcium or zinc as directed in the patient leaflet or by a pharmacist. Avoid excessive sunlight/UV exposure and use sun protection. Store according to the product label."],
+        ["Important cautions and side effects", "Do not take if there has been a previous serious reaction to a quinolone/fluoroquinolone. Check interactions and risks including tendon disorders, epilepsy, myasthenia gravis, kidney impairment, heart-rhythm problems, warfarin and medicines that prolong QT; avoid concurrent corticosteroids where possible because tendon injury risk rises. Nausea and diarrhoea can occur. Stop ciprofloxacin and contact a clinician immediately at the first sign of tendon pain/swelling, muscle or joint symptoms, numbness/tingling, weakness, difficulty walking, severe mood/sleep changes or sensory disturbance; rest a painful tendon. Reactions can begin during treatment or months after it ends."],
+        ["Safety-netting", "For suspected pyelonephritis, urgent same-day clinical assessment is needed for fever/shivering with flank or back pain, vomiting, pregnancy, severe illness or inability to keep fluids/medicines down. Seek emergency help for confusion, collapse or sepsis symptoms. Worsening or failure to improve within 48 hours after starting treatment needs prompt reassessment and review of urine culture."],
+        ["Further resources", "NICE NG111: Pyelonephritis (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng111/chapter/Recommendations"],
+        ["Safety information", "MHRA: Fluoroquinolones must only be prescribed when other commonly recommended antibiotics are inappropriate.", "https://www.gov.uk/drug-safety-update/fluoroquinolone-antibiotics-must-now-only-be-prescribed-when-other-commonly-recommended-antibiotics-are-inappropriate"],
+        ["Medicine information", "NICE BNFC: Ciprofloxacin.", "https://bnfc.nice.org.uk/drugs/ciprofloxacin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Co-amoxiclav",
+      summary: "A penicillin combination antibiotic used as a second-choice option for selected acute sinusitis when indicated.",
+      keywords: "antibiotic co-amoxiclav amoxicillin clavulanic acid penicillin sinusitis rhinosinusitis adult child dose duration tablet suspension fridge",
+      audienceDoses: {
+        adults: [
+          "Acute sinusitis when symptoms worsen despite a first-choice antibiotic or the person is systemically very unwell: 500 mg/125 mg by mouth three times daily for 5 days. Prescriber assessment is required; most acute sinusitis does not need an antibiotic.",
+        ],
+        children: [
+          "Acute sinusitis, when a second-choice antibiotic is indicated, for 5 days: 1 to 11 months, 0.25 mL/kg three times daily of 125 mg/31.25 mg per 5 mL suspension; 1 to 5 years, 5 mL three times daily of 125 mg/31.25 mg per 5 mL suspension (or 0.25 mL/kg); 6 to 11 years, 5 mL three times daily of 250 mg/62.5 mg per 5 mL suspension (or 0.15 mL/kg); 12 to 17 years, 250 mg/125 mg or 500 mg/125 mg three times daily. A prescriber must confirm the child's weight, exact product and dose. Do not interchange suspension strengths or calculate a volume from a different strength.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Aminopenicillin beta-lactam combined with a beta-lactamase inhibitor."],
+        ["Mechanism of action", "Amoxicillin inhibits bacterial cell-wall synthesis by binding penicillin-binding proteins; clavulanic acid inhibits some bacterial beta-lactamases that would otherwise inactivate amoxicillin."],
+        ["Indications", "This guide covers selected acute sinusitis when symptoms worsen despite a first-choice antibiotic or the person is systemically very unwell. Most acute sinusitis is viral and resolves without antibiotics; use clinical assessment and current NICE guidance. Other infections require their own indication-specific dose and duration."],
+        ["Formulations", "Tablets commonly contain 250 mg/125 mg or 500 mg/125 mg. Oral suspensions include 125 mg/31.25 mg per 5 mL and 250 mg/62.5 mg per 5 mL; other ratios are available. The amoxicillin-to-clavulanate ratio matters: products and liquid volumes are not interchangeable dose-for-dose."],
+        ["Counselling and storage", "Take at the start of a meal and space doses evenly. Finish the prescribed course. Shake suspension well and measure with an oral syringe. Reconstituted suspension commonly needs refrigeration and has a short in-use period (often 7 days), but instructions vary by product; follow the pharmacy label and discard date."],
+        ["Important cautions and side effects", "Do not use with a serious penicillin allergy or previous co-amoxiclav-associated jaundice/liver dysfunction. Check renal function and interactions, including warfarin and methotrexate. Diarrhoea, nausea, vomiting, thrush and rash can occur. Seek prompt advice for jaundice, dark urine, severe/persistent diarrhoea or a widespread rash; facial/throat swelling, breathing difficulty or collapse is an emergency."],
+        ["Safety-netting", "For sinusitis, seek urgent assessment for swelling/redness around the eye, double or reduced vision, severe frontal headache, meningism, confusion or neurological symptoms. Arrange reassessment if symptoms worsen rapidly, the person becomes very unwell or symptoms do not start improving after 3 to 5 days of antibiotic treatment."],
+        ["Further resources", "NICE NG79: Sinusitis (acute), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng79/chapter/Recommendations"],
+        ["Medicine information", "NICE BNFC: Co-amoxiclav.", "https://bnfc.nice.org.uk/drugs/co-amoxiclav/"],
       ],
     },
     {
