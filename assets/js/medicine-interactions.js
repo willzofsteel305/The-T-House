@@ -489,6 +489,7 @@
     "BNF",
     "Clinically significant interactions",
     "Common side effects",
+    "Contraindications",
     "Counselling points",
     "Drug class",
     "eMC",

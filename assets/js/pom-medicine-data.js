@@ -186,9 +186,230 @@
     Sertraline: "Selective serotonin reuptake inhibitor (SSRI).",
   };
 
+  const audienceDoseGuidance = {
+    Bisoprolol: {
+      adults: ["Hypertension or angina: initially 5 mg once daily, usual maintenance 10 mg once daily; increase if needed to 20 mg once daily. Heart failure uses a different, gradual titration; follow the current BNF regimen."],
+      children: ["No routine paediatric regimen is provided in this guide. Check the current BNFC entry and specialist plan; do not extrapolate an adult dose."],
+    },
+    Losartan: {
+      adults: ["Dose depends on indication and response; follow the current BNF regimen and titration for hypertension, diabetic kidney disease or heart failure."],
+      children: ["For paediatric hypertension, BNFC gives an initial 700 micrograms/kg once daily (maximum initial dose 25 mg), adjusted to response; use the BNFC age/weight and indication-specific guidance."],
+    },
+    Candesartan: {
+      adults: ["Hypertension and heart failure have different starting and target regimens. Use the current BNF indication-specific schedule and titration."],
+      children: ["No routine paediatric regimen is provided in this guide. Check the current BNFC entry and specialist plan; do not extrapolate an adult dose."],
+    },
+    Furosemide: {
+      adults: ["Oedema: an example initial oral dose is 40 mg in the morning, then adjust to response. Regimens vary by cause and severity; follow BNF and the prescription."],
+      children: ["BNFC oral dosing includes 0.5–2 mg/kg every 12–24 hours for specified indications. Confirm indication, age, weight, route and maximum dose in the current BNFC."],
+    },
+    Indapamide: {
+      adults: ["Hypertension: modified-release 1.5 mg once daily or immediate-release 2.5 mg once daily; formulations are not interchangeable. Confirm the prescribed product and current BNF."],
+      children: ["No routine paediatric regimen is provided in this guide. Check the current BNFC entry and specialist plan; do not extrapolate an adult dose."],
+    },
+    Apixaban: {
+      adults: ["Regimens differ for atrial fibrillation, acute DVT/PE treatment, recurrence prevention and post-operative prophylaxis. Follow the current BNF indication-specific dose and reduction criteria."],
+      children: ["Paediatric anticoagulation requires indication-, age- and weight-specific prescribing. Use the current BNFC entry and specialist plan; do not use adult dosing."],
+    },
+    Rivaroxaban: {
+      adults: ["Regimens differ for atrial fibrillation, DVT/PE treatment and prophylaxis, and depend on renal function. Follow the current BNF indication-specific dose."],
+      children: ["BNFC includes paediatric regimens for selected indications, based on age and body weight. Check the current BNFC table and exact product; do not calculate from adult doses."],
+    },
+    Clopidogrel: {
+      adults: ["A common maintenance regimen is 75 mg once daily; acute coronary syndromes may require a loading dose and combination treatment. Follow the current BNF indication and specialist plan."],
+      children: ["Paediatric antiplatelet use is specialist-led and indication-specific. Check BNFC and the specialist prescription; no adult dose should be extrapolated."],
+    },
+    Simvastatin: {
+      adults: ["Dose is individualised for lipid indication and response; follow BNF. Product interactions impose dose limits, including with amlodipine or amiodarone."],
+      children: ["For selected children with familial hypercholesterolaemia, BNFC provides age-specific use. Check current BNFC eligibility, starting dose and maximum; specialist monitoring is required."],
+    },
+    Ezetimibe: {
+      adults: ["A common adult regimen is 10 mg once daily; indication and combination therapy affect use. Confirm the current BNF entry."],
+      children: ["Paediatric use is limited to selected lipid disorders and is specialist-led. Check BNFC age limits and regimen; do not extrapolate adult dosing."],
+    },
+    Gliclazide: {
+      adults: ["Modified-release: initially 30 mg once daily with breakfast, adjusted according to glucose response up to 120 mg once daily. Immediate-release dosing differs; check the current BNF and exact formulation."],
+      children: ["Not routinely used for paediatric type 2 diabetes in this guide. Use the current BNFC/specialist diabetes plan; do not extrapolate adult dosing."],
+    },
+    Empagliflozin: {
+      adults: ["A common adult dose is 10 mg once daily; dose and eligibility depend on indication, kidney function and current guidance. Check BNF and product information."],
+      children: ["Paediatric type 2 diabetes use is limited to eligible young people and product-specific criteria. Check current BNFC and the specialist plan for age, indication and dose."],
+    },
+    Dapagliflozin: {
+      adults: ["A common adult dose is 10 mg once daily for eligible indications; kidney function and indication affect use. Check current BNF and product information."],
+      children: ["Paediatric use is indication- and product-specific. Check current BNFC and specialist advice; do not extrapolate adult dosing."],
+    },
+    Sitagliptin: {
+      adults: ["A common adult dose is 100 mg once daily; reduce for renal impairment as set out in BNF and product information."],
+      children: ["Not routinely recommended for children in this guide. Check BNFC and specialist advice; do not extrapolate adult dosing."],
+    },
+    Levothyroxine: {
+      adults: ["Dose is titrated to thyroid function and clinical response; starting dose depends on age, cardiac status and indication. Follow current BNF and monitoring results."],
+      children: ["Treatment is age- and weight-dependent and requires thyroid-function monitoring. Use the current BNFC age-specific starting and maintenance regimen."],
+    },
+    Carbimazole: {
+      adults: ["Initial dose for thyrotoxicosis is commonly 40–60 mg daily, followed by dose reduction/titration as thyroid function improves. Follow BNF and specialist monitoring."],
+      children: ["Paediatric dosing is age-/weight- and response-dependent. Use the current BNFC regimen and specialist monitoring; do not extrapolate adult dosing."],
+    },
+    Fluoxetine: {
+      adults: ["Adult dose depends on indication; depression commonly starts at 20 mg once daily, with any increase guided by response and the BNF maximum for that indication."],
+      children: ["BNFC includes selected use for depression from age 5 years and older; dose is age- and response-dependent. Check the current BNFC regimen and specialist oversight."],
+    },
+    Citalopram: {
+      adults: ["Dose depends on indication and patient factors; the adult maximum is restricted because of QT-prolongation risk. Follow current BNF limits and titration."],
+      children: ["Not routinely recommended for children in this guide. Check BNFC and specialist advice; do not extrapolate adult dosing."],
+    },
+    Mirtazapine: {
+      adults: ["Major depression: commonly 15–45 mg once daily, usually in the evening. Follow the current BNF and patient-specific titration."],
+      children: ["Not routinely recommended for children in this guide. Check BNFC and specialist advice; do not extrapolate adult dosing."],
+    },
+    Amitriptyline: {
+      adults: ["Dose varies substantially by indication: low-dose regimens are used for neuropathic pain, while depression requires a different regimen. Follow the current BNF indication-specific dose."],
+      children: ["BNFC includes limited indication-specific paediatric use. Check the current entry for the child's indication, age and weight; specialist prescribing is required."],
+    },
+    Pregabalin: {
+      adults: ["For neuropathic pain, a common initial total dose is 150 mg daily in 2–3 divided doses; titrate at intervals of at least 7 days if needed, up to 600 mg daily. Renal adjustment is required."],
+      children: ["No routine paediatric regimen is provided in this guide. Check the current BNFC entry and specialist plan; do not extrapolate an adult dose."],
+    },
+    Gabapentin: {
+      adults: ["For neuropathic pain, an example titration starts at 300 mg once daily, then increases gradually; dose is adjusted to response and renal function. Follow the current BNF indication-specific schedule."],
+      children: ["BNFC includes adjunctive treatment of selected seizures from age 6 years; dose is weight-based and titrated. Check the current BNFC regimen and maximum dose."],
+    },
+    Propranolol: {
+      adults: ["Dose varies widely between migraine prevention, tremor, anxiety and cardiovascular indications; immediate- and modified-release products differ. Follow the current BNF indication-specific regimen."],
+      children: ["Paediatric doses are indication-specific and often weight-based. Check the current BNFC entry and specialist plan; do not extrapolate an adult dose."],
+    },
+    Duloxetine: {
+      adults: ["Dose depends on indication; common adult regimens are 60 mg once daily for depression, anxiety or diabetic neuropathic pain, with titration according to response and tolerability. Confirm BNF."],
+      children: ["Not routinely recommended for children in this guide. Check BNFC and specialist advice; do not extrapolate adult dosing."],
+    },
+    Budesonide: {
+      adults: ["Inhaled dose depends on device, formulation and asthma/COPD regimen. Use the current BNF and product-specific dose; different inhalers are not interchangeable."],
+      children: ["Inhaled corticosteroid dose depends on age, device and asthma control. Use current BNFC/asthma guidance and the exact product; do not convert between devices without clinical advice."],
+    },
+    Tiotropium: {
+      adults: ["Maintenance dose is device- and indication-specific (COPD or selected asthma products). Follow BNF and the exact inhaler instructions."],
+      children: ["Use only where the exact product and age are included in current BNFC guidance. Confirm the device-specific regimen with the specialist; do not adapt adult instructions."],
+    },
+    Montelukast: {
+      adults: ["A common adult asthma dose is 10 mg once daily; indication and formulation determine use. Check current BNF and product information."],
+      children: ["BNFC doses depend on age and formulation (including granules, chewable tablets and tablets). Confirm the child's age-specific dose in BNFC."],
+    },
+    Fluticasone: {
+      adults: ["Dose depends on whether the product is inhaled or intranasal, and on the specific device and indication. Use the exact BNF/product regimen; formulations are not interchangeable."],
+      children: ["Dose and age limits depend on route, product and device. Check current BNFC for the exact formulation; do not convert between inhalers or use adult nasal doses."],
+    },
+    Lansoprazole: {
+      adults: ["A common adult reflux/ulcer regimen is 15–30 mg once daily; indication, duration and eradication regimens differ. Follow current BNF and product information."],
+      children: ["BNFC includes 0.5–1 mg/kg once daily for specified indications (maximum 15 mg per dose in the cited regimen). Confirm age, indication and duration in current BNFC."],
+    },
+    Esomeprazole: {
+      adults: ["Dose and duration vary by reflux, ulcer and H. pylori regimen. Follow the current BNF indication-specific schedule and combination treatment."],
+      children: ["Use is indication-, age- and weight-specific. Check the current BNFC entry and exact product; do not extrapolate adult dosing."],
+    },
+    Mesalazine: {
+      adults: ["Dose varies substantially by brand, formulation, disease site and induction/maintenance phase. Follow the current BNF regimen for the exact product."],
+      children: ["BNFC provides age-, weight-, brand- and formulation-specific regimens for selected inflammatory bowel disease indications. Confirm the exact product and regimen in BNFC."],
+    },
+    Linaclotide: {
+      adults: ["IBS with constipation: a common adult dose is 290 micrograms once daily. Check the current BNF and product information for indication and administration."],
+      children: ["Not routinely recommended for children in this guide. Check current BNFC and specialist advice; do not extrapolate adult dosing."],
+    },
+    Naproxen: {
+      adults: ["Dose and duration vary by indication; use the lowest effective dose for the shortest appropriate period. Follow current BNF and the specific prescription."],
+      children: ["BNFC doses are indication- and weight-specific. Check current BNFC and the exact formulation; do not extrapolate an adult dose."],
+    },
+    Celecoxib: {
+      adults: ["Osteoarthritis: initially 200 mg daily in 1–2 divided doses; increase only if needed and appropriate. Other indications have different regimens; follow BNF."],
+      children: ["Paediatric use is limited and specialist-led for selected indications. Check BNFC age/weight and maximum dose; do not extrapolate adult dosing."],
+    },
+    Allopurinol: {
+      adults: ["Gout prevention is started at a low dose and titrated to urate response; dose depends on renal function and indication. Follow current BNF."],
+      children: ["Paediatric use is for selected specialist indications and is weight-/response-based. Check current BNFC and specialist plan; not for routine extrapolation from adult gout dosing."],
+    },
+    Colchicine: {
+      adults: ["Acute gout regimens are short-course and product/guideline-specific; toxicity risk is serious. Check current BNF before use and never repeat a course early."],
+      children: ["Paediatric use is limited to selected specialist indications, with indication-specific dosing. Check current BNFC; do not use adult acute-gout dosing."],
+    },
+    Methotrexate: {
+      adults: ["For inflammatory disease, a common starting regimen is 7.5–15 mg once weekly, titrated by the specialist; indication and route alter the regimen. Never take it daily."],
+      children: ["Paediatric doses are indication- and body-surface-area/weight-specific and specialist-led. Check BNFC and confirm the once-weekly schedule; never infer from adult dosing."],
+    },
+    "Alendronic acid": {
+      adults: ["Osteoporosis treatment commonly uses 70 mg once weekly or 10 mg once daily, depending on product. Other indications differ; follow BNF/product directions."],
+      children: ["Not routine paediatric osteoporosis treatment in this guide. Use BNFC and specialist advice for any paediatric indication; do not extrapolate."],
+    },
+    Lactulose: {
+      adults: ["Constipation and hepatic encephalopathy use different regimens; for encephalopathy, dosing is adjusted to the specialist's stool-frequency target. Follow current BNF."],
+      children: ["Dose depends on age and indication. Check current BNFC and the prescribed plan; do not use an adult regimen."],
+    },
+    Rifaximin: {
+      adults: ["Hepatic encephalopathy recurrence prevention: follow the current BNF/product regimen and liver-team plan; other indications and formulations differ."],
+      children: ["No routine paediatric regimen is provided in this guide. Check BNFC and specialist advice; do not extrapolate adult dosing."],
+    },
+    Spironolactone: {
+      adults: ["Dose depends on heart failure, oedema/ascites or hypertension and requires potassium/renal monitoring. Follow current BNF indication-specific titration."],
+      children: ["BNFC includes indication-specific paediatric regimens, commonly weight-based. Confirm indication, age, weight, maximum dose and monitoring in current BNFC."],
+    },
+    Sevelamer: {
+      adults: ["Dose is individualised to serum phosphate and taken with meals. Follow current BNF/product information and renal-team titration."],
+      children: ["BNFC includes body-surface-area-based starting regimens for selected children, with adjustment to serum phosphate. Confirm current BNFC and product guidance."],
+    },
+    "Sodium bicarbonate": {
+      adults: ["Dose is titrated to the biochemical indication and monitoring results. Follow the current BNF and renal-team prescription."],
+      children: ["Dosing is indication- and weight/laboratory-dependent. Check BNFC and specialist advice; do not extrapolate an adult dose."],
+    },
+    Alfacalcidol: {
+      adults: ["Dose is individualised to indication and adjusted using calcium/phosphate results. Follow current BNF and specialist monitoring."],
+      children: ["Paediatric dose is indication-, age- and laboratory-dependent. Use the current BNFC regimen and specialist monitoring."],
+    },
+    "Epoetin alfa": {
+      adults: ["Dose and interval depend on indication, route, haemoglobin response and product. Follow current BNF/product information and specialist monitoring."],
+      children: ["Paediatric dosing is weight-based and indication-specific. Check the current BNFC entry and specialist plan; do not use an adult regimen."],
+    },
+    "Clobetasol propionate": {
+      adults: ["Apply a thin layer for the shortest prescribed course; quantity, site and duration are condition-specific. Follow BNF and product information."],
+      children: ["Use in children is restricted by age, site, potency and duration. Check current BNFC and the exact product; prescriber supervision is required."],
+    },
+    "Tacrolimus (topical)": {
+      adults: ["Apply the prescribed strength and schedule for the affected area; induction and maintenance regimens differ. Follow BNF/product information."],
+      children: ["BNFC use depends on age, strength and treatment phase. Check the current entry and product information; do not apply adult strength/schedule by default."],
+    },
+    Isotretinoin: {
+      adults: ["Specialist-prescribed oral dose is individualised to body weight, response and tolerability; follow the current BNF and pregnancy-prevention requirements."],
+      children: ["Not for routine use in children in this guide. Any adolescent use is specialist-led; confirm current BNFC and product-specific criteria."],
+    },
+    Acitretin: {
+      adults: ["Dose is individualised to indication, response and tolerability under specialist supervision. Follow current BNF and strict pregnancy-prevention advice."],
+      children: ["Paediatric use is exceptional and specialist-led. Check current BNFC/product information; do not extrapolate an adult regimen."],
+    },
+  };
+
+  const childContraindications = {
+    Citalopram: "Not recommended for routine use in children under 18 years; any use requires specialist assessment and confirmation of the current BNFC/eMC product information.",
+    Mirtazapine: "Not recommended for routine use in children under 18 years; any use requires specialist assessment and confirmation of the current BNFC/eMC product information.",
+    Duloxetine: "Routine paediatric use is not established for the indications in this guide; confirm age restrictions and any specialist indication in the current BNFC/eMC product information.",
+    Linaclotide: "Not for use in children under 18 years for IBS-C; check the current eMC product information for the formal age restriction.",
+    Rifaximin: "Routine paediatric use for hepatic encephalopathy is not established in this guide; use only if a specialist confirms the indication and current BNFC/eMC product information.",
+    "Alendronic acid": "Not for routine use in children; confirm any specialist indication and age restriction in the current BNFC/eMC product information.",
+    Gliclazide: "Not for routine paediatric diabetes treatment; confirm the current BNFC/eMC product information and specialist plan before any use.",
+  };
+
+  function contraindicationsFor(title, childDose) {
+    const childRestriction = childContraindications[title];
+    if (childRestriction) return `${childRestriction} Never use an adult dose for a child.`;
+    if (childDose.some((dose) => dose.startsWith("No routine") || dose.startsWith("Not routinely"))) {
+      return "No routine paediatric regimen is provided in this guide. That does not by itself establish a formal contraindication; check the current BNFC and exact eMC product information for age-specific restrictions before use. Never use an adult dose for a child.";
+    }
+    return "Paediatric suitability depends on the exact indication, age, weight and product. Check the current BNFC and eMC product information for age-specific contraindications before use; never use an adult dose for a child.";
+  }
+
   const entries = medicines.map(([title, category, summary, indication, counselling, cautions, bnfSlug], index) => {
     const bnfUrl = `https://bnf.nice.org.uk/drugs/${bnfSlug}/`;
+    const bnfcUrl = `https://bnfc.nice.org.uk/drugs/${bnfSlug}/`;
     const emcUrl = `https://www.medicines.org.uk/emc/search?q=${encodeURIComponent(title)}`;
+    const doseGuidance = audienceDoseGuidance[title];
+    const adultDoseSummary = doseGuidance.adults.join(" ");
     return {
       type: "medicine",
       title,
@@ -196,16 +417,21 @@
       categoryOrder: index + 1,
       summary,
       keywords: `${title.toLocaleLowerCase()} prescription only medicine POM ${category} ${indication} ${counselling}`,
+      audienceDoses: {
+        adults: doseGuidance.adults,
+        children: doseGuidance.children.map((dose) => `${dose} BNFC: ${bnfcUrl}`),
+      },
       sections: [
         ["BNF", `BNF: ${title}`, bnfUrl],
         ["Common side effects", "Common side effects depend on the medicine, dose and formulation. See the linked eMC patient leaflet for medicine-specific information."],
+        ["Contraindications", contraindicationsFor(title, doseGuidance.children), emcUrl],
         ["Counselling points", counselling],
         ["Drug class", drugClasses[title]],
         ["eMC", `Search eMC for ${title} SmPCs and patient leaflets.`, emcUrl],
         ["Further resources", "NHS Medicines A to Z.", "https://www.nhs.uk/medicines/"],
         ["How and when to take it", "Follow the prescribed schedule for the specific indication and formulation. Check the linked BNF entry and product leaflet for current administration directions; do not change the dose yourself."],
         ["Important adverse effects", cautions],
-        ["Indications and usual adult doses", `${indication} Usual adult doses vary by indication, formulation and patient factors; check the linked current BNF entry and exact product information.`],
+        ["Indications and usual adult doses", `${indication} ${adultDoseSummary} BNF: ${bnfUrl} Check the current eMC SmPC for the exact product and formulation.`],
         ["Mechanism of action", mechanisms[title]],
         ["Monitoring", "Follow the monitoring plan set by the prescriber. Required tests and follow-up depend on the medicine and the person's circumstances; check the linked BNF and product information."],
         ["Pregnancy and breastfeeding", "Suitability and advice can differ in pregnancy and breastfeeding. Check the current BNF and product information and discuss use with the prescriber; do not start or stop treatment without advice."],
@@ -217,23 +443,35 @@
 
   const previousMedicines = (window.healthEntries || [])
     .filter((entry) => entry.type === "medicine")
-    .map((entry) => ({
-      ...entry,
-      category: entry.category || categoryForExisting[entry.title] || "Other POM medicine guides",
-      categoryOrder: entry.categoryOrder ?? Number.MAX_SAFE_INTEGER,
-      sections: [
-        ["Drug class", drugClasses[entry.title] || "Prescription medicine; check the current BNF/BNFC for its pharmacological class."],
-        ...entry.sections
-          .filter(([heading]) => heading !== "Dose scope")
-          .map(([heading, description, url]) => {
-            if (heading === "How does it work?") return ["Mechanism of action", description, url];
-            if (heading === "How to take it") return ["How and when to take it", description, url];
-            if (heading === "eMC product information") return ["eMC", description, url];
-            if (heading === "Indications") return ["Indications and usual adult doses", description, url];
-            return [heading, description, url];
-          }),
-      ],
-    }));
+    .map((entry) => {
+      const adultDoseSection = entry.sections.find(([heading]) => heading === "Indications and usual adult doses" || heading === "Indications");
+      const bnfUrl = entry.sections.find(([heading]) => heading === "BNF")?.[2] || `https://bnf.nice.org.uk/drugs/${entry.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
+      const bnfcUrl = `https://bnfc.nice.org.uk/drugs/${entry.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-")}/`;
+      const adultDose = adultDoseSection?.[1] || "Follow the current BNF indication-specific regimen and exact product information.";
+      const childDose = [`No child dose is provided in this guide. Check the current BNFC entry for the child's exact indication, age, weight and product; do not extrapolate an adult dose. BNFC: ${bnfcUrl}`];
+      return {
+        ...entry,
+        category: entry.category || categoryForExisting[entry.title] || "Other POM medicine guides",
+        categoryOrder: entry.categoryOrder ?? Number.MAX_SAFE_INTEGER,
+        audienceDoses: {
+          adults: [adultDose],
+          children: childDose,
+        },
+        sections: [
+          ["Drug class", drugClasses[entry.title] || "Prescription medicine; check the current BNF/BNFC for its pharmacological class."],
+          ...entry.sections
+            .filter(([heading]) => heading !== "Dose scope")
+            .map(([heading, description, url]) => {
+              if (heading === "How does it work?") return ["Mechanism of action", description, url];
+              if (heading === "How to take it") return ["How and when to take it", description, url];
+              if (heading === "eMC product information") return ["eMC", description, url];
+              if (heading === "Indications") return ["Indications and usual adult doses", description, url];
+              return [heading, description, url];
+            }),
+          ["Contraindications", contraindicationsFor(entry.title, childDose), `https://www.medicines.org.uk/emc/search?q=${encodeURIComponent(entry.title)}`],
+        ],
+      };
+    });
 
   window.healthEntries = [
     ...(window.healthEntries || []).filter((entry) => entry.type !== "medicine"),
