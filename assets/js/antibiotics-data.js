@@ -204,6 +204,58 @@
     },
     {
       type: "antibiotics",
+      title: "Co-trimoxazole",
+      summary: "A sulfonamide/trimethoprim combination reserved here as an alternative for whooping cough when macrolides cannot be used.",
+      keywords: "antibiotic co-trimoxazole cotrimoxazole sulfamethoxazole trimethoprim pertussis whooping cough adult child dose duration tablet suspension pregnancy",
+      audienceDoses: {
+        adults: [
+          "Whooping cough (pertussis), only if a macrolide is contraindicated or not tolerated: 960 mg by mouth twice daily for 7 days (one 160 mg/800 mg tablet per dose). Treatment is most useful early to reduce transmission; follow current UKHSA/public-health advice and local guidance.",
+        ],
+        children: [
+          "Whooping cough, only if a macrolide is contraindicated or not tolerated; give twice daily for 7 days: age 6 weeks to 5 months, 120 mg per dose (100 mg sulfamethoxazole/20 mg trimethoprim); 6 months to 5 years, 240 mg per dose (200 mg/40 mg); 6 to 11 years, 480 mg per dose (400 mg/80 mg); 12 to 17 years, 960 mg per dose (800 mg/160 mg). Do not use in infants under 6 weeks. A prescriber must verify the exact formulation and dose; this medicine is contraindicated in pregnancy.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Sulfonamide antibiotic combined with a dihydrofolate reductase inhibitor."],
+        ["Mechanism of action", "Sulfamethoxazole inhibits bacterial dihydropteroate synthase and trimethoprim inhibits bacterial dihydrofolate reductase; together they block sequential steps in folate synthesis."],
+        ["Indications", "This guide covers whooping cough (pertussis) when an antibiotic is indicated and a macrolide is contraindicated or not tolerated. A macrolide is preferred. Antibiotics are most useful early to reduce spread and may not shorten the cough once it is established. Suspected/confirmed pertussis is notifiable; follow current UKHSA and local health-protection advice, including decisions about close contacts."],
+        ["Formulations", "Tablets commonly contain 80 mg trimethoprim/400 mg sulfamethoxazole or 160 mg/800 mg (Forte). Paediatric suspension commonly contains 40 mg trimethoprim/200 mg sulfamethoxazole per 5 mL. Check the order and product label carefully: strengths state two active ingredients, and adult and paediatric suspensions are different concentrations."],
+        ["Counselling and storage", "Take doses about 12 hours apart with food or drink if this helps nausea, and drink plenty of water unless a clinician has advised fluid restriction. Shake suspension well and measure with an oral syringe; never use a kitchen spoon. Follow the exact product's storage directions and finish the prescribed course. Tell the prescriber/pharmacist about all medicines, especially warfarin, methotrexate, ACE inhibitors/ARBs, spironolactone and other medicines that can raise potassium."],
+        ["Important cautions and side effects", "Do not use during pregnancy or in infants under 6 weeks for this indication. Check sulfonamide/trimethoprim allergy, severe kidney or liver disease, folate deficiency, blood disorders, G6PD deficiency and interacting medicines before use. Common effects include nausea, diarrhoea and rash; serious risks include severe skin reactions, blood-cell disorders, high potassium and kidney problems. Stop and seek urgent medical advice for a blistering/peeling rash, mouth or eye sores, facial swelling, breathing difficulty, unusual bruising/bleeding, severe weakness or palpitations. Extra monitoring may be needed for kidney function, blood counts and potassium in people at increased risk or with longer treatment."],
+        ["Safety-netting", "Whooping cough can cause dangerous breathing pauses, particularly in young babies. Call emergency services for difficulty breathing, pauses in breathing, blue/grey lips or skin, collapse or seizures. Seek urgent same-day assessment for an infant under 6 months who is acutely unwell, poor feeding/dehydration, chest pain or worsening symptoms. Antibiotics do not replace public-health advice to reduce transmission."],
+        ["Further resources", "NICE CKS: Whooping cough — co-trimoxazole prescribing information.", "https://cks.nice.org.uk/topics/whooping-cough/prescribing-information/co-trimoxazole/"],
+        ["Further resources", "UKHSA: Pertussis guidelines for public health management.", "https://www.gov.uk/government/publications/pertussis-guidelines-for-public-health-management"],
+        ["Medicine information", "NICE BNFC: Co-trimoxazole.", "https://bnfc.nice.org.uk/drugs/co-trimoxazole/"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Azithromycin",
+      summary: "A macrolide antibiotic used as first-line treatment for selected cases of whooping cough.",
+      keywords: "antibiotic azithromycin macrolide pertussis whooping cough adult child dose duration tablet capsule suspension fridge refrigerate",
+      audienceDoses: {
+        adults: [
+          "Whooping cough (pertussis): 500 mg by mouth once daily for 3 days, when antibiotic treatment is indicated. Follow current UKHSA/public-health advice and local guidance.",
+        ],
+        children: [
+          "Whooping cough, once daily for 3 days: age 1 to 6 months, 10 mg/kg per dose; over 6 months to 17 years, 10 mg/kg per dose (maximum 500 mg). Neonates under 1 month require specialist advice; clarithromycin is generally preferred for neonates. Confirm age, weight, exact product strength and prescribed dose; do not estimate a liquid volume.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Macrolide antibiotic."],
+        ["Mechanism of action", "Binds the bacterial 50S ribosomal subunit and inhibits protein synthesis."],
+        ["Indications", "This guide covers whooping cough (pertussis), for which azithromycin is a preferred macrolide option when antibiotic treatment is indicated. Antibiotics are most useful early to reduce spread and may not shorten the cough once it is established. Suspected or confirmed pertussis is notifiable; follow current UKHSA and local health-protection advice, including decisions about close contacts."],
+        ["Formulations", "Tablets commonly contain 250 mg or 500 mg; capsules are also available. Oral suspension commonly contains 200 mg/5 mL. Check the exact strength and product directions; formulations are not interchangeable without checking the prescribed dose."],
+        ["Counselling and storage", "Take once daily for the prescribed 3-day course. Tablets can generally be taken with or without food; capsule and liquid directions may differ, so follow the specific leaflet. Shake suspension well and measure with an oral syringe. Some suspensions must not be refrigerated and have short in-use periods; storage and discard dates vary by product, so follow the dispensed bottle label."],
+        ["Important cautions and side effects", "Check for macrolide allergy, previous azithromycin-related liver problems, heart-rhythm/QT prolongation, low potassium or magnesium, and interacting medicines (including medicines affecting heart rhythm, warfarin and some antacids). Nausea, abdominal discomfort and diarrhoea can occur. Seek prompt advice for jaundice, severe/persistent diarrhoea or a fast/irregular heartbeat; facial/throat swelling, breathing difficulty or a severe blistering rash is an emergency."],
+        ["Safety-netting", "Whooping cough can cause dangerous breathing pauses, particularly in young babies. Call emergency services for difficulty breathing, pauses in breathing, blue/grey lips or skin, collapse or seizures. Seek urgent same-day assessment for an infant under 6 months who is acutely unwell, poor feeding/dehydration, chest pain or worsening symptoms. Antibiotics do not replace public-health advice to reduce transmission."],
+        ["Further resources", "NICE CKS: Whooping cough — azithromycin prescribing information.", "https://cks.nice.org.uk/topics/whooping-cough/prescribing-information/azithromycin/"],
+        ["Further resources", "UKHSA: Pertussis guidelines for public health management.", "https://www.gov.uk/government/publications/pertussis-guidelines-for-public-health-management"],
+        ["Medicine information", "NHS: Azithromycin — how and when to take it.", "https://www.nhs.uk/medicines/azithromycin/how-and-when-to-take-azithromycin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
       title: "Erythromycin",
       summary: "A macrolide option for selected infections in pregnancy when penicillin is unsuitable and antibiotic treatment is indicated.",
       keywords: "antibiotic erythromycin macrolide sore throat sinusitis pregnancy adult child dose duration tablets capsules oral suspension fridge refrigerate interactions",
