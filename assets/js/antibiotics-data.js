@@ -103,6 +103,32 @@
     },
     {
       type: "antibiotics",
+      title: "Levofloxacin",
+      summary: "A fluoroquinolone reserved for severe community-acquired pneumonia when other recommended antibiotics are inappropriate.",
+      keywords: "antibiotic levofloxacin fluoroquinolone severe community acquired pneumonia adult child dose duration interactions tendon neuropathy QT",
+      audienceDoses: {
+        adults: [
+          "High-severity community-acquired pneumonia with penicillin allergy, only when other commonly recommended antibiotics are inappropriate and following clinical assessment: 500 mg by mouth or intravenously twice daily for 5 days. This is a restricted-use specialist/clinician decision, not a routine alternative. Check current NICE NG250 and local microbiology guidance.",
+        ],
+        children: [
+          "Do not use systemic levofloxacin in children or young people under 18 years for this guide. Urgent paediatric assessment is required for suspected pneumonia; a specialist must choose an appropriate alternative based on age, severity, allergies and current guidance.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Fluoroquinolone antibiotic."],
+        ["Mechanism of action", "Inhibits bacterial DNA gyrase and topoisomerase IV, preventing DNA replication and repair."],
+        ["Indications", "This guide covers high-severity community-acquired pneumonia in adults with penicillin allergy, only when other commonly recommended antibiotics are inappropriate and a clinician judges levofloxacin suitable. MHRA restrictions require systemic fluoroquinolones to be used only when commonly recommended alternatives are inappropriate; they can cause rare, disabling, potentially long-lasting or irreversible adverse effects."],
+        ["Formulations", "Oral tablets commonly contain 250 mg or 500 mg; intravenous infusion is a hospital formulation. Oral and intravenous treatment decisions, dose, renal adjustment and duration are clinician-led. Do not use in people under 18 years."],
+        ["Counselling and storage", "Take exactly as prescribed and swallow with water. Separate doses from iron, zinc, aluminium/magnesium antacids, sucralfate and other products that reduce absorption, following the patient leaflet or pharmacist's advice. Avoid excessive sunlight/UV exposure. Do not take a missed dose as a double dose; follow the leaflet. Store as directed on the pack."],
+        ["Important cautions and side effects", "Do not use after a previous serious quinolone/fluoroquinolone reaction. Check renal function, heart-rhythm/QT risk, seizure history, tendon disorders and interacting medicines. Avoid concurrent corticosteroids where possible because tendon injury risk rises. Nausea, diarrhoea and dizziness can occur. Stop treatment and contact a clinician immediately at the first sign of tendon pain/swelling, muscle or joint symptoms, numbness/tingling, weakness, difficulty walking, severe mood/sleep changes or sensory disturbance; rest a painful tendon. Reactions can begin during treatment or months after it ends."],
+        ["Safety-netting", "Pneumonia with severe breathlessness, blue/grey lips, confusion, collapse or rapidly worsening illness needs emergency assessment. Seek urgent review if symptoms worsen or do not begin improving within 3 days of treatment, or if fever persists. New tendon, nerve, muscle, joint, mental-health or sensory symptoms while taking levofloxacin require immediate contact with a clinician."],
+        ["Further resources", "NICE NG250: Pneumonia — diagnosis and management.", "https://www.nice.org.uk/guidance/ng250/chapter/recommendations"],
+        ["Safety information", "MHRA: Systemic fluoroquinolones only when other commonly recommended antibiotics are inappropriate.", "https://www.gov.uk/drug-safety-update/fluoroquinolone-antibiotics-must-now-only-be-prescribed-when-other-commonly-recommended-antibiotics-are-inappropriate"],
+        ["Medicine information", "NICE BNF: Levofloxacin.", "https://bnf.nice.org.uk/drugs/levofloxacin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
       title: "Clarithromycin",
       summary: "A macrolide antibiotic used as an alternative for selected bacterial infections, including acute sore throat when penicillin is unsuitable.",
       keywords: "antibiotic clarithromycin macrolide sore throat tonsillitis pharyngitis adult child dose duration tablet oral suspension fridge refrigerate interactions",
