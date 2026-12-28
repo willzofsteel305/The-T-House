@@ -485,6 +485,24 @@
   const medicineEntries = window.healthEntries.filter((entry) =>
     ["medicine", "otc-medicine", "antibiotics"].includes(entry.type)
   );
+  const pomSectionOrder = [
+    "BNF",
+    "Clinically significant interactions",
+    "Common side effects",
+    "Counselling points",
+    "Drug class",
+    "eMC",
+    "Further resources",
+    "How and when to take it",
+    "Important adverse effects",
+    "Indications and usual adult doses",
+    "Interaction reference",
+    "Mechanism of action",
+    "Monitoring",
+    "Pregnancy and breastfeeding",
+    "Use in kidney or liver impairment",
+    "What is it for?",
+  ];
   const missing = medicineEntries
     .filter((entry) => !interactionsByMedicine[entry.title])
     .map((entry) => entry.title);
@@ -503,5 +521,8 @@
       "Check the current BNF interaction monograph and the exact product's SmPC/PIL; this educational list is not exhaustive.",
       "https://bnf.nice.org.uk/interactions/",
     ]);
+    if (entry.type === "medicine") {
+      entry.sections.sort((a, b) => pomSectionOrder.indexOf(a[0]) - pomSectionOrder.indexOf(b[0]));
+    }
   });
 })();

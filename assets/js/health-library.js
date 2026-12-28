@@ -210,7 +210,7 @@
     content.className = "health-card-content";
     const audienceDoseSelector = createAudienceDoseSelector(entry);
     if (audienceDoseSelector) content.append(audienceDoseSelector);
-    const sections = ["medicine", "antibiotics"].includes(entry.type)
+    const sections = entry.type === "antibiotics"
       ? entry.sections
         .map((section, index) => ({ section, index }))
         .sort((a, b) => a.section[0].localeCompare(b.section[0], "en", { sensitivity: "base" }) || a.index - b.index)

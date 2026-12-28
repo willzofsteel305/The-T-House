@@ -186,23 +186,34 @@
     Sertraline: "Selective serotonin reuptake inhibitor (SSRI).",
   };
 
-  const entries = medicines.map(([title, category, summary, indication, counselling, cautions, bnfSlug], index) => ({
-    type: "medicine",
-    title,
-    category,
-    categoryOrder: index + 1,
-    summary,
-    keywords: `${title.toLocaleLowerCase()} prescription only medicine POM ${category} ${indication} ${counselling}`,
-    sections: [
-      ["Drug class", drugClasses[title]],
-      ["Indications", indication],
-      ["Mechanism of action", mechanisms[title]],
-      ["Counselling points", counselling],
-      ["Safety and monitoring", cautions],
-      ["Further resources", `BNF: ${title}`, `https://bnf.nice.org.uk/drugs/${bnfSlug}/`],
-      ["eMC product information", `Search eMC for ${title} SmPCs and patient leaflets.`, `https://www.medicines.org.uk/emc/search?q=${encodeURIComponent(title)}`],
-    ],
-  }));
+  const entries = medicines.map(([title, category, summary, indication, counselling, cautions, bnfSlug], index) => {
+    const bnfUrl = `https://bnf.nice.org.uk/drugs/${bnfSlug}/`;
+    const emcUrl = `https://www.medicines.org.uk/emc/search?q=${encodeURIComponent(title)}`;
+    return {
+      type: "medicine",
+      title,
+      category,
+      categoryOrder: index + 1,
+      summary,
+      keywords: `${title.toLocaleLowerCase()} prescription only medicine POM ${category} ${indication} ${counselling}`,
+      sections: [
+        ["BNF", `BNF: ${title}`, bnfUrl],
+        ["Common side effects", "Common side effects depend on the medicine, dose and formulation. See the linked eMC patient leaflet for medicine-specific information."],
+        ["Counselling points", counselling],
+        ["Drug class", drugClasses[title]],
+        ["eMC", `Search eMC for ${title} SmPCs and patient leaflets.`, emcUrl],
+        ["Further resources", "NHS Medicines A to Z.", "https://www.nhs.uk/medicines/"],
+        ["How and when to take it", "Follow the prescribed schedule for the specific indication and formulation. Check the linked BNF entry and product leaflet for current administration directions; do not change the dose yourself."],
+        ["Important adverse effects", cautions],
+        ["Indications and usual adult doses", `${indication} Usual adult doses vary by indication, formulation and patient factors; check the linked current BNF entry and exact product information.`],
+        ["Mechanism of action", mechanisms[title]],
+        ["Monitoring", "Follow the monitoring plan set by the prescriber. Required tests and follow-up depend on the medicine and the person's circumstances; check the linked BNF and product information."],
+        ["Pregnancy and breastfeeding", "Suitability and advice can differ in pregnancy and breastfeeding. Check the current BNF and product information and discuss use with the prescriber; do not start or stop treatment without advice."],
+        ["Use in kidney or liver impairment", "Suitability or dose may need adjustment in kidney or liver impairment. Check current BNF and product information and ask the prescriber; do not adjust the dose yourself."],
+        ["What is it for?", summary],
+      ],
+    };
+  });
 
   const previousMedicines = (window.healthEntries || [])
     .filter((entry) => entry.type === "medicine")
@@ -214,11 +225,13 @@
         ["Drug class", drugClasses[entry.title] || "Prescription medicine; check the current BNF/BNFC for its pharmacological class."],
         ...entry.sections
           .filter(([heading]) => heading !== "Dose scope")
-          .map(([heading, description, url]) => (
-          heading === "How does it work?"
-            ? ["Mechanism of action", description, url]
-            : [heading, description, url]
-          )),
+          .map(([heading, description, url]) => {
+            if (heading === "How does it work?") return ["Mechanism of action", description, url];
+            if (heading === "How to take it") return ["How and when to take it", description, url];
+            if (heading === "eMC product information") return ["eMC", description, url];
+            if (heading === "Indications") return ["Indications and usual adult doses", description, url];
+            return [heading, description, url];
+          }),
       ],
     }));
 
