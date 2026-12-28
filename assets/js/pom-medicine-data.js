@@ -212,11 +212,13 @@
       categoryOrder: entry.categoryOrder ?? Number.MAX_SAFE_INTEGER,
       sections: [
         ["Drug class", drugClasses[entry.title] || "Prescription medicine; check the current BNF/BNFC for its pharmacological class."],
-        ...entry.sections.map(([heading, description, url]) => (
+        ...entry.sections
+          .filter(([heading]) => heading !== "Dose scope")
+          .map(([heading, description, url]) => (
           heading === "How does it work?"
             ? ["Mechanism of action", description, url]
             : [heading, description, url]
-        )),
+          )),
       ],
     }));
 
