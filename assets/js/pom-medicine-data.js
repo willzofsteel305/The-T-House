@@ -197,7 +197,6 @@
       ["Drug class", drugClasses[title]],
       ["Indications", indication],
       ["Mechanism of action", mechanisms[title]],
-      ["Dose and formulation", "Dose is indication-, patient- and formulation-specific. Follow the prescription and check the current BNF/BNFC and exact product information; do not infer a dose from another indication, brand, device or patient."],
       ["Counselling points", counselling],
       ["Safety and monitoring", cautions],
       ["Further resources", `BNF: ${title}`, `https://bnf.nice.org.uk/drugs/${bnfSlug}/`],
