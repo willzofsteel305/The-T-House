@@ -63,7 +63,9 @@
     const panels = {};
 
     ["adults", "children"].forEach((audience, index) => {
-      const label = audience === "adults" ? "Adults" : "Children";
+      const label = !hideDosePanels
+        ? audience === "adults" ? "Adults" : "Children"
+        : audience === "adults" ? "For Adults" : "For Children";
       const button = document.createElement("button");
       button.type = "button";
       button.className = "btn-primary antibiotic-audience-button";
@@ -200,6 +202,7 @@
     if (entry.type === "medicine" && heading === "Indications and usual adult doses" && entry.audienceDoses) {
       const bnfUrl = entry.sections.find(([sectionHeading]) => sectionHeading === "BNF")?.[2];
       indicationDoseSection = {
+        section,
         toggle,
         content,
         adultDescription: description,
@@ -216,6 +219,7 @@
     article.addEventListener("audiencechange", ({ detail }) => {
       const isChild = detail.audience === "children";
       if (indicationDoseSection) {
+        indicationDoseSection.section.open = true;
         indicationDoseSection.toggle.querySelector("span").textContent = isChild
           ? "Indications and usual child doses"
           : "Indications and usual adult doses";
@@ -228,6 +232,7 @@
         } else {
           createBulletList(indicationDoseSection.adultDescription, indicationDoseSection.content);
         }
+        indicationDoseSection.section.scrollIntoView({ behavior: "smooth", block: "start" });
       }
       if (bnfReferenceSection) {
         bnfReferenceSection.toggle.querySelector("span").textContent = isChild ? "BNFC" : "BNF";

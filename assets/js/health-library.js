@@ -114,7 +114,9 @@
     const showDosePanels = entry.type !== "medicine";
 
     ["adults", "children"].forEach((audience, index) => {
-      const label = audience === "adults" ? "Adults" : "Children";
+      const label = entry.type === "medicine"
+        ? audience === "adults" ? "For Adults" : "For Children"
+        : audience === "adults" ? "Adults" : "Children";
       const button = textElement("button", label);
       button.type = "button";
       button.className = "btn-primary antibiotic-audience-button";
@@ -252,6 +254,7 @@
       content.addEventListener("audiencechange", ({ detail }) => {
         const isChild = detail.audience === "children";
         if (indicationDoseSection) {
+          indicationDoseSection.sectionDetails.open = true;
           indicationDoseSection.sectionDetails.querySelector("summary").textContent = isChild
             ? "Indications and usual child doses"
             : "Indications and usual adult doses";
@@ -262,6 +265,7 @@
             isChild ? null : indicationDoseSection.adultUrl,
             indicationDoseSection.sectionContent,
           );
+          indicationDoseSection.sectionDetails.scrollIntoView({ behavior: "smooth", block: "start" });
           if (isChild && indicationDoseSection.childUrl) {
             const referenceList = document.createElement("ul");
             const referenceItem = document.createElement("li");
