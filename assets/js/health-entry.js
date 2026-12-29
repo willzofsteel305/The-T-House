@@ -82,9 +82,9 @@
         selector.append(panel);
       }
       button.addEventListener("click", () => {
-        Object.entries(panels).forEach(([panelAudience, audiencePanel]) => {
+        ["adults", "children"].forEach((panelAudience) => {
           const selected = panelAudience === audience;
-          audiencePanel.hidden = !selected;
+          if (panels[panelAudience]) panels[panelAudience].hidden = !selected;
           controls.querySelector(`[data-audience="${panelAudience}"]`)?.setAttribute("aria-pressed", String(selected));
         });
         selector.dispatchEvent(new CustomEvent("audiencechange", { bubbles: true, detail: { audience } }));
@@ -250,4 +250,8 @@
     });
   }
   container.append(article);
+  if (entry.type === "medicine" && audienceDoseSelector) {
+    const selectedAudience = ["adults", "children"].includes(audience) ? audience : "adults";
+    requestAnimationFrame(() => audienceDoseSelector.querySelector(`[data-audience="${selectedAudience}"]`)?.click());
+  }
 })();

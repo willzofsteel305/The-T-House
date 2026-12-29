@@ -133,9 +133,9 @@
         selector.append(panel);
       }
       button.addEventListener("click", () => {
-        Object.entries(panels).forEach(([panelAudience, audiencePanel]) => {
+        ["adults", "children"].forEach((panelAudience) => {
           const selected = panelAudience === audience;
-          audiencePanel.hidden = !selected;
+          if (panels[panelAudience]) panels[panelAudience].hidden = !selected;
           controls.querySelector(`[data-audience="${panelAudience}"]`)?.setAttribute("aria-pressed", String(selected));
         });
         selector.dispatchEvent(new CustomEvent("audiencechange", { bubbles: true, detail: { audience } }));
@@ -155,9 +155,11 @@
 
   function openAudienceDialog(entry) {
     audienceTitle.textContent = entry.title;
-    audienceNote.textContent = entry.type === "condition"
-      ? "Choose an age group to open the full guide. Treatment pathways may vary by age; the child guide includes a reminder to use age-appropriate clinical guidance."
-      : "Choose the age group to open the full condition guide. Child doses depend on age, weight and product; never use an adult dose for a child.";
+    audienceNote.textContent = entry.type === "medicine"
+      ? "Choose an audience to open this medicine guide at its adult or child dose information. Use the linked BNF or BNFC guidance and exact product information."
+      : entry.type === "condition"
+        ? "Choose an age group to open the full guide. Treatment pathways may vary by age; the child guide includes a reminder to use age-appropriate clinical guidance."
+        : "Choose the age group to open the full condition guide. Child doses depend on age, weight and product; never use an adult dose for a child.";
     audienceDialog.dataset.entryIndex = entries.indexOf(entry);
     if (audienceDialog.showModal) audienceDialog.showModal();
     else audienceDialog.setAttribute("open", "");
@@ -165,7 +167,7 @@
 
   function openGuideForAudience(audience) {
     const entry = entries[Number(audienceDialog.dataset.entryIndex)];
-    if (!entry || !["condition", "otc-condition"].includes(entry.type)) return;
+    if (!entry || !["condition", "otc-condition", "medicine"].includes(entry.type)) return;
     const article = entryId(entry);
     window.location.href = `health-entry.html?article=${encodeURIComponent(article)}&audience=${audience}`;
   }
@@ -183,7 +185,7 @@
     article.dataset.entryIndex = entryIndex;
     article.id = entryId(entry);
 
-    if (["condition", "otc-condition"].includes(entry.type)) {
+    if (["condition", "otc-condition"].includes(entry.type) || (entry.type === "medicine" && entry.audienceDoses)) {
       const chooseButton = document.createElement("button");
       chooseButton.type = "button";
       chooseButton.className = "health-condition-select";
