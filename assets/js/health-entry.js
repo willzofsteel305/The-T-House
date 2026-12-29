@@ -82,6 +82,7 @@
           audiencePanel.hidden = !selected;
           controls.querySelector(`[data-audience="${panelAudience}"]`)?.setAttribute("aria-pressed", String(selected));
         });
+        selector.dispatchEvent(new CustomEvent("audiencechange", { bubbles: true, detail: { audience } }));
       });
       controls.append(button);
       selector.append(panel);
@@ -164,6 +165,7 @@
       .sort((a, b) => a.section[0].localeCompare(b.section[0], "en", { sensitivity: "base" }) || a.index - b.index)
       .map(({ section }) => section)
     : entry.sections;
+  let indicationDoseSection = null;
   sections.forEach(([heading, description, url]) => {
     const section = document.createElement("details");
     section.className = "health-entry-section";
@@ -192,6 +194,34 @@
     }
     section.append(content);
     article.append(section);
+    if (entry.type === "medicine" && heading === "Indications and usual adult doses" && entry.audienceDoses) {
+      const bnfUrl = entry.sections.find(([sectionHeading]) => sectionHeading === "BNF")?.[2];
+      indicationDoseSection = {
+        toggle,
+        content,
+        adultDescription: description,
+        adultUrl: url,
+        childDescription: entry.audienceDoses.children.join(" ").replace(/\s*BNFC:\s*https?:\/\/\S+/g, ""),
+        childUrl: bnfUrl?.replace("bnf.nice.org.uk", "bnfc.nice.org.uk"),
+      };
+    }
   });
+  if (indicationDoseSection) {
+    article.addEventListener("audiencechange", ({ detail }) => {
+      const isChild = detail.audience === "children";
+      indicationDoseSection.toggle.querySelector("span").textContent = isChild
+        ? "Indications and usual child doses"
+        : "Indications and usual adult doses";
+      indicationDoseSection.content.replaceChildren();
+      if (isChild) {
+        createBulletList(indicationDoseSection.childDescription, indicationDoseSection.content);
+        if (indicationDoseSection.childUrl) appendReference(indicationDoseSection.childUrl, indicationDoseSection.content, "BNFC guidance");
+      } else if (indicationDoseSection.adultUrl) {
+        appendReference(indicationDoseSection.adultUrl, indicationDoseSection.content, indicationDoseSection.adultDescription);
+      } else {
+        createBulletList(indicationDoseSection.adultDescription, indicationDoseSection.content);
+      }
+    });
+  }
   container.append(article);
 })();

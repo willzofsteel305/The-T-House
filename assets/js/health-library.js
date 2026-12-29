@@ -132,6 +132,7 @@
           audiencePanel.hidden = !selected;
           controls.querySelector(`[data-audience="${panelAudience}"]`)?.setAttribute("aria-pressed", String(selected));
         });
+        selector.dispatchEvent(new CustomEvent("audiencechange", { bubbles: true, detail: { audience } }));
       });
       button.dataset.audience = audience;
       controls.append(button);
@@ -216,6 +217,7 @@
         .sort((a, b) => a.section[0].localeCompare(b.section[0], "en", { sensitivity: "base" }) || a.index - b.index)
         .map(({ section }) => section)
       : entry.sections;
+    let indicationDoseSection = null;
     sections.forEach(([heading, description, url]) => {
       const section = document.createElement("section");
       section.className = "health-topic-accordion";
@@ -227,7 +229,45 @@
       sectionDetails.append(sectionContent);
       section.append(sectionDetails);
       content.append(section);
+      if (entry.type === "medicine" && heading === "Indications and usual adult doses" && entry.audienceDoses) {
+        const bnfUrl = entry.sections.find(([sectionHeading]) => sectionHeading === "BNF")?.[2];
+        indicationDoseSection = {
+          sectionDetails,
+          sectionContent,
+          adultDescription: description,
+          adultUrl: url,
+          childDescription: entry.audienceDoses.children.join(" ").replace(/\s*BNFC:\s*https?:\/\/\S+/g, ""),
+          childUrl: bnfUrl?.replace("bnf.nice.org.uk", "bnfc.nice.org.uk"),
+        };
+      }
     });
+    if (indicationDoseSection) {
+      content.addEventListener("audiencechange", ({ detail }) => {
+        const isChild = detail.audience === "children";
+        indicationDoseSection.sectionDetails.querySelector("summary").textContent = isChild
+          ? "Indications and usual child doses"
+          : "Indications and usual adult doses";
+        indicationDoseSection.sectionContent.replaceChildren();
+        createSectionContent(
+          isChild ? "Indications and usual child doses" : "Indications and usual adult doses",
+          isChild ? indicationDoseSection.childDescription : indicationDoseSection.adultDescription,
+          isChild ? null : indicationDoseSection.adultUrl,
+          indicationDoseSection.sectionContent,
+        );
+        if (isChild && indicationDoseSection.childUrl) {
+          const referenceList = document.createElement("ul");
+          const referenceItem = document.createElement("li");
+          const referenceLink = document.createElement("a");
+          referenceLink.href = indicationDoseSection.childUrl;
+          referenceLink.target = "_blank";
+          referenceLink.rel = "noopener noreferrer";
+          referenceLink.textContent = "BNFC guidance";
+          referenceItem.append(referenceLink);
+          referenceList.append(referenceItem);
+          indicationDoseSection.sectionContent.append(referenceList);
+        }
+      });
+    }
 
     details.append(content);
     article.append(details);
