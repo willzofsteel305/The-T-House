@@ -52,7 +52,7 @@
     parent.append(list);
   };
 
-  const createAudienceDoseSelector = (doseOptions, title) => {
+  const createAudienceDoseSelector = (doseOptions, title, hideDosePanels = false) => {
     if (!doseOptions) return null;
     const selector = document.createElement("section");
     selector.className = "antibiotic-audience-doses";
@@ -70,12 +70,15 @@
       button.textContent = label;
       button.setAttribute("aria-pressed", String(index === 0));
       button.dataset.audience = audience;
-      const panel = document.createElement("div");
-      panel.className = "antibiotic-audience-panel";
-      panel.hidden = index !== 0;
-      addText("h2", `${label} dosage and duration`, panel);
-      createBulletList(doseOptions[audience], panel);
-      panels[audience] = panel;
+      if (!hideDosePanels) {
+        const panel = document.createElement("div");
+        panel.className = "antibiotic-audience-panel";
+        panel.hidden = index !== 0;
+        addText("h2", `${label} dosage and duration`, panel);
+        createBulletList(doseOptions[audience], panel);
+        panels[audience] = panel;
+        selector.append(panel);
+      }
       button.addEventListener("click", () => {
         Object.entries(panels).forEach(([panelAudience, audiencePanel]) => {
           const selected = panelAudience === audience;
@@ -85,7 +88,6 @@
         selector.dispatchEvent(new CustomEvent("audiencechange", { bubbles: true, detail: { audience } }));
       });
       controls.append(button);
-      selector.append(panel);
     });
 
     selector.prepend(controls);
@@ -157,7 +159,7 @@
 
   const article = document.createElement("article");
   article.className = "health-entry-sections health-entry-sections--interactive";
-  const audienceDoseSelector = createAudienceDoseSelector(entry.audienceDoses, entry.title);
+  const audienceDoseSelector = createAudienceDoseSelector(entry.audienceDoses, entry.title, entry.type === "medicine");
   if (audienceDoseSelector) article.append(audienceDoseSelector);
   const sections = entry.type === "antibiotics"
     ? entry.sections
@@ -166,6 +168,7 @@
       .map(({ section }) => section)
     : entry.sections;
   let indicationDoseSection = null;
+  let bnfReferenceSection = null;
   sections.forEach(([heading, description, url]) => {
     const section = document.createElement("details");
     section.className = "health-entry-section";
@@ -205,21 +208,39 @@
         childUrl: bnfUrl?.replace("bnf.nice.org.uk", "bnfc.nice.org.uk"),
       };
     }
+    if (entry.type === "medicine" && heading === "BNF" && entry.audienceDoses) {
+      bnfReferenceSection = { toggle, content, adultDescription: description, adultUrl: url };
+    }
   });
-  if (indicationDoseSection) {
+  if (indicationDoseSection || bnfReferenceSection) {
     article.addEventListener("audiencechange", ({ detail }) => {
       const isChild = detail.audience === "children";
-      indicationDoseSection.toggle.querySelector("span").textContent = isChild
-        ? "Indications and usual child doses"
-        : "Indications and usual adult doses";
-      indicationDoseSection.content.replaceChildren();
-      if (isChild) {
-        createBulletList(indicationDoseSection.childDescription, indicationDoseSection.content);
-        if (indicationDoseSection.childUrl) appendReference(indicationDoseSection.childUrl, indicationDoseSection.content, "BNFC guidance");
-      } else if (indicationDoseSection.adultUrl) {
-        appendReference(indicationDoseSection.adultUrl, indicationDoseSection.content, indicationDoseSection.adultDescription);
-      } else {
-        createBulletList(indicationDoseSection.adultDescription, indicationDoseSection.content);
+      if (indicationDoseSection) {
+        indicationDoseSection.toggle.querySelector("span").textContent = isChild
+          ? "Indications and usual child doses"
+          : "Indications and usual adult doses";
+        indicationDoseSection.content.replaceChildren();
+        if (isChild) {
+          createBulletList(indicationDoseSection.childDescription, indicationDoseSection.content);
+          if (indicationDoseSection.childUrl) appendReference(indicationDoseSection.childUrl, indicationDoseSection.content, "BNFC guidance");
+        } else if (indicationDoseSection.adultUrl) {
+          appendReference(indicationDoseSection.adultUrl, indicationDoseSection.content, indicationDoseSection.adultDescription);
+        } else {
+          createBulletList(indicationDoseSection.adultDescription, indicationDoseSection.content);
+        }
+      }
+      if (bnfReferenceSection) {
+        bnfReferenceSection.toggle.querySelector("span").textContent = isChild ? "BNFC" : "BNF";
+        bnfReferenceSection.content.replaceChildren();
+        if (isChild) {
+          const bnfcUrl = bnfReferenceSection.adultUrl?.replace("bnf.nice.org.uk", "bnfc.nice.org.uk");
+          if (bnfcUrl) appendReference(bnfcUrl, bnfReferenceSection.content, `BNFC: ${entry.title}`);
+          else createBulletList(`BNFC: ${entry.title}`, bnfReferenceSection.content);
+        } else if (bnfReferenceSection.adultUrl) {
+          appendReference(bnfReferenceSection.adultUrl, bnfReferenceSection.content, bnfReferenceSection.adultDescription);
+        } else {
+          createBulletList(bnfReferenceSection.adultDescription, bnfReferenceSection.content);
+        }
       }
     });
   }
