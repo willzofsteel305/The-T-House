@@ -44,6 +44,7 @@
     "Headache": ["Headache - assessment", "https://cks.nice.org.uk/topics/headache-assessment/"],
     "Threadworm": ["Threadworms", "https://cks.nice.org.uk/topics/threadworms/"],
     "Acute otitis media": ["Otitis media - acute", "https://cks.nice.org.uk/topics/otitis-media-acute/"],
+    "Styes": ["Styes (hordeola)", "https://cks.nice.org.uk/topics/styes-hordeola/"],
   };
   const bnfReferences = {
     "Sore throat": [
@@ -905,6 +906,15 @@
       "Never put cotton buds, oil or unprescribed drops into a painful or discharging ear. Do not give aspirin under 16. Check child doses against age, weight and exact strength, and do not give paracetamol and ibuprofen at the same time unless a clinician advises.",
       "Seek medical advice if symptoms worsen, the person becomes systemically unwell, or there is no improvement after 3 days. Urgent care for the red flags above; arrange review for repeated episodes or hearing problems after the infection.",
     ], "NHS: Ear infections", "https://www.nhs.uk/conditions/ear-infections/"),
+    clinicalCondition("Styes", "A stye is a small, usually painful lump at the eyelid edge. Many settle with simple eyelid care, but eye pain or vision changes need prompt assessment.", "stye styes hordeolum eyelid lump sore eyelash gland chalazion blepharitis eye swelling", [
+      "A small, tender or painful red lump near the eyelid edge or eyelash roots; the lid may water or become mildly swollen. Most improve without treatment, often over 1 to 2 weeks. A hard lump that is not very painful may be a chalazion instead.",
+      "A chalazion (blocked oil gland, often a firmer less tender lump), blepharitis, conjunctivitis, an infected eyelid cyst or spreading eyelid infection. A persistent, recurrent, unusual or ulcerated lump needs clinical assessment rather than repeated self-care.",
+      "Seek urgent same-day medical or eye-care advice if the eyelid becomes very swollen or increasingly painful, redness/swelling spreads around the eye, there is pus, fever or the person feels unwell, the eye itself is painful, or vision is affected. Sudden loss of vision, severe eye pain, or swelling with difficulty moving/opening the eye needs emergency assessment.",
+      "When did it start and is it getting larger or more painful? Is the lump at the eyelid edge or deeper in the lid? Any discharge, fever, spreading redness, eye pain, light sensitivity or change in vision? Contact lenses, eye make-up, blepharitis/rosacea, previous episodes, recent eye injury/surgery, age, pregnancy and treatments already tried?",
+      "For a straightforward small stye, hold a clean warm (not hot) flannel against the closed eyelid for 5 to 10 minutes, 3 or 4 times a day. Use a clean cloth each time. Antibiotic eye drops/ointment are not routinely needed for a simple stye; ask a pharmacist, optometrist or GP if diagnosis or treatment is uncertain.",
+      "Do not squeeze, burst or pick at the lump. Wash hands before and after touching the eyelid, keep the eyelid clean, and avoid eye make-up and contact lenses until it has healed. Do not share towels or eye products. Take care that the compress is not hot enough to burn, especially for children.",
+      "Arrange a GP or optometrist review if it is very painful or swollen, affects vision, keeps recurring, or is not improving after a few weeks. Seek help sooner if symptoms worsen or any red flag develops.",
+    ], "NHS 111 Wales: Stye", "https://111.wales.nhs.uk/Stye/?locale=en"),
   ];
 
   window.otcEntries = [
