@@ -480,6 +480,11 @@
     "Fusidic acid (topical)": [
       ["Statins — high with systemic fusidic acid, low with topical use", "Systemic fusidic acid plus a statin can cause fatal rhabdomyolysis; topical skin preparations usually have low systemic absorption. Never apply systemic interaction advice by stopping a statin for topical treatment without prescriber/pharmacist confirmation."],
     ],
+    "Cefalexin": [
+      ["Probenecid — moderate", "Can reduce cefalexin renal excretion and increase cefalexin exposure. The prescriber or pharmacist should review the combination and kidney function; do not change either dose yourself."],
+      ["Metformin — low/uncertain", "A small single-dose study found increased metformin exposure, but the clinical significance is unclear. A pharmacist or prescriber should review if the person has kidney impairment or develops symptoms; do not stop or adjust metformin without advice."],
+      ["Nephrotoxic medicines (for example amphotericin B, mefenamic acid or tenofovir disoproxil) — moderate", "May increase kidney adverse-effect risk. The prescriber should review alternatives and kidney-function monitoring, particularly for people with existing renal impairment."],
+    ],
   };
 
   const medicineEntries = window.healthEntries.filter((entry) =>

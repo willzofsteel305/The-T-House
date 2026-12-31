@@ -432,6 +432,36 @@
         ["Further resources", "NICE NG153: Impetigo, antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng153/chapter/recommendations"],
       ],
     },
+    {
+      type: "antibiotics",
+      title: "Cefalexin",
+      summary: "A cephalosporin antibiotic used as an alternative for selected lower urinary tract infections.",
+      keywords: "antibiotic cefalexin cephalexin cephalosporin lower UTI cystitis urinary infection adult child dose duration capsule tablet oral suspension kidney renal allergy",
+      audienceDoses: {
+        adults: [
+          "Selected lower UTI when cefalexin is appropriate after clinical assessment and first-choice options are unsuitable or not advised: 500 mg by mouth twice daily for 7 days. Follow culture results, current local guidance and the prescribed regimen.",
+        ],
+        children: [
+          "Lower UTI, ages 3 months to 11 months: 12.5 mg/kg or 125 mg twice daily for 3 days.",
+          "Ages 1 year to 4 years: 12.5 mg/kg twice daily or 125 mg three times daily for 3 days.",
+          "Ages 5 years to 11 years: 12.5 mg/kg twice daily or 250 mg three times daily for 3 days.",
+          "Ages 12 years to 15 years: 500 mg twice daily for 3 days. A clinician must confirm the child's age, weight, exact product strength and prescribed dose. Suspected UTI in a child under 3 months needs urgent paediatric assessment.",
+        ],
+      },
+      sections: [
+        ["Drug class", "First-generation cephalosporin; beta-lactam antibiotic."],
+        ["Mechanism of action", "Cefalexin binds bacterial penicillin-binding proteins and inhibits cell-wall synthesis, leading to bacterial cell death in susceptible organisms."],
+        ["Indications", "This guide covers cefalexin as an alternative option for selected lower urinary tract infection (UTI) when clinical assessment and current guidance support its use. Choice depends on likely or cultured susceptibility, previous antibiotics, age, pregnancy, kidney function, allergy history and local resistance patterns. Cefalexin is not suitable for suspected kidney infection without further clinical assessment."],
+        ["Formulations", "Capsules or tablets commonly contain 250 mg or 500 mg. Oral suspension is available in strengths such as 125 mg/5 mL and 250 mg/5 mL. Check the prescribed product and exact concentration before measuring a liquid dose."],
+        ["Counselling and storage", "Take doses at evenly spaced times and complete the prescribed course. It may be taken with or without food. Shake suspension as directed and measure with an oral syringe. Follow the exact product label for storage and the in-use discard date; instructions vary between products."],
+        ["Important cautions and side effects", "Do not use with a previous serious allergy to cefalexin or cephalosporins; check carefully for a history of serious penicillin allergy because cross-sensitivity may occur. Kidney impairment may require a prescriber to adjust the dose. Diarrhoea, nausea, vomiting, abdominal discomfort and rash can occur. Seek urgent help for facial or throat swelling, breathing difficulty, collapse, severe blistering rash or a widespread rash with fever. Seek prompt medical advice for severe or persistent diarrhoea, jaundice, unusual bruising or marked weakness."],
+        ["Safety-netting", "For lower UTI, seek medical advice if symptoms worsen or do not start improving within 48 hours of starting treatment. Fever, chills, flank or back pain, vomiting, or becoming systemically unwell may indicate kidney infection and needs urgent same-day assessment. New confusion or rapid deterioration needs urgent help."],
+        ["Further resources", "NICE NG109: Urinary tract infection (lower), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng109/chapter/recommendations"],
+        ["BNF", "BNF: Cefalexin.", "https://bnf.nice.org.uk/drugs/cefalexin/"],
+        ["BNFC", "BNFC: Cefalexin.", "https://bnfc.nice.org.uk/drugs/cefalexin/"],
+        ["eMC medicine leaflet", "eMC: Cefalexin Capsules 250 mg and 500 mg patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.555.pdf"],
+      ],
+    },
   ];
 
   window.healthEntries = [
