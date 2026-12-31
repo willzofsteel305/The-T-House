@@ -259,6 +259,8 @@
     audienceTitle.textContent = entry.title;
     audienceNote.textContent = entry.type === "medicine"
       ? "Choose an audience to open this medicine guide at its adult or child dose information. Use the linked BNF or BNFC guidance and exact product information."
+      : entry.type === "antibiotics"
+        ? "Choose an audience to open this antibiotic guide at the relevant dose and duration heading. These educational examples are not prescribing instructions; check current local guidance and the exact prescription."
       : entry.type === "condition"
         ? "Choose an age group to open the full guide. Treatment pathways may vary by age; the child guide includes a reminder to use age-appropriate clinical guidance."
         : "Choose the age group to open the full condition guide. Child doses depend on age, weight and product; never use an adult dose for a child.";
@@ -269,7 +271,7 @@
 
   function openGuideForAudience(audience) {
     const entry = entries[Number(audienceDialog.dataset.entryIndex)];
-    if (!entry || !["condition", "otc-condition", "medicine"].includes(entry.type)) return;
+    if (!entry || !["condition", "otc-condition", "medicine", "antibiotics"].includes(entry.type)) return;
     const article = entryId(entry);
     window.location.href = `health-entry.html?article=${encodeURIComponent(article)}&audience=${audience}`;
   }
@@ -287,7 +289,7 @@
     article.dataset.entryIndex = entryIndex;
     article.id = entryId(entry);
 
-    if (["condition", "otc-condition"].includes(entry.type) || (entry.type === "medicine" && entry.audienceDoses)) {
+    if (["condition", "otc-condition"].includes(entry.type) || (["medicine", "antibiotics"].includes(entry.type) && entry.audienceDoses)) {
       const chooseButton = document.createElement("button");
       chooseButton.type = "button";
       chooseButton.className = "health-condition-select";

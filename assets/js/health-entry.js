@@ -157,7 +157,7 @@
     parent.append(list);
   };
 
-  const createAudienceDoseSelector = (doseOptions, title, hideDosePanels = false) => {
+  const createAudienceDoseSelector = (doseOptions, title, hideDosePanels = false, articleEntry = null) => {
     if (!doseOptions) return null;
     const selector = document.createElement("section");
     selector.className = "antibiotic-audience-doses";
@@ -168,9 +168,9 @@
     const panels = {};
 
     ["adults", "children"].forEach((audience, index) => {
-      const label = !hideDosePanels
-        ? audience === "adults" ? "Adults" : "Children"
-        : audience === "adults" ? "For Adults" : "For Children";
+      const label = hideDosePanels || articleEntry?.type === "antibiotics"
+        ? audience === "adults" ? "For Adults" : "For Children"
+        : audience === "adults" ? "Adults" : "Children";
       const button = document.createElement("button");
       button.type = "button";
       button.className = "btn-primary antibiotic-audience-button";
@@ -180,9 +180,15 @@
       if (!hideDosePanels) {
         const panel = document.createElement("div");
         panel.className = "antibiotic-audience-panel";
+        panel.id = `antibiotic-dose-${audience}`;
         panel.hidden = index !== 0;
-        addText("h2", `${label} dosage and duration`, panel);
-        createBulletList(doseOptions[audience], panel);
+        const heading = addText("h2", `${label}: doses and duration`, panel);
+        heading.id = `antibiotic-dose-heading-${audience}`;
+        button.setAttribute("aria-controls", panel.id);
+        panel.setAttribute("aria-labelledby", heading.id);
+        const doseList = document.createElement("ul");
+        doseOptions[audience].forEach((dose) => addText("li", dose, doseList));
+        panel.append(doseList);
         panels[audience] = panel;
         selector.append(panel);
       }
@@ -192,6 +198,9 @@
           if (panels[panelAudience]) panels[panelAudience].hidden = !selected;
           controls.querySelector(`[data-audience="${panelAudience}"]`)?.setAttribute("aria-pressed", String(selected));
         });
+        if (articleEntry?.type === "antibiotics" && panels[audience]) {
+          panels[audience].querySelector("h2").scrollIntoView({ behavior: "smooth", block: "start" });
+        }
         selector.dispatchEvent(new CustomEvent("audiencechange", { bubbles: true, detail: { audience } }));
       });
       controls.append(button);
@@ -266,7 +275,7 @@
 
   const article = document.createElement("article");
   article.className = "health-entry-sections health-entry-sections--interactive";
-  const audienceDoseSelector = createAudienceDoseSelector(entry.audienceDoses, entry.title, entry.type === "medicine");
+  const audienceDoseSelector = createAudienceDoseSelector(entry.audienceDoses, entry.title, entry.type === "medicine", entry);
   if (audienceDoseSelector) article.append(audienceDoseSelector);
   const sections = entry.type === "antibiotics"
     ? entry.sections
@@ -412,5 +421,8 @@
   if (entry.type === "medicine" && audienceDoseSelector) {
     const selectedAudience = ["adults", "children"].includes(audience) ? audience : "adults";
     requestAnimationFrame(() => audienceDoseSelector.querySelector(`[data-audience="${selectedAudience}"]`)?.click());
+  }
+  if (entry.type === "antibiotics" && audienceDoseSelector && ["adults", "children"].includes(audience)) {
+    requestAnimationFrame(() => audienceDoseSelector.querySelector(`[data-audience="${audience}"]`)?.click());
   }
 })();
