@@ -485,6 +485,43 @@
       ["Metformin — low/uncertain", "A small single-dose study found increased metformin exposure, but the clinical significance is unclear. A pharmacist or prescriber should review if the person has kidney impairment or develops symptoms; do not stop or adjust metformin without advice."],
       ["Nephrotoxic medicines (for example amphotericin B, mefenamic acid or tenofovir disoproxil) — moderate", "May increase kidney adverse-effect risk. The prescriber should review alternatives and kidney-function monitoring, particularly for people with existing renal impairment."],
     ],
+    "Chloramphenicol 1% eye ointment": [
+      ["Bone-marrow-suppressing medicines — low/theoretical with short ocular use", "Systemic exposure from short-course eye ointment is low, but prolonged or repeated use with medicines that suppress bone marrow warrants pharmacist/prescriber review. Do not stop prescribed treatment without advice."],
+    ],
+    "Day Nurse tablets": [
+      ["Other paracetamol-containing medicines — high overdose risk", "Taking additional paracetamol can cause severe liver injury. Count all sources and do not combine with Night Nurse or other cold/flu products containing paracetamol."],
+      ["MAOIs used within the last 14 days, beta-blockers or other sympathomimetic decongestants — high", "Pseudoephedrine may cause a dangerous rise in blood pressure or cardiovascular effects. Do not combine; ask a pharmacist/prescriber to choose another option."],
+      ["Tricyclic antidepressants or medicines for blood pressure — moderate", "Pseudoephedrine may increase blood pressure or reduce the effect of some antihypertensives. Check with a pharmacist before use, particularly with heart or circulation problems."],
+    ],
+    "Night Nurse capsules": [
+      ["Other paracetamol-containing medicines — high overdose risk", "Night Nurse already contains paracetamol. Do not combine with Day Nurse or other paracetamol products; overdose needs immediate medical advice even if the person feels well."],
+      ["Alcohol, opioids, benzodiazepines or other sedatives — high", "Promethazine can add to sedation and impairment. Avoid combination and do not drive; seek urgent help for severe drowsiness or slow/shallow breathing."],
+      ["MAOIs used within the last 14 days — contraindicated/high", "May cause serious adverse effects with dextromethorphan or promethazine. Do not use; ask a pharmacist/prescriber for an alternative."],
+      ["SSRIs and other serotonergic medicines — moderate to high", "Dextromethorphan may contribute to serotonin toxicity. Ask a pharmacist before use; urgent help is needed for agitation, sweating, tremor, fever or muscle jerks."],
+    ],
+    "Night Nurse liquid": [
+      ["Other paracetamol-containing medicines — high overdose risk", "A 20 mL dose contains 1,000 mg paracetamol. Do not combine with Day Nurse or other paracetamol products; overdose needs immediate medical advice even if the person feels well."],
+      ["Alcohol, opioids, benzodiazepines or other sedatives — high", "Promethazine can add to sedation and impairment. Avoid combination and do not drive; seek urgent help for severe drowsiness or slow/shallow breathing."],
+      ["MAOIs used within the last 14 days — contraindicated/high", "May cause serious adverse effects with dextromethorphan or promethazine. Do not use; ask a pharmacist/prescriber for an alternative."],
+      ["SSRIs and other serotonergic medicines — moderate to high", "Dextromethorphan may contribute to serotonin toxicity. Ask a pharmacist before use; urgent help is needed for agitation, sweating, tremor, fever or muscle jerks."],
+    ],
+    "Non-Drowsy Sinutab tablets": [
+      ["Other paracetamol-containing medicines — high overdose risk", "Taking additional paracetamol can cause severe liver injury. Count all sources and do not combine with other cold/flu products containing paracetamol."],
+      ["MAOIs used within the last 14 days, beta-blockers or other sympathomimetic decongestants — high", "Pseudoephedrine may cause a dangerous rise in blood pressure or cardiovascular effects. Do not combine; ask a pharmacist/prescriber to choose another option."],
+      ["Tricyclic antidepressants or medicines for blood pressure — moderate", "Pseudoephedrine may increase blood pressure or reduce the effect of some antihypertensives. Check with a pharmacist before use, particularly with heart or circulation problems."],
+    ],
+    "Anthisan Bite and Sting Cream": [
+      ["Other antihistamines, including topical antihistamines — low with limited-area use", "Avoid applying another antihistamine product to the same area or combining with sedating antihistamines without pharmacist advice; additional drowsiness or local skin reactions may occur."],
+    ],
+    "Anusol Cream": [
+      ["No clinically important systemic interactions expected with correct local use — low", "Use only as directed on the label. Ask a pharmacist before applying with other rectal treatments; no prescribed medicine should be stopped or adjusted for Anusol without professional advice."],
+    ],
+    "Anusol Ointment": [
+      ["No clinically important systemic interactions expected with correct local use — low", "Use only as directed on the label. Ask a pharmacist before applying with other rectal treatments; no prescribed medicine should be stopped or adjusted for Anusol without professional advice."],
+    ],
+    "Anusol Suppositories": [
+      ["No clinically important systemic interactions expected with correct local use — low", "Use only as directed on the label. Ask a pharmacist before combining with other rectal treatments; no prescribed medicine should be stopped or adjusted for Anusol without professional advice."],
+    ],
   };
 
   const medicineEntries = window.healthEntries.filter((entry) =>
