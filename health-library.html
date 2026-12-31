@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <title>Health library — The T house Pharmacy Education</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Study OTC conditions with symptoms, differential diagnoses, red flags, patient questions, treatment, counselling and safety-net advice." />
+    <meta name="description" content="Explore medicines, health conditions, Pharmacy First, self-care, pharmacy fundamentals and a health and medicines glossary." />
     <link rel="icon" type="image/jpeg" href="assets/images/IMG_20261218_100540_690.jpg" />
     <link rel="stylesheet" href="assets/css/themes.css" />
     <link rel="stylesheet" href="assets/css/main.css" />
@@ -49,22 +49,23 @@
             <header class="section-header reveal">
               <div>
                 <div class="section-kicker">Pharmacy education</div>
-                <h1 class="section-title">Health &amp; OTC library.</h1>
+                <h1 class="section-title">Health &amp; medicines library.</h1>
               </div>
               <p class="section-subtitle">
-                Review OTC presentations, differential diagnoses, red flags,
-                patient and lifestyle questions, treatment, counselling and
-                safety-net advice. Verify clinical details against current guidance.
+                Explore health and medicines through accessible explanations, with
+                deeper learning for pharmacy students. This is an educational
+                resource, not a pharmacy dispensing service or a substitute for
+                professional healthcare advice.
               </p>
             </header>
 
-            <nav class="tool-jump" aria-label="Health library sections">
-              <a href="#antibiotics">Antibiotics</a>
-              <a href="#otc-conditions">OTC conditions</a>
-              <a href="#otc-medicines">OTC medicines</a>
-              <a href="#pharmacy-first">Pharmacy First</a>
-              <a href="#conditions">POM conditions</a>
-              <a href="#medicines">Prescription Only Medicines (POM)</a>
+            <nav class="health-library-category-grid" aria-label="Health library categories">
+              <a class="health-library-category-card" href="#medicines-a-z"><strong>Medicines A–Z</strong><span>Prescription, over-the-counter and antibiotic learning guides.</span></a>
+              <a class="health-library-category-card" href="#health-conditions"><strong>Health Conditions A–Z</strong><span>Everyday and long-term conditions, symptoms and safety advice.</span></a>
+              <a class="health-library-category-card" href="#pharmacy-first"><strong>Pharmacy First</strong><span>Learn about NHS Pharmacy First pathways and consultations.</span></a>
+              <a class="health-library-category-card" href="#self-care"><strong>Self-care and Everyday Health</strong><span>Practical information about health and wellbeing.</span></a>
+              <a class="health-library-category-card" href="#understanding-pharmacy"><strong>Understanding Pharmacy</strong><span>Foundational topics about medicines and pharmacy practice.</span></a>
+              <a class="health-library-category-card" href="#glossary"><strong>Health and Medicines Glossary</strong><span>Explore key health and pharmaceutical terms.</span></a>
             </nav>
 
             <section class="health-search-panel" aria-label="Search health information">
@@ -74,20 +75,20 @@
                 <button class="btn-primary health-clear" id="clear-search" type="button">Clear</button>
               </div>
               <div class="health-search-options">
-                <p id="search-help">Search conditions, symptoms, medicine uses, dose notes and counselling.</p>
+                <p id="search-help">Search medicines, brands, conditions, symptoms, therapeutic categories and learning topics.</p>
                 <label class="health-filter-label" for="health-filter">Show</label>
-                <select id="health-filter">
+                <select id="health-filter" aria-label="Filter by library category">
                   <option value="all">Everything</option>
-                  <option value="antibiotics">Antibiotics</option>
-                  <option value="otc-condition">OTC conditions</option>
-                  <option value="otc-medicine">OTC medicines</option>
+                  <option value="medicines-a-z">Medicines A–Z</option>
+                  <option value="health-conditions">Health Conditions A–Z</option>
                   <option value="pharmacy-first">Pharmacy First</option>
-                  <option value="condition">POM conditions</option>
-                  <option value="medicine">Prescription Only Medicines (POM)</option>
-                  <option value="wellness">Wellness</option>
+                  <option value="self-care">Self-care and Everyday Health</option>
+                  <option value="understanding-pharmacy">Understanding Pharmacy</option>
+                  <option value="glossary">Health and Medicines Glossary</option>
                 </select>
               </div>
               <p class="health-result-count" id="health-result-count" aria-live="polite"></p>
+              <p class="health-empty-results" id="health-empty-results" role="status" hidden>No matching guides found. Try another search term or clear the filters.</p>
             </section>
 
             <noscript><p class="status-message status-message--error">Turn on JavaScript to search and browse the health library.</p></noscript>
@@ -120,66 +121,149 @@
               </div>
             </dialog>
 
-            <section class="health-group" id="antibiotics">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Antimicrobial learning</div><h2 class="section-title">Common primary-care antibiotics</h2></div>
-                <p class="section-subtitle">Indication-specific adult and child regimens, formulations, durations, adverse effects, counselling and safety-netting.</p>
+            <section class="library-category" id="medicines-a-z" data-library-category="medicines-a-z">
+              <header class="library-category-heading">
+                <div class="section-kicker">Category 1</div>
+                <h2 class="section-title">Medicines A–Z</h2>
+                <p>Understand medicines, how they work and how to use them safely.</p>
               </header>
-              <div class="health-disclaimer">
-                Antibiotics require a clinical diagnosis and an authorised prescription or supply pathway. These NICE-based examples are for education, not self-treatment. Check current local antimicrobial guidance, allergy history, age and weight, pregnancy, renal function, interactions, culture results and the exact product formulation before prescribing or supplying. Never share antibiotics or use leftovers; do not calculate a child's dose from an adult dose.
+              <nav class="medicine-browse-tools" aria-label="Browse medicines">
+                <div>
+                  <h3>Browse by first letter</h3>
+                  <div class="medicine-alphabet" id="medicine-alphabet" role="group" aria-label="Filter medicines by first letter"></div>
+                </div>
+                <div>
+                  <label for="medicine-category-filter">Browse prescription medicines by therapeutic category</label>
+                  <select id="medicine-category-filter">
+                    <option value="all">All therapeutic categories</option>
+                    <option value="cardiovascular">Cardiovascular</option>
+                    <option value="diabetes-endocrine">Diabetes and Endocrine</option>
+                    <option value="mental-neurology">Mental Health and Neurology</option>
+                    <option value="respiratory">Respiratory</option>
+                    <option value="gastrointestinal">Gastrointestinal</option>
+                    <option value="musculoskeletal">Musculoskeletal</option>
+                    <option value="liver">Liver</option>
+                    <option value="kidney">Kidney</option>
+                    <option value="dermatology">Dermatology</option>
+                  </select>
+                </div>
+              </nav>
+
+              <section class="health-group" id="antibiotics">
+                <header class="health-group-heading">
+                  <div><div class="section-kicker">Antimicrobial learning</div><h3 class="section-title">Antibiotics</h3></div>
+                  <p class="section-subtitle">Indication-specific adult and child regimens, formulations, durations, adverse effects, counselling and safety-netting.</p>
+                </header>
+                <div class="health-disclaimer">
+                  Antibiotics require a clinical diagnosis and an authorised prescription or supply pathway. These NICE-based examples are for education, not self-treatment. Check current local antimicrobial guidance, allergy history, age and weight, pregnancy, renal function, interactions, culture results and the exact product formulation before prescribing or supplying. Never share antibiotics or use leftovers; do not calculate a child's dose from an adult dose.
+                </div>
+                <div class="health-card-grid" id="antibiotics-results"></div>
+              </section>
+
+              <section class="health-group" id="otc-medicines">
+                <header class="health-group-heading">
+                  <div><div class="section-kicker">Self-care reference</div><h3 class="section-title">Over-the-counter medicines</h3></div>
+                  <p class="section-subtitle">Indications, age-specific dose examples, duration limits, contraindications and counselling.</p>
+                </header>
+                <div class="health-card-grid" id="otc-medicine-results"></div>
+              </section>
+
+              <section class="health-group" id="medicines">
+                <header class="health-group-heading">
+                  <div><div class="section-kicker">Prescription-only medicine guides</div><h3 class="section-title">Prescription Only Medicines (POM)</h3></div>
+                  <p class="section-subtitle">Browse by therapeutic category. Indications, dose examples and counselling are educational; check current BNF/BNFC and the exact product information.</p>
+                </header>
+                <div class="health-card-grid" id="medicine-results"></div>
+              </section>
+            </section>
+
+            <section class="library-category" id="health-conditions" data-library-category="health-conditions">
+              <header class="library-category-heading">
+                <div class="section-kicker">Category 2</div>
+                <h2 class="section-title">Health Conditions A–Z</h2>
+                <p>Understand common health conditions, symptoms, causes and treatment approaches. Prescription-only conditions require professional assessment; do not self-diagnose or self-treat.</p>
+              </header>
+              <div class="condition-browse-tools">
+                <label for="condition-category-filter">Filter condition guides</label>
+                <select id="condition-category-filter">
+                  <option value="all">All health conditions</option>
+                  <option value="everyday">Everyday and minor health conditions</option>
+                  <option value="long-term">Long-term health conditions</option>
+                  <option value="infectious">Infectious diseases</option>
+                  <option value="mental-health">Mental health</option>
+                  <option value="skin">Skin conditions</option>
+                  <option value="respiratory">Respiratory conditions</option>
+                  <option value="cardiovascular">Cardiovascular conditions</option>
+                </select>
               </div>
-              <div class="health-card-grid" id="antibiotics-results"></div>
+
+              <section class="health-group" id="otc-conditions">
+                <header class="health-group-heading">
+                  <div><div class="section-kicker">Everyday and minor health conditions</div><h3 class="section-title">Self-care condition guides</h3></div>
+                  <p class="section-subtitle">Choose a condition, then select adult or child guidance to open its full guide.</p>
+                </header>
+                <div class="health-card-grid" id="otc-condition-results"></div>
+              </section>
+
+              <section class="health-group" id="conditions">
+                <header class="health-group-heading">
+                  <div><div class="section-kicker">Long-term and other conditions</div><h3 class="section-title">Condition learning guides</h3></div>
+                  <p class="section-subtitle">Educational introductions and guidance on when to seek professional help. These are not self-diagnosis or self-treatment instructions.</p>
+                </header>
+                <div class="health-card-grid" id="condition-results"></div>
+              </section>
             </section>
 
-            <section class="health-group" id="otc-conditions">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Self-care reference</div><h2 class="section-title">Common OTC conditions</h2></div>
-                <p class="section-subtitle">Choose a condition, then select adult or child guidance to open its full guide.</p>
+            <section class="library-category" id="pharmacy-first" data-library-category="pharmacy-first">
+              <header class="library-category-heading">
+                <div class="section-kicker">Category 3</div>
+                <h2 class="section-title">Pharmacy First</h2>
+                <p>Learn about NHS Pharmacy First service conditions, consultations, treatment approaches and referral requirements.</p>
               </header>
-              <div class="health-card-grid" id="otc-condition-results"></div>
+              <section class="health-group" id="pharmacy-first-guides">
+                <header class="health-group-heading">
+                  <div><div class="section-kicker">NHS commissioned service</div><h3 class="section-title">Pharmacy First guides</h3></div>
+                  <p class="section-subtitle">Pathway examples are educational. Actual supply depends on current NHS pathways, eligibility and authorised clinical protocols.</p>
+                </header>
+                <div class="health-disclaimer">
+                  These are educational summaries of the NHS England service, not prescribing instructions. Actual supply is limited to the current signed Pharmacy First pathway and PGD, with eligibility, contraindications, interaction checks and child weight-based dosing confirmed at consultation. Pregnancy-specific regimens below apply only where stated; otherwise refer to a prescriber.
+                </div>
+                <div class="health-card-grid" id="pharmacy-first-results"></div>
+              </section>
             </section>
 
-            <section class="health-group" id="otc-medicines">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Self-care reference</div><h2 class="section-title">Common OTC medicines</h2></div>
-                <p class="section-subtitle">Click a guide for indications, age-specific dose examples, duration limits, contraindications and counselling.</p>
+            <section class="library-category" id="self-care" data-library-category="self-care">
+              <header class="library-category-heading">
+                <div class="section-kicker">Category 4</div>
+                <h2 class="section-title">Self-care and Everyday Health</h2>
+                <p>Explore practical information about maintaining health and wellbeing.</p>
               </header>
-              <div class="health-card-grid" id="otc-medicine-results"></div>
+              <section class="health-group" id="wellness">
+                <header class="health-group-heading">
+                  <div><div class="section-kicker">Small steps, everyday</div><h3 class="section-title">Wellness topics</h3></div>
+                  <p class="section-subtitle">Practical starting points for habits that support wellbeing.</p>
+                </header>
+                <div class="health-card-grid" id="wellness-results"></div>
+              </section>
             </section>
 
-            <section class="health-group" id="pharmacy-first">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">NHS commissioned service</div><h2 class="section-title">Pharmacy First</h2></div>
-                <p class="section-subtitle">Age eligibility, consultation checks, stepwise treatment regimens, pregnancy choices, counselling and referral triggers for the seven clinical pathways.</p>
+            <section class="library-category" id="understanding-pharmacy" data-library-category="understanding-pharmacy">
+              <header class="library-category-heading">
+                <div class="section-kicker">Category 5</div>
+                <h2 class="section-title">Understanding Pharmacy</h2>
+                <p>Build a foundation in medicines and pharmacy practice. These clearly labelled topic placeholders are not completed guides.</p>
               </header>
-              <div class="health-disclaimer">
-                These are educational summaries of the NHS England service, not prescribing instructions. Actual supply is limited to the current signed Pharmacy First pathway and PGD, with eligibility, contraindications, interaction checks and child weight-based dosing confirmed at consultation. Pregnancy-specific regimens below apply only where stated; otherwise refer to a prescriber.
-              </div>
-              <div class="health-card-grid" id="pharmacy-first-results"></div>
+              <div class="health-card-grid" id="pharmacy-topic-results"></div>
             </section>
 
-            <section class="health-group" id="conditions">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Prescription-only condition guides</div><h2 class="section-title">POM Conditions</h2></div>
-                <p class="section-subtitle">Straightforward introductions and guidance on when to get help.</p>
+            <section class="library-category" id="glossary" data-library-category="glossary">
+              <header class="library-category-heading">
+                <div class="section-kicker">Category 6</div>
+                <h2 class="section-title">Health and Medicines Glossary</h2>
+                <p>Explore plain-English explanations of health and pharmaceutical terminology, with optional deeper learning.</p>
               </header>
-              <div class="health-card-grid" id="condition-results"></div>
-            </section>
-
-            <section class="health-group" id="medicines">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Prescription-only medicine guides</div><h2 class="section-title">Prescription Only Medicines (POM)</h2></div>
-                <p class="section-subtitle">Browse by therapeutic category. Indications, dose examples and counselling are educational; check current BNF/BNFC and the exact product information.</p>
-              </header>
-              <div class="health-card-grid" id="medicine-results"></div>
-            </section>
-
-            <section class="health-group" id="wellness">
-              <header class="health-group-heading">
-                <div><div class="section-kicker">Small steps, everyday</div><h2 class="section-title">Wellness topics</h2></div>
-                <p class="section-subtitle">Practical starting points for habits that support wellbeing.</p>
-              </header>
-              <div class="health-card-grid" id="wellness-results"></div>
+              <nav class="medicine-alphabet glossary-alphabet" id="glossary-alphabet" role="group" aria-label="Browse glossary terms by first letter"></nav>
+              <div class="health-card-grid glossary-grid" id="glossary-results"></div>
             </section>
           </div>
         </section>

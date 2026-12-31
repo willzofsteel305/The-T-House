@@ -39,6 +39,111 @@
     parent.append(list);
   };
 
+  const medicineTypes = new Set(["medicine", "otc-medicine", "antibiotics"]);
+  const medicinePartNames = [
+    "Get to Know the Medicine",
+    "Taking the Medicine Safely",
+    "Understanding Treatment",
+    "Continue Learning",
+  ];
+  const conditionPartNames = [
+    "Understanding the Condition",
+    "Treatment and Management",
+    "When to Seek Medical Help",
+    "References and Further Reading",
+  ];
+  const pharmacyFirstPartNames = [
+    "Understanding the Condition",
+    "Eligibility and Consultation",
+    "Treatment, Safety and Referral",
+    "Official Guidance and References",
+  ];
+  const wellnessPartNames = [
+    "Understanding the Topic",
+    "Why It Matters and Practical Steps",
+    "When to Seek Professional Support",
+    "Further Reading",
+  ];
+
+  const articlePartIndex = (articleEntry, heading) => {
+    const text = heading.toLocaleLowerCase();
+    if (medicineTypes.has(articleEntry.type)) {
+      if (/bnf|bnfc|emc|reference|resource/.test(text)) return 3;
+      if (/monitor|pregnan|breastfeed|kidney|renal|liver|hepatic|older adult|patient-specific/.test(text)) return 2;
+      if (/how and when|dose|duration|side effect|contraindication|caution|interaction|counselling|safety-net|safety net/.test(text)) return 1;
+      return 0;
+    }
+    if (articleEntry.type === "pharmacy-first") {
+      if (/reference|resource/.test(text)) return 3;
+      if (/treatment|counsel|safety|refer|follow-up|follow up|self-care|self care|pregnan/.test(text)) return 2;
+      if (/eligib|consult/.test(text)) return 1;
+      return 0;
+    }
+    if (["condition", "otc-condition"].includes(articleEntry.type)) {
+      if (/reference|nice|bnf|resource/.test(text)) return 3;
+      if (/red flag|refer|safety net|seek help/.test(text)) return 2;
+      if (/treatment|management|counsel|self-management|self management|medication pathway|initial treatment|step up|mART|monitoring and follow-up|safety netting/.test(text)) return 1;
+      return 0;
+    }
+    if (articleEntry.type === "wellness") {
+      if (/reference|resource|further reading/.test(text)) return 3;
+      if (/support|seek help/.test(text)) return 2;
+      if (/step|practical|factor|misconception/.test(text)) return 1;
+      return 0;
+    }
+    return 0;
+  };
+
+  const medicineSectionHeading = (heading) => ({
+    "What is it for?": "What Is It Used For?",
+    "Mechanism of action": "How Does It Work?",
+    "How and when to take it": "How Should It Be Taken?",
+    "Common side effects": "What Side Effects Might Occur?",
+    "Important adverse effects": "When Should You Seek Medical Help?",
+    "Contraindications": "Who Should Avoid or Use This Medicine With Caution?",
+    "Clinically significant interactions": "Can It Interact With Other Medicines?",
+  }[heading] || heading);
+
+  const sectionIsSafetyCritical = (articleEntry, heading) => {
+    const text = heading.toLocaleLowerCase();
+    if (medicineTypes.has(articleEntry.type)) {
+      return /important adverse effect|contraindication|important caution|red flag|safety-net|safety net/.test(text);
+    }
+    return /red flag|refer|safety net|seek help|when to get support/.test(text);
+  };
+
+  const createMechanismContent = (description, parent) => {
+    const text = String(description || "").trim();
+    const sentenceMatch = text.match(/^.+?[.!?](?=\s|$)/);
+    const introduction = sentenceMatch?.[0] || text;
+    addText("p", introduction, parent);
+    const advanced = text.slice(introduction.length).trim();
+    if (advanced) {
+      const details = document.createElement("details");
+      details.className = "health-science-details";
+      addText("summary", "Explore the Science", details);
+      createBulletList(advanced, details);
+      parent.append(details);
+    }
+  };
+
+  const academyLearning = {
+    "medicine-salbutamol": ["medicines", "Reliever and preventer inhaler learning"],
+    "medicine-beclometasone": ["clinical-cases", "Preventer inhaler practice case"],
+    "medicine-ramipril": ["medicines", "Medicine safety and ramipril learning"],
+    "medicine-metformin": ["body-systems", "Endocrine system learning"],
+    "condition-type-2-diabetes": ["body-systems", "Endocrine system learning"],
+    "condition-hay-fever": ["clinical-cases", "Seasonal symptoms practice case"],
+  };
+  const relatedGuideTitles = {
+    "medicine-amlodipine": ["High blood pressure (hypertension)", "Ramipril", "Bisoprolol"],
+    "medicine-salbutamol": ["Asthma", "Beclometasone", "Montelukast"],
+    "medicine-metformin": ["Type 2 diabetes", "Gliclazide", "Empagliflozin"],
+    "condition-asthma": ["Salbutamol", "Beclometasone", "Montelukast"],
+    "condition-type-2-diabetes": ["Metformin", "Gliclazide", "Empagliflozin"],
+    "condition-hay-fever": ["Cetirizine", "Loratadine"],
+  };
+
   const appendReference = (url, parent, label) => {
     const list = document.createElement("ul");
     const item = document.createElement("li");
@@ -169,15 +274,36 @@
       .sort((a, b) => a.section[0].localeCompare(b.section[0], "en", { sensitivity: "base" }) || a.index - b.index)
       .map(({ section }) => section)
     : entry.sections;
+  const articleParts = new Map();
+  const partHeadings = medicineTypes.has(entry.type)
+    ? medicinePartNames
+    : entry.type === "pharmacy-first"
+      ? pharmacyFirstPartNames
+      : entry.type === "wellness"
+        ? wellnessPartNames
+        : conditionPartNames;
+  const orderedSections = sections.map((section, index) => ({ section, index }))
+    .sort((a, b) => articlePartIndex(entry, a.section[0]) - articlePartIndex(entry, b.section[0]) || a.index - b.index);
   let indicationDoseSection = null;
   let bnfReferenceSection = null;
-  sections.forEach(([heading, description, url]) => {
+  orderedSections.forEach(({ section: [heading, description, url] }) => {
+    const partIndex = articlePartIndex(entry, heading);
+    if (!articleParts.has(partIndex)) {
+      const part = document.createElement("section");
+      part.className = "health-entry-part";
+      addText("h2", partHeadings[partIndex] || "Further Information", part);
+      articleParts.set(partIndex, part);
+      article.append(part);
+    }
     const section = document.createElement("details");
     section.className = "health-entry-section";
     const toggle = document.createElement("summary");
     toggle.className = "health-entry-section-toggle";
-    addText("span", heading, toggle);
+    const displayHeading = medicineTypes.has(entry.type) ? medicineSectionHeading(heading) : heading;
+    addText("span", displayHeading, toggle);
     section.append(toggle);
+    section.open = sectionIsSafetyCritical(entry, heading)
+      || articleParts.get(partIndex).querySelectorAll(".health-entry-section").length === 0;
 
     const content = document.createElement("div");
     content.className = "health-entry-section-content";
@@ -192,13 +318,15 @@
         createBulletList(description, content);
       }
       if (url) appendReference(url, content, "NICE guidance");
+    } else if (medicineTypes.has(entry.type) && /mechanism of action/i.test(heading) && !url) {
+      createMechanismContent(description, content);
     } else if (url) {
       appendReference(url, content, description);
     } else {
       createBulletList(description, content);
     }
     section.append(content);
-    article.append(section);
+    articleParts.get(partIndex).append(section);
     if (entry.type === "medicine" && heading === "Indications and usual adult doses" && entry.audienceDoses) {
       const bnfUrl = entry.sections.find(([sectionHeading]) => sectionHeading === "BNF")?.[2];
       indicationDoseSection = {
@@ -250,6 +378,37 @@
     });
   }
   container.append(article);
+  if (relatedGuideTitles[articleId]) {
+    const related = document.createElement("section");
+    related.className = "health-related-guides";
+    addText("h2", "Related guides", related);
+    const relatedList = document.createElement("ul");
+    relatedGuideTitles[articleId].forEach((title) => {
+      const relatedEntry = window.healthEntries.find((item) => item.title.toLocaleLowerCase() === title.toLocaleLowerCase());
+      if (!relatedEntry) return;
+      const slug = relatedEntry.title.toLocaleLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = `health-entry.html?article=${encodeURIComponent(`${relatedEntry.type}-${slug}`)}`;
+      link.textContent = relatedEntry.title;
+      item.append(link);
+      relatedList.append(item);
+    });
+    if (relatedList.childElementCount) related.append(relatedList);
+    if (related.childElementCount > 1) container.append(related);
+  }
+  if (academyLearning[articleId]) {
+    const [section, label] = academyLearning[articleId];
+    const academy = document.createElement("section");
+    academy.className = "health-academy-learning";
+    addText("h2", "Continue Learning in the Pharmacy Academy", academy);
+    addText("p", "Try the related learning notes or practice case in the Academy.", academy);
+    const link = document.createElement("a");
+    link.href = `academy.html#${section}`;
+    link.textContent = label;
+    academy.append(link);
+    container.append(academy);
+  }
   if (entry.type === "medicine" && audienceDoseSelector) {
     const selectedAudience = ["adults", "children"].includes(audience) ? audience : "adults";
     requestAnimationFrame(() => audienceDoseSelector.querySelector(`[data-audience="${selectedAudience}"]`)?.click());

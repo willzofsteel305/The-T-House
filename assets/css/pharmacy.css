@@ -464,6 +464,145 @@ select option {
   padding-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
+.health-library-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 0.85rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.health-library-category-card {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  min-height: 120px;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgba(194, 196, 203, 0.18);
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, #211827, #17111c);
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.health-library-category-card:hover {
+  border-color: rgba(255, 132, 61, 0.5);
+}
+
+.health-library-category-card:focus-visible,
+.medicine-letter-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.health-library-category-card strong {
+  color: #e6c6f5;
+  font-size: 0.95rem;
+}
+
+.health-library-category-card span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.library-category {
+  margin-top: 4rem;
+  scroll-margin-top: 2rem;
+}
+
+.library-category-heading {
+  max-width: 860px;
+  margin-bottom: 1.5rem;
+}
+
+.library-category-heading .section-title {
+  margin: 0.35rem 0 0.55rem;
+}
+
+.library-category-heading > p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.medicine-browse-tools {
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+  padding: 1.2rem;
+  border: 1px solid rgba(194, 196, 203, 0.14);
+  border-radius: var(--radius-md);
+  background: rgba(194, 196, 203, 0.035);
+}
+
+.medicine-browse-tools > div {
+  min-width: 0;
+}
+
+.medicine-browse-tools h3,
+.medicine-browse-tools label {
+  display: block;
+  margin: 0 0 0.7rem;
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.medicine-browse-tools select {
+  width: min(100%, 360px);
+  min-height: 42px;
+  padding: 0.5rem 0.75rem;
+}
+
+.condition-browse-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+.condition-browse-tools label {
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.condition-browse-tools select {
+  width: min(100%, 360px);
+  min-height: 42px;
+  padding: 0.5rem 0.75rem;
+}
+
+.medicine-alphabet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.medicine-letter-button {
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid rgba(194, 196, 203, 0.2);
+  border-radius: 8px;
+  background: rgba(194, 196, 203, 0.05);
+  color: #e5dbe8;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.medicine-letter-button[aria-pressed="true"] {
+  border-color: var(--gold);
+  background: rgba(255, 132, 61, 0.13);
+  color: var(--text-main);
+}
+
+.medicine-letter-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
 .health-search-panel {
   margin-bottom: 2rem;
   padding: clamp(1.2rem, 3vw, 2rem);
@@ -530,6 +669,15 @@ select option {
   margin: 0.7rem 0 0;
   color: #d7a3f4;
   font-size: 0.78rem;
+}
+
+.health-empty-results {
+  margin: 0 0 2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid rgba(194, 196, 203, 0.16);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.88rem;
 }
 
 .health-disclaimer {
@@ -892,6 +1040,18 @@ select option {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.health-entry-part {
+  display: grid;
+  gap: 0.85rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.health-entry-part > h2 {
+  margin: 0 0 0.1rem;
+  color: #d7a3f4;
+  font-size: 1.15rem;
+}
+
 .health-entry-sections section {
   padding: 1.3rem;
   border: 1px solid rgba(194, 196, 203, 0.13);
@@ -948,6 +1108,76 @@ select option {
 .health-entry-section-content {
   padding: 0 1.5rem 1.15rem;
   border-top: 1px solid rgba(194, 196, 203, 0.12);
+}
+
+.health-entry-section-content > p {
+  margin: 0;
+  color: #c9c0cc;
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
+.health-science-details {
+  margin-top: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-left: 2px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  background: rgba(194, 196, 203, 0.045);
+  color: #c9c0cc;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.health-science-details summary {
+  color: #e6c6f5;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.health-science-details ul {
+  margin-bottom: 0;
+}
+
+.health-related-guides,
+.health-academy-learning {
+  margin-top: 1.4rem;
+  padding: 1.2rem 1.4rem;
+  border: 1px solid rgba(194, 196, 203, 0.15);
+  border-radius: var(--radius-md);
+  background: rgba(194, 196, 203, 0.04);
+}
+
+.health-related-guides h2,
+.health-academy-learning h2 {
+  margin: 0 0 0.6rem;
+  color: #d7a3f4;
+  font-size: 1rem;
+}
+
+.health-related-guides ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.2rem;
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.health-related-guides li,
+.health-academy-learning p {
+  color: #c9c0cc;
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+.health-related-guides a,
+.health-academy-learning a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.health-academy-learning p {
+  margin: 0 0 0.45rem;
 }
 
 .health-entry-section-content ul,
@@ -1541,6 +1771,18 @@ select option {
     height: 54px;
   }
 
+  .brand {
+    min-width: 0;
+    flex-shrink: 1;
+    gap: 0.45rem;
+  }
+
+  .brand-text {
+    min-width: 0;
+    font-size: 0.56rem;
+    letter-spacing: 0.07em;
+  }
+
   .mobile-nav {
     gap: 0.35rem;
     font-size: 0.63rem;
@@ -1551,7 +1793,7 @@ select option {
   }
 
   .mobile-nav select {
-    width: clamp(112px, 34vw, 135px);
+    width: clamp(96px, 29vw, 116px);
     min-height: 40px;
     font-size: 0.74rem;
   }
@@ -1597,6 +1839,11 @@ select option {
 
   .health-search-options p {
     flex-basis: 100%;
+  }
+
+  .condition-browse-tools {
+    align-items: stretch;
+    flex-direction: column;
   }
 
   .health-group-heading {

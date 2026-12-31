@@ -1,8 +1,13 @@
 (() => {
   const searchInput = document.getElementById("health-search");
   const filterInput = document.getElementById("health-filter");
+  const medicineCategoryInput = document.getElementById("medicine-category-filter");
+  const conditionCategoryInput = document.getElementById("condition-category-filter");
+  const medicineAlphabet = document.getElementById("medicine-alphabet");
+  const glossaryAlphabet = document.getElementById("glossary-alphabet");
   const clearButton = document.getElementById("clear-search");
   const count = document.getElementById("health-result-count");
+  const emptyResults = document.getElementById("health-empty-results");
   const audienceDialog = document.getElementById("otc-audience-dialog");
   const audienceTitle = document.getElementById("otc-audience-title");
   const audienceNote = document.getElementById("otc-audience-note");
@@ -17,6 +22,8 @@
     medicine: document.getElementById("medicine-results"),
     "otc-medicine": document.getElementById("otc-medicine-results"),
     wellness: document.getElementById("wellness-results"),
+    "pharmacy-topic": document.getElementById("pharmacy-topic-results"),
+    glossary: document.getElementById("glossary-results"),
   };
   const medicineCategories = [
     "CATEGORY 1: CARDIOVASCULAR MEDICINES",
@@ -30,8 +37,54 @@
     "CATEGORY 9: SKIN MEDICINES",
   ];
 
-  if (!searchInput || !filterInput || !clearButton || !count || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || !groups["pharmacy-first"] || !groups.antibiotics || !groups["otc-condition"] || !groups["otc-medicine"] || !Array.isArray(window.healthEntries)) return;
-  const entries = window.healthEntries;
+  if (!searchInput || !filterInput || !medicineCategoryInput || !conditionCategoryInput || !medicineAlphabet || !glossaryAlphabet || !clearButton || !count || !emptyResults || !audienceDialog || !audienceTitle || !adultAudienceButton || !childAudienceButton || !closeAudienceButton || Object.values(groups).some((group) => !group) || !Array.isArray(window.healthEntries)) return;
+  const pharmacyTopics = [
+    ["How Medicines Work", "A guide to how medicines produce intended effects and why responses can vary."],
+    ["Understanding Prescriptions", "A guide to common prescription information and when to ask a pharmacist or prescriber for clarification."],
+    ["Generic vs Branded Medicines", "A guide to generic and branded medicines, without assuming that every product is interchangeable."],
+    ["Understanding Medicine Labels", "A guide to common label information and safe medicine use."],
+    ["Medicine Safety", "A guide to practical principles for using and storing medicines safely."],
+    ["Drug Interactions Explained", "A guide to how medicines, foods and other substances can affect one another."],
+    ["Understanding Side Effects", "A guide to unwanted effects and why suspected reactions may need professional review."],
+    ["How Medicines Are Developed", "A guide to the stages involved in medicine research, evaluation and ongoing safety monitoring."],
+    ["What Pharmacists Do", "A guide to the different roles pharmacists have in supporting patients and healthcare teams."],
+  ].map(([title, summary]) => ({
+    type: "pharmacy-topic",
+    title,
+    summary,
+    keywords: "understanding pharmacy fundamentals planned topic",
+    sections: [],
+  }));
+  const glossaryTerms = [
+    ["Adverse effect", "An unwanted effect that happens after using a medicine. It may be mild or serious, and not every effect is caused by the medicine.", "In pharmacology, an adverse effect is an unintended response to a medicine used at a usual dose; assessment considers timing, dose, other causes and clinical significance.", "medicine-ramipril"],
+    ["Bioavailability", "The proportion of a medicine dose that reaches the bloodstream in a form the body can use.", "Bioavailability describes the rate and extent to which an active ingredient is absorbed and becomes available at its site of action; oral bioavailability can be reduced by incomplete absorption or first-pass metabolism.", "medicine-omeprazole"],
+    ["Contraindication", "A situation or health factor in which a particular medicine or treatment should not be used, because it may cause harm.", "Contraindications can be absolute or relative and are interpreted alongside the product information, indication, alternatives and an individual's clinical circumstances.", "medicine-ramipril"],
+    ["Drug interaction", "A change in how a medicine works or affects the body when it is used with another medicine, food or substance.", "Interactions may alter absorption, distribution, metabolism or elimination, or produce additive, opposing or otherwise clinically significant effects.", "medicine-omeprazole"],
+    ["Half-life", "The time taken for the amount of a medicine in the body to fall by about half.", "The elimination half-life is the time for plasma concentration to decrease by 50% during the elimination phase; it can inform dosing intervals and time to steady state, but does not alone determine duration of action.", "medicine-salbutamol"],
+    ["Indication", "The condition or reason for which a medicine or treatment is used.", "An indication defines the clinical purpose for treatment and may be limited by evidence, authorisation, guidelines or patient-specific factors.", "medicine-amlodipine"],
+    ["Metabolism", "The chemical processing of a medicine by the body, often involving the liver.", "Drug metabolism converts compounds into metabolites through enzymatic processes; it may inactivate a medicine, activate a prodrug or produce metabolites with activity.", "medicine-atorvastatin"],
+    ["Monitoring", "Checks used to assess whether a treatment is working and whether it is causing problems.", "Monitoring can include clinical review, laboratory tests or other measurements, selected according to the treatment's benefits, risks and current guidance.", "medicine-ramipril"],
+    ["Pharmacodynamics", "What a medicine does to the body, including its effects and how it produces them.", "Pharmacodynamics studies the biochemical and physiological effects of medicines and their mechanisms of action, including relationships between concentration and response.", "medicine-salbutamol"],
+    ["Pharmacokinetics", "How the body absorbs, distributes, changes and removes a medicine.", "Pharmacokinetics describes absorption, distribution, metabolism and excretion (ADME), and how these processes influence medicine concentration over time.", "medicine-omeprazole"],
+  ].map(([title, plain, advanced, relatedArticle]) => ({
+    type: "glossary",
+    title,
+    summary: plain,
+    keywords: `${title} health medicine pharmacy terminology`,
+    sections: [
+      ["Plain-English explanation", plain],
+      ["Explore the Science", advanced],
+      ["Related learning", `Open the related medicine guide for ${relatedArticle.replace(/^medicine-/, "").replace(/-/g, " ")}.`, `health-entry.html?article=${relatedArticle}`],
+    ],
+  }));
+  const entries = [...window.healthEntries, ...pharmacyTopics, ...glossaryTerms];
+  const duplicateTitles = new Map();
+  entries.forEach((entry) => {
+    const key = entry.title.toLocaleLowerCase();
+    duplicateTitles.set(key, (duplicateTitles.get(key) || 0) + 1);
+  });
+  let medicineLetter = "all";
+  let glossaryLetter = "all";
   const initialQuery = new URLSearchParams(window.location.search).get("q");
   if (initialQuery) searchInput.value = initialQuery;
 
@@ -39,6 +92,14 @@
     const element = document.createElement(tagName);
     element.textContent = text;
     return element;
+  }
+
+  function displayTitle(entry) {
+    if ((duplicateTitles.get(entry.title.toLocaleLowerCase()) || 0) < 2) return entry.title;
+    if (entry.type === "pharmacy-first") return `Pharmacy First pathway: ${entry.title}`;
+    if (entry.type === "otc-condition") return `Self-care guide: ${entry.title}`;
+    if (entry.type === "condition") return `Condition guide: ${entry.title}`;
+    return entry.title;
   }
 
   function bulletItems(text) {
@@ -153,6 +214,47 @@
     return `${entry.type}-${slug}`;
   }
 
+  function medicineCategory(entry) {
+    if (entry.type !== "medicine") return "";
+    const categoryIndex = medicineCategories.indexOf(entry.category);
+    return ["cardiovascular", "diabetes-endocrine", "mental-neurology", "respiratory", "gastrointestinal", "musculoskeletal", "liver", "kidney", "dermatology"][categoryIndex] || "";
+  }
+
+  function conditionCategories(entry) {
+    if (!["condition", "otc-condition"].includes(entry.type)) return [];
+    const text = `${entry.title} ${entry.summary} ${entry.keywords}`.toLocaleLowerCase();
+    const categories = [];
+    if (entry.type === "otc-condition") categories.push("everyday");
+    if (entry.type === "condition" || /irritable bowel|psoriasis|eczema|low back pain|migraine/.test(text)) categories.push("long-term");
+    if (/common cold|sore throat|bacterial conjunctivitis|oral thrush|gingivitis|impetigo|ringworm|scabies|threadworm|vaginal thrush|cold sores|acute otitis media|sinusitis/.test(text)) categories.push("infectious");
+    if (/anxiety|depression/.test(text)) categories.push("mental-health");
+    if (/eczema|dermatitis|warts|verrucas|fungal skin|ringworm|impetigo|corns|scabies|psoriasis|cold sores|bites and stings/.test(text)) categories.push("skin");
+    if (/asthma|copd|cough|common cold|rhinitis|hay fever|sore throat/.test(text)) categories.push("respiratory");
+    if (/hypertension|high blood pressure/.test(text)) categories.push("cardiovascular");
+    return categories;
+  }
+
+  function addLetterButtons(container, entriesForLetters, onSelect) {
+    const letters = new Set(entriesForLetters.map(({ title }) => title.trim().charAt(0).toLocaleUpperCase()));
+    const options = [["all", "All"], ...Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (letter) => [letter, letter])];
+    options.forEach(([value, label]) => {
+      const button = textElement("button", label);
+      button.type = "button";
+      button.className = "medicine-letter-button";
+      button.dataset.letter = value;
+      button.setAttribute("aria-pressed", "false");
+      button.disabled = value !== "all" && !letters.has(value);
+      button.addEventListener("click", () => onSelect(value));
+      container.append(button);
+    });
+  }
+
+  function updateLetterButtons(container, selectedLetter) {
+    container.querySelectorAll("button[data-letter]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.letter === selectedLetter));
+    });
+  }
+
   function openAudienceDialog(entry) {
     audienceTitle.textContent = entry.title;
     audienceNote.textContent = entry.type === "medicine"
@@ -201,7 +303,7 @@
           chooseButton.append(image);
         }
       }
-      chooseButton.append(textElement("span", entry.title));
+      chooseButton.append(textElement("span", displayTitle(entry)));
       chooseButton.append(textElement("small", entry.summary));
       chooseButton.addEventListener("click", () => openAudienceDialog(entry));
       article.append(chooseButton);
@@ -210,12 +312,22 @@
 
     const details = document.createElement("details");
     const summary = document.createElement("summary");
-    summary.append(textElement("span", entry.title));
+    summary.append(textElement("span", displayTitle(entry)));
     summary.append(textElement("small", entry.summary));
     details.append(summary);
 
     const content = document.createElement("div");
     content.className = "health-card-content";
+    if (entry.type === "pharmacy-topic") {
+      content.append(textElement("p", "This topic is planned and has not yet been written or clinically reviewed."));
+      const link = document.createElement("a");
+      link.href = "contact.html";
+      link.textContent = "Suggest a topic";
+      content.append(link);
+      details.append(content);
+      article.append(details);
+      return article;
+    }
     const audienceDoseSelector = createAudienceDoseSelector(entry);
     if (audienceDoseSelector) content.append(audienceDoseSelector);
     const sections = entry.type === "antibiotics"
@@ -332,6 +444,21 @@
     }
   });
 
+  addLetterButtons(medicineAlphabet, entries.filter(({ type }) => ["medicine", "otc-medicine", "antibiotics"].includes(type)), (letter) => {
+    medicineLetter = letter;
+    filterInput.value = "medicines-a-z";
+    updateLetterButtons(medicineAlphabet, medicineLetter);
+    filterEntries();
+  });
+  addLetterButtons(glossaryAlphabet, glossaryTerms, (letter) => {
+    glossaryLetter = letter;
+    filterInput.value = "glossary";
+    updateLetterButtons(glossaryAlphabet, glossaryLetter);
+    filterEntries();
+  });
+  updateLetterButtons(medicineAlphabet, medicineLetter);
+  updateLetterButtons(glossaryAlphabet, glossaryLetter);
+
   function filterEntries() {
     const queryTerms = searchInput.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     const selectedType = filterInput.value;
@@ -341,17 +468,35 @@
       let groupCount = 0;
       Array.from(group.querySelectorAll(".health-card")).forEach((card) => {
         const entry = entries[Number(card.dataset.entryIndex)];
+        const categoryLabel = medicineCategories.includes(entry.category) ? entry.category : "";
         const searchableText = [
           entry.title,
           entry.summary,
           entry.keywords,
+          entry.category,
+          categoryLabel,
           ...entry.sections.flatMap(([heading, description]) => [heading, description]),
         ].join(" ").toLocaleLowerCase();
         const matchesQuery = queryTerms.every((term) => searchableText.includes(term));
-        const matchesType = selectedType === "all"
-          || (selectedType === "condition" && entry.type === "condition")
-          || entry.type === selectedType;
-        const isVisible = matchesType && matchesQuery;
+        const entryCategory = {
+          medicine: "medicines-a-z",
+          "otc-medicine": "medicines-a-z",
+          antibiotics: "medicines-a-z",
+          condition: "health-conditions",
+          "otc-condition": "health-conditions",
+          "pharmacy-first": "pharmacy-first",
+          wellness: "self-care",
+          "pharmacy-topic": "understanding-pharmacy",
+          glossary: "glossary",
+        }[entry.type];
+        const matchesCategory = selectedType === "all" || entryCategory === selectedType;
+        const matchesLetter = entryCategory !== "medicines-a-z" || medicineLetter === "all" || entry.title.trim().charAt(0).toLocaleUpperCase() === medicineLetter;
+        const matchesGlossaryLetter = entry.type !== "glossary" || glossaryLetter === "all" || entry.title.trim().charAt(0).toLocaleUpperCase() === glossaryLetter;
+        const matchesMedicineCategory = medicineCategoryInput.value === "all"
+          || (entry.type === "medicine" && medicineCategory(entry) === medicineCategoryInput.value);
+        const matchesConditionCategory = conditionCategoryInput.value === "all"
+          || conditionCategories(entry).includes(conditionCategoryInput.value);
+        const isVisible = matchesCategory && matchesQuery && matchesLetter && matchesGlossaryLetter && matchesMedicineCategory && matchesConditionCategory;
         card.hidden = !isVisible;
         if (isVisible) {
           groupCount += 1;
@@ -361,20 +506,43 @@
       group.querySelectorAll(".pom-medicine-category").forEach((category) => {
         category.hidden = !category.querySelector(".health-card:not([hidden])");
       });
-      group.closest(".health-group").hidden = groupCount === 0;
+      const healthGroup = group.closest(".health-group");
+      if (healthGroup) healthGroup.hidden = groupCount === 0;
+      else group.closest(".library-category").hidden = groupCount === 0;
     });
 
+    document.querySelectorAll(".health-group").forEach((healthGroup) => {
+      if (healthGroup.querySelectorAll(".health-card").length) healthGroup.hidden = !healthGroup.querySelector(".health-card:not([hidden])");
+    });
+    document.querySelectorAll(".library-category").forEach((category) => {
+      category.hidden = !category.querySelector(".health-card:not([hidden])");
+    });
     const visibleCount = visibleEntries.size;
-    count.textContent = queryTerms.length || selectedType !== "all"
+    emptyResults.hidden = visibleCount > 0;
+    count.textContent = queryTerms.length || selectedType !== "all" || medicineLetter !== "all" || glossaryLetter !== "all" || medicineCategoryInput.value !== "all"
       ? `${visibleCount} ${visibleCount === 1 ? "result" : "results"}`
       : `${visibleCount} articles`;
   }
 
   searchInput.addEventListener("input", filterEntries);
   filterInput.addEventListener("change", filterEntries);
+  medicineCategoryInput.addEventListener("change", () => {
+    if (medicineCategoryInput.value !== "all") filterInput.value = "medicines-a-z";
+    filterEntries();
+  });
+  conditionCategoryInput.addEventListener("change", () => {
+    if (conditionCategoryInput.value !== "all") filterInput.value = "health-conditions";
+    filterEntries();
+  });
   clearButton.addEventListener("click", () => {
     searchInput.value = "";
     filterInput.value = "all";
+    medicineCategoryInput.value = "all";
+    conditionCategoryInput.value = "all";
+    medicineLetter = "all";
+    glossaryLetter = "all";
+    updateLetterButtons(medicineAlphabet, medicineLetter);
+    updateLetterButtons(glossaryAlphabet, glossaryLetter);
     filterEntries();
     searchInput.focus();
   });
