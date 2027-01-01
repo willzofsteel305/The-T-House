@@ -80,6 +80,9 @@
     "Earwax build-up": [["Ear", "https://bnf.nice.org.uk/treatment-summaries/ear/"]],
     "Otitis externa": [["Ear infections: antibacterial therapy", "https://bnf.nice.org.uk/treatment-summaries/ear-infections-antibacterial-therapy/"]],
     "Acute otitis media": [["Ear infections: antibacterial therapy", "https://bnf.nice.org.uk/treatment-summaries/ear-infections-antibacterial-therapy/"]],
+    "Warts": [["Warts and calluses", "https://bnf.nice.org.uk/treatment-summaries/warts-and-calluses/"]],
+    "Verrucas": [["Warts and calluses", "https://bnf.nice.org.uk/treatment-summaries/warts-and-calluses/"]],
+    "Corns and calluses": [["Warts and calluses", "https://bnf.nice.org.uk/treatment-summaries/warts-and-calluses/"]],
   };
   const cksTopicIndex = "https://cks.nice.org.uk/topics/";
   const bnfTreatmentSummaryIndex = "https://bnf.nice.org.uk/treatment-summaries/";
@@ -93,6 +96,15 @@
     ],
     "Bites and stings": [
       ["Chlorphenamine maleate", "BNF: Chlorphenamine maleate.", "https://bnf.nice.org.uk/drugs/chlorphenamine-maleate/"],
+    ],
+    "Warts": [
+      ["Salicylic acid", "BNF: Salicylic acid.", "https://bnf.nice.org.uk/drugs/salicylic-acid/"],
+    ],
+    "Verrucas": [
+      ["Salicylic acid", "BNF: Salicylic acid.", "https://bnf.nice.org.uk/drugs/salicylic-acid/"],
+    ],
+    "Corns and calluses": [
+      ["Salicylic acid", "BNF: Salicylic acid.", "https://bnf.nice.org.uk/drugs/salicylic-acid/"],
     ],
   };
   const emcReferences = {
@@ -144,9 +156,15 @@
     ],
     "Warts": [
       ["eMC product information", "eMC: Salactol Collodion patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.3766.pdf"],
+      ["eMC product information", "eMC: Bazuka Treatment Gel patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.296.pdf"],
+      ["eMC product information", "eMC: Bazuka Extra Strength Gel patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.303.pdf"],
+      ["eMC product information", "eMC: Salatac Gel patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.3767.pdf"],
     ],
     "Corns and calluses": [
       ["eMC product information", "eMC: Salactol Collodion patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.3766.pdf"],
+      ["eMC product information", "eMC: Bazuka Treatment Gel patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.296.pdf"],
+      ["eMC product information", "eMC: Bazuka Extra Strength Gel patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.303.pdf"],
+      ["eMC product information", "eMC: Salatac Gel patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.3767.pdf"],
     ],
     "Impetigo": [
       ["eMC product information", "eMC: Crystacide 1% Cream patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.100189.pdf"],
@@ -270,15 +288,15 @@
       refer: "Refer for heavy/continuous bleeding, clots, severe pain, black stool, fever, persistent change or symptoms beyond about 1 week.",
     },
     "Warts": {
-      firstLine: "First line: for a confirmed common hand/foot wart, Salactol paint (salicylic/lactic acid) or a suitable Bazuka salicylic-acid product is applied to the wart once daily as its leaflet directs, generally for up to 12 weeks. Protect surrounding skin and stop if significant irritation occurs.",
-      secondLine: "Second line: a pharmacy freezing product such as Wartner may be used only if the person's age and wart site meet that product's label; repeat only at the stated interval (often 10–14 days) and never exceed the product's maximum number of treatments. Do not use on the face, genitals or uncertain lesions.",
+      firstLine: "First line: for a clearly identified common wart on suitable skin (usually hands or feet), apply one product only. Salactol Collodion 16.7% salicylic acid/16.7% lactic acid: use the cap applicator to apply a few drops to the wart only, once daily, usually at night; let each drop dry before adding another. Bazuka Gel or Salatac Gel (12% salicylic acid/4% lactic acid): apply a thin coating of 1–2 drops to the wart only once daily, usually at night. Bazuka Extra Strength Gel (26% salicylic acid): apply a thin coating of 1–2 drops to the wart only once daily, usually at night. These products are for different strengths/formulations; do not combine them. Protect surrounding healthy skin and follow that exact product's leaflet and age limit.",
+      secondLine: "Continue the selected paint/gel daily until the wart clears, for no longer than 12 weeks. If it has not cleared after 12 weeks, or becomes sore/irritated, stop and ask a pharmacist or clinician. For Wartner Cryotherapy only, use one single-use foam applicator for one wart per treatment. For common warts on toes or the arch of the foot, apply for 10 seconds if under 2.5 mm, 15 seconds if 2.5–5 mm, or up to 20 seconds if over 5 mm. If still present after 14 days, a treatment may be repeated; do not exceed 3 treatments in total. Wartner's directions differ for plantar lesions: calloused verrucas on the heel or ball of the foot may need up to 40 seconds. Follow the exact device leaflet; these timings do not apply to other sites or cryotherapy products.",
       contraindications: "Do not use acids/freezing on the face, genitals, mucous membranes or uncertain lesions. Avoid on diabetes, neuropathy or poor circulation.",
       counselling: "Counselling: protect surrounding skin, soak/file only as the label instructs and wash hands after treatment. Do not share towels/files.",
       refer: "Refer for changing, bleeding or pigmented lesions, pain, infection or no improvement after a complete labelled course.",
     },
     "Verrucas": {
-      firstLine: "First line: for a confirmed verruca in a person without diabetes, neuropathy or poor circulation, apply a licensed salicylic-acid paint/gel (for example Salactol or Bazuka) once daily as directed, for up to 12 weeks; a cushioning pad can reduce pressure.",
-      secondLine: "Second line: a freezing product such as Wartner may be used only when the person's age and foot health meet the pack criteria; repeat only at the stated interval (often 10–14 days) and within the product's maximum treatment count.",
+      firstLine: "First line: for a clearly identified verruca on suitable foot skin, in someone without diabetes, neuropathy or poor circulation, apply one product only. Salactol Collodion 16.7% salicylic acid/16.7% lactic acid: use the cap applicator to apply a few drops to the verruca only once daily, usually at night, letting each drop dry before adding another. Bazuka Gel or Salatac Gel (12% salicylic acid/4% lactic acid): apply 1–2 drops as a thin coating to the verruca once daily, usually at night. Bazuka Extra Strength Gel (26% salicylic acid): apply 1–2 drops as a thin coating once daily, usually at night. Follow the exact product leaflet and age limit; do not combine products. A cushioning pad may reduce pressure.",
+      secondLine: "Continue the selected paint/gel daily until the verruca clears, for no longer than 12 weeks. Stop if surrounding skin becomes sore or irritated; ask a pharmacist or clinician if it has not cleared after 12 weeks. For Wartner Cryotherapy, use one single-use foam applicator for one verruca per treatment: on toes or the arch, apply for 10 seconds if under 2.5 mm, 15 seconds if 2.5–5 mm, or up to 20 seconds if over 5 mm. Calloused verrucas on the heel or ball of the foot may need up to 40 seconds. If still present after 14 days, treatment may be repeated; maximum 3 treatments in total. Follow the exact device leaflet and eligibility criteria.",
       contraindications: "Do not use in diabetes, neuropathy or poor circulation, on broken skin or on an uncertain lesion.",
       counselling: "Counselling: do not cut skin, protect healthy skin and keep the area dry. Avoid communal bare-foot areas.",
       refer: "Refer if painful walking, high-risk foot disease, diagnostic uncertainty or no response after a full course.",
@@ -320,7 +338,7 @@
     },
     "Corns and calluses": {
       firstLine: "First line: well-fitting cushioning footwear, pads and podiatry; no medicine is needed for uncomplicated pressure-related thick skin.",
-      secondLine: "For an adult with a clear diagnosis and healthy intact skin only, Salactol paint (salicylic/lactic acid) may be carefully applied to the corn/callus once daily as its leaflet directs, for up to 12 weeks. Protect surrounding skin and stop if significant irritation occurs. Do not use acid products with diabetes, reduced sensation, poor circulation, broken skin or diagnostic uncertainty; seek professional foot-care advice instead.",
+      secondLine: "For a clearly diagnosed corn or callus on suitable, healthy intact skin, one licensed product may be used only if there is no diabetes, reduced sensation or poor circulation. Salactol Collodion 16.7% salicylic acid/16.7% lactic acid: apply a few drops to the corn/callus only once daily, usually at night, letting each dry before adding another. Bazuka Gel or Salatac Gel (12% salicylic acid/4% lactic acid): apply 1–2 drops as a thin coating to the corn/callus only once daily, usually at night. Bazuka Extra Strength Gel (26% salicylic acid): apply 1–2 drops as a thin coating once daily, usually at night. Follow the exact product leaflet and age limit; do not combine products. Continue until resolved, for no longer than 12 weeks. Protect surrounding skin and stop if sore or irritated; seek foot-care advice if it persists after 12 weeks.",
       contraindications: "Do not use acid plasters or razors in diabetes, neuropathy, poor circulation or reduced sensation.",
       counselling: "Counselling: never cut or shave skin. Inspect the foot daily and stop if redness, pain or broken skin develops.",
       refer: "Refer urgently for ulceration, infection, poor circulation or high-risk foot disease.",
@@ -596,6 +614,13 @@
         : []),
       ...(bnfMedicineReferences[title] || []).map(([label, description, url]) => [label, description, url]),
       ...(emcReferences[title] || []).map(([label, description, url]) => [label, description, url]),
+      ...(["Warts", "Verrucas"].includes(title)
+        ? [[
+            "Manufacturer instructions",
+            "Wartner Cryotherapy: check the manufacturer's current treatment-time table and device instructions.",
+            "https://www.wartner.eu/sites/ie/wartner/how_to_use.php",
+          ]]
+        : []),
       ...(!bnfReferences[title]
         ? [[
             "BNF Treatment Summary reference",
