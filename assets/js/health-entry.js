@@ -267,7 +267,7 @@
       audienceNote.textContent = audience === "children"
         ? entry.title === "Vaginal thrush"
           ? "For children and young people under 16: do not self-treat vaginal symptoms with this OTC guide. A pharmacist or clinician should assess the cause and recommend suitable care. The adult treatments below are not for under-16s."
-          : "Child-specific guidance: Never use an adult dose for a child. Check the exact product's age limits and dose for the child's age and weight. If this guide does not state a suitable child dose, ask a pharmacist or clinician rather than estimating one. Some conditions or treatments require clinical assessment and are not appropriate for self-care."
+          : "Child-specific guidance: Never use an adult dose for a child. Check current BNFC guidance and the exact product's age limits and dose for the child's age and weight. If this guide does not state a suitable child dose, ask a pharmacist or clinician rather than estimating one. Some conditions or treatments require clinical assessment and are not appropriate for self-care."
         : "Adult-specific guidance: Use adult doses only where explicitly stated and follow the exact product's dose, maximum daily amount and duration. Do not apply adult doses to children. Check contraindications, other medicines and health conditions before treatment.";
     }
     container.append(audienceNote);
