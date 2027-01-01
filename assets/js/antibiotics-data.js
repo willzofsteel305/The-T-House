@@ -462,6 +462,155 @@
         ["eMC medicine leaflet", "eMC: Cefalexin Capsules 250 mg and 500 mg patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.555.pdf"],
       ],
     },
+    {
+      type: "antibiotics",
+      title: "Ampicillin",
+      summary: "A penicillin antibiotic mainly used in hospital for selected serious infections; treatment and dosing depend on the infection and specialist assessment.",
+      keywords: "antibiotic ampicillin penicillin hospital intravenous neonatal meningitis listeria enterococcus adult child dose",
+      audienceDoses: {
+        adults: [
+          "There is no single general dose: ampicillin is usually prescribed for a specific infection in hospital, and the dose, route and duration depend on severity, culture results and kidney function. Use the current BNF and local specialist protocol; do not transfer a regimen between infections.",
+        ],
+        children: [
+          "There is no single paediatric dose. The dose depends on the infection, age, weight, gestational and postnatal age, route and kidney function. Neonatal and serious-infection regimens require a paediatric or neonatal prescriber and current BNFC guidance.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Aminopenicillin beta-lactam antibiotic."],
+        ["Mechanism of action", "Ampicillin binds bacterial penicillin-binding proteins and inhibits cell-wall synthesis, leading to death of susceptible bacteria."],
+        ["Indications", "A prescription antibiotic for susceptible bacterial infections, including selected serious hospital infections. It is not a routine self-care or community antibiotic; the responsible clinician selects treatment using the suspected infection, cultures, resistance patterns and local guidance."],
+        ["Formulations", "Ampicillin sodium is supplied for injection. Availability of oral formulations varies; confirm the exact product, route and prescription rather than assuming products are interchangeable."],
+        ["Counselling and safety", "Use only under the prescriber's directions and complete the prescribed course unless advised otherwise. Check for penicillin allergy and discuss kidney problems, previous antibiotic-associated diarrhoea and other medicines with the treating team. Rash, nausea and diarrhoea can occur. Facial or throat swelling, breathing difficulty or collapse is an emergency; severe rash or persistent diarrhoea needs prompt assessment."],
+        ["Key clinical considerations", "Ampicillin is not suitable for viral infections. Antibiotic choice should be reviewed when microbiology results are available. Dose adjustment may be required in renal impairment; serious infection requires urgent assessment rather than oral self-treatment."],
+        ["Further resources", "NICE BNF: Ampicillin.", "https://bnf.nice.org.uk/drugs/ampicillin/"],
+        ["Further resources", "NICE BNFC: Ampicillin.", "https://bnfc.nice.org.uk/drugs/ampicillin/"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Demeclocycline",
+      summary: "A tetracycline antibiotic with limited modern antibacterial use; specialist use for SIADH is non-routine and requires close safety review.",
+      keywords: "antibiotic demeclocycline tetracycline SIADH hyponatraemia sodium adult child dose kidney",
+      audienceDoses: {
+        adults: [
+          "There is no routine antibacterial regimen in this guide. For specialist treatment of persistent SIADH-related hyponatraemia, the BNF lists an initial 900–1,200 mg daily in divided doses, then usually 600–900 mg daily; the treating specialist must individualise treatment and check the current BNF and product information.",
+        ],
+        children: [
+          "Not a routine antibiotic for children and no general paediatric dose is provided here. Tetracyclines are generally avoided under 12 years; any exceptional specialist use requires current BNFC advice and an individual risk assessment.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Tetracycline antibiotic."],
+        ["Mechanism of action", "Like other tetracyclines, demeclocycline inhibits bacterial protein synthesis by binding to the 30S ribosomal subunit. Its specialist use in SIADH is unrelated to treating an infection."],
+        ["Indications", "Demeclocycline is not a routine choice for bacterial infection. In UK practice its notable specialist use is sometimes for persistent hyponatraemia associated with SIADH when other measures are unsuitable or ineffective. This use is non-routine and carries important renal and electrolyte risks."],
+        ["Formulations", "Oral tablets; availability and product information should be checked in the current BNF and with the supplying pharmacy."],
+        ["Counselling and safety", "Specialist monitoring is required. Demeclocycline can cause kidney injury, excessive water loss and changes in sodium; do not start, adjust or stop it without the treating team. It may cause photosensitivity and gastrointestinal effects. Tetracyclines can interact with antacids and supplements containing iron, calcium, magnesium or zinc."],
+        ["Contraindications and cautions", "Avoid in pregnancy and in children under 12 years because of effects on developing teeth and bones. Kidney impairment, dehydration and liver disease need careful specialist consideration. Seek urgent advice for markedly reduced urine, severe thirst, confusion, severe rash or signs of an allergic reaction."],
+        ["Further resources", "NICE BNF: Demeclocycline hydrochloride.", "https://bnf.nice.org.uk/drugs/demeclocycline-hydrochloride/"],
+        ["Further resources", "NICE BNFC: use the current formulary for specialist paediatric advice; this guide does not provide a paediatric regimen.", "https://bnfc.nice.org.uk/"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Fosfomycin",
+      summary: "An antibiotic sachet used for selected uncomplicated bladder infections in women and female adolescents; it is not suitable for every urinary infection.",
+      keywords: "antibiotic fosfomycin cystitis lower UTI bladder infection sachet adult child female dose duration",
+      audienceDoses: {
+        adults: [
+          "Selected non-pregnant women aged 16 years and over with acute uncomplicated lower UTI, when a second-choice antibiotic is appropriate: 3 g by mouth once as a single sachet dose. Follow current NICE guidance, culture results and the prescription. Do not repeat the dose unless specifically prescribed.",
+        ],
+        children: [
+          "The BNFC includes fosfomycin for selected acute uncomplicated lower UTI in females; the 3 g sachet regimen may be used for eligible female adolescents when specifically prescribed. Do not use this as a general child dose: check current BNFC/product age limits and seek paediatric advice, particularly for children under 12 years.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Phosphonic acid antibiotic."],
+        ["Mechanism of action", "Fosfomycin inhibits an early step in bacterial cell-wall synthesis."],
+        ["Indications", "A single-dose oral treatment option for selected acute uncomplicated lower UTI in women and eligible female adolescents. NICE lists it as a second-choice option for non-pregnant women when first-choice treatment is unsuitable or has not worked. It is not a treatment for kidney infection, sepsis or suspected prostate infection."],
+        ["Formulations", "Oral fosfomycin trometamol granules supplied as a 3 g sachet. Do not confuse this with intravenous fosfomycin, which is a different hospital-only formulation."],
+        ["Counselling and safety", "Take exactly as prescribed and dissolve the sachet as directed on its leaflet. Diarrhoea, nausea and headache can occur. Check allergy history, kidney function, pregnancy and interacting medicines with a prescriber or pharmacist. Do not use leftover sachets or share treatment."],
+        ["Safety-netting", "Seek medical advice if symptoms worsen or do not begin improving within 48 hours. Fever, chills, flank/back pain, vomiting, pregnancy, blood in urine or becoming systemically unwell needs prompt clinical assessment; urgent help is needed for severe illness."],
+        ["Further resources", "NICE NG109: Urinary tract infection (lower), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng109/chapter/recommendations"],
+        ["Further resources", "NICE BNF: Fosfomycin.", "https://bnf.nice.org.uk/drugs/fosfomycin/"],
+        ["Further resources", "NICE BNFC: Fosfomycin.", "https://bnfc.nice.org.uk/drugs/fosfomycin/"],
+        ["eMC product information", "eMC: Monuril 3 g granules patient leaflet.", "https://www.medicines.org.uk/emc/files/pil.7329.pdf?view=pil"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Oxytetracycline",
+      summary: "An older tetracycline antibiotic used for selected susceptible infections and, less commonly, acne; it is unsuitable for young children and pregnancy.",
+      keywords: "antibiotic oxytetracycline tetracycline acne susceptible infections adult child dose duration pregnancy photosensitivity",
+      audienceDoses: {
+        adults: [
+          "For acne, when a prescriber selects oxytetracycline: 500 mg by mouth twice daily, usually for 6–12 weeks. Review treatment and avoid prolonged or repeated antibiotic courses without clinical review; current NICE acne pathways generally use other oral antibiotics with topical treatment.",
+        ],
+        children: [
+          "Not suitable under 12 years. For selected indications in ages 12–17, use only if prescribed; the dose depends on the indication and the BNFC/product information. Do not assume the adult acne regimen is suitable for every adolescent or infection.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Tetracycline antibiotic."],
+        ["Mechanism of action", "Oxytetracycline binds the bacterial 30S ribosomal subunit and inhibits protein synthesis, usually slowing bacterial growth."],
+        ["Indications", "Used for infections caused by susceptible organisms and may be prescribed for acne. It is not a preferred routine first-line acne antibiotic in current NICE guidance; antibiotic choice should be based on the diagnosis, current guidance and previous treatment."],
+        ["Formulations", "Oral tablets, commonly 250 mg. Confirm the exact product and directions on the prescription and patient leaflet."],
+        ["Counselling and safety", "Take as directed and complete the prescribed course. Separate from antacids and supplements containing iron, calcium, magnesium or zinc as instructed, because they can reduce absorption. It can cause sun sensitivity; use suitable protection. Nausea, diarrhoea and oesophageal irritation can occur."],
+        ["Contraindications and cautions", "Do not use in children under 12 years, or during pregnancy or breastfeeding, unless a specialist has made an exceptional decision. Avoid in significant kidney or liver impairment unless specifically directed. Seek prompt advice for severe headache or visual changes, painful swallowing, a severe rash or allergic symptoms."],
+        ["Further resources", "NICE BNF: Oxytetracycline.", "https://bnf.nice.org.uk/drugs/oxytetracycline/"],
+        ["Further resources", "NICE BNFC: Oxytetracycline.", "https://bnfc.nice.org.uk/drugs/oxytetracycline/"],
+        ["Further resources", "NICE NG198: Acne vulgaris — recommendations.", "https://www.nice.org.uk/guidance/ng198/chapter/Recommendations"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Pivmecillinam",
+      summary: "A penicillin antibiotic used for selected uncomplicated lower urinary tract infections in women; it is not a treatment for kidney infection.",
+      keywords: "antibiotic pivmecillinam penicillin UTI cystitis lower urinary tract infection adult child female dose duration",
+      audienceDoses: {
+        adults: [
+          "Selected non-pregnant women aged 16 years and over with acute uncomplicated lower UTI, when a second-choice antibiotic is appropriate: 400 mg by mouth once, then 200 mg every 8 hours for a total of 3 days. Follow current NICE guidance, culture results and the prescription.",
+        ],
+        children: [
+          "BNFC includes pivmecillinam for selected acute uncomplicated lower UTI in female adolescents. If specifically prescribed for an eligible adolescent, the regimen is 400 mg once, then 200 mg every 8 hours for a total of 3 days. Do not extrapolate to younger children; check current BNFC and local paediatric guidance.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Penicillin beta-lactam antibiotic."],
+        ["Mechanism of action", "Pivmecillinam is converted to mecillinam, which binds bacterial penicillin-binding proteins and inhibits cell-wall synthesis."],
+        ["Indications", "A second-choice option for selected acute uncomplicated lower UTI in non-pregnant women when first-choice antibiotics are unsuitable or have not worked. It is not suitable for suspected kidney infection or systemic illness; other patient groups require an individual clinician assessment."],
+        ["Formulations", "Oral tablets, commonly 200 mg. Check the prescribed strength and take the dose exactly as directed."],
+        ["Counselling and safety", "Swallow tablets with a full glass of water while sitting or standing, and do not lie down immediately after taking them, to reduce the risk of oesophageal ulceration. Take with food if directed by the product information. Check for penicillin allergy, acute porphyria, carnitine deficiency and use of valproate or other pivalate-generating medicines."],
+        ["Safety-netting", "Seek medical advice if symptoms worsen or do not start improving within 48 hours. Fever, chills, flank/back pain, vomiting, pregnancy or becoming systemically unwell needs prompt clinical assessment; these may indicate infection beyond the bladder."],
+        ["Further resources", "NICE NG109: Urinary tract infection (lower), antimicrobial prescribing.", "https://www.nice.org.uk/guidance/ng109/chapter/recommendations"],
+        ["Further resources", "NICE BNF: Pivmecillinam hydrochloride.", "https://bnf.nice.org.uk/drugs/pivmecillinam-hydrochloride/"],
+        ["Further resources", "NICE BNFC: Pivmecillinam hydrochloride.", "https://bnfc.nice.org.uk/drugs/pivmecillinam-hydrochloride/"],
+      ],
+    },
+    {
+      type: "antibiotics",
+      title: "Rifampicin",
+      summary: "A rifamycin antibiotic used with other medicines for tuberculosis and selected specialist indications; never use it alone to treat active TB.",
+      keywords: "antibiotic rifampicin rifampin tuberculosis TB meningitis prophylaxis adult child dose interactions contraception orange urine",
+      audienceDoses: {
+        adults: [
+          "For active tuberculosis as part of a specialist-selected multi-drug regimen: commonly 450 mg once daily for adults weighing under 50 kg, or 600 mg once daily at 50 kg or above. Treatment is generally part of a 6-month combination course for pulmonary TB, but regimen and duration depend on the site, susceptibility and clinical plan.",
+        ],
+        children: [
+          "For tuberculosis as part of a specialist-selected multi-drug regimen: BNFC example 15 mg/kg by mouth once daily (maximum 600 mg per dose). The child's age, weight, formulation, infection site and regimen must be checked by the TB team using current BNFC guidance; do not use rifampicin alone.",
+        ],
+      },
+      sections: [
+        ["Drug class", "Rifamycin antibiotic."],
+        ["Mechanism of action", "Rifampicin inhibits bacterial DNA-dependent RNA polymerase. Resistance can develop rapidly if it is used alone for active tuberculosis."],
+        ["Indications", "Used as one component of combination treatment for tuberculosis and for selected specialist indications such as contact prophylaxis. The indication, companion medicines and duration are determined by the TB or infection specialist and current public-health guidance."],
+        ["Formulations", "Capsules and oral liquid products are available; injectable formulations are used in specialist settings. Check the product strength and whether the formulation can be substituted."],
+        ["Counselling and safety", "Take consistently as prescribed; TB treatment commonly requires doses on an empty stomach, but follow the exact product instructions. Urine, sweat, saliva and tears may turn orange-red; soft contact lenses can become stained. Rifampicin causes many important interactions by strongly inducing drug-metabolising enzymes, including reducing the effectiveness of hormonal contraception and affecting anticoagulants, antiretrovirals, immunosuppressants and many other medicines. A pharmacist or specialist must review the full medicine list before treatment and when it is stopped."],
+        ["Important cautions and side effects", "Liver injury can occur; the treating team will decide on baseline and follow-up monitoring. Report jaundice, dark urine, persistent nausea, abdominal pain, unusual bruising or severe fatigue promptly. Seek urgent help for a severe allergic reaction or serious rash. Do not stop or change TB treatment without specialist advice."],
+        ["Further resources", "NICE NG33: Tuberculosis — recommendations.", "https://www.nice.org.uk/guidance/ng33/chapter/recommendations"],
+        ["Further resources", "NICE BNF: Rifampicin.", "https://bnf.nice.org.uk/drugs/rifampicin/"],
+        ["Further resources", "NICE BNFC: Rifampicin.", "https://bnfc.nice.org.uk/drugs/rifampicin/"],
+      ],
+    },
   ];
 
   window.healthEntries = [
